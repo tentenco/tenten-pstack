@@ -108,7 +108,7 @@
     <li>36 個技能頁：H1 與小標都帶指令名稱；開頭是一句定義；所有 Prompt 範例的三種工具寫法都輸出成靜態 HTML；有實測紀錄的技能加上「Tenten 實測筆記」。</li>
     <li>22 個 Playbook 頁：補上繁體中文的步驟導讀（共 123 步，依上游原文整理），並註明 Agent 實際執行的是英文原文；修正標題層級；每頁有自己的社群預覽圖。</li>
     <li>首頁與安裝頁加上 6 題常見問題。全站數字統一寫成「60 個 skills（36 個工作流技能與 24 條工程原則）、22 套 Playbooks 和 2 個 subagents」。</li>
-    <li>每個內容頁顯示「整理與審校：Tenten 工程團隊、發布日、更新日、對應的上游版本」。</li>
+    <li>每個內容頁顯示「整理與審校：Tenten、發布日、更新日、對應的上游版本」。</li>
     <li>標題與描述依顯示寬度重寫。例：<code>/architect 型別與模組草圖：用法與 Prompt 範例 | pstack · Tenten</code>。</li>
     <li>用字：移除「寫扣」「並發」「葉節點」等說法；<code>/benchmarks</code> 改名「資源比較」，拿掉沒有來源的比較級句子（例如「留存率遠高於」）；「官方預設組合」改成「Tenten 推薦」。</li>
     <li>頂部導覽以「安裝」取代「對標」，資源比較頁移到頁尾。</li>
@@ -118,7 +118,7 @@
   <ul>
     <li>上游 Markdown 裡的相對連結全部改寫：站內有對應頁面就連站內，沒有就連到 GitHub。</li>
     <li>傳給前端元件的資料只留各頁用得到的欄位；搜尋索引改成開啟搜尋時才下載；對話框第一次開啟才掛載；zod 移出瀏覽器端的程式。</li>
-    <li>字型改用 variable 版本，次要字型不預先載入；GA 改成頁面閒置後才載入；深色模式在第一次繪製前套用，不再閃一下。</li>
+    <li>中文與英文都改用系統字型，不再下載任何字型檔；站內連結不再預先下載；GA 改成頁面閒置後才載入；深色模式在第一次繪製前套用，不再閃一下。</li>
     <li>首頁 <code>/pstack</code> 補上原本漏掉的安全標頭；全站加 <code>Permissions-Policy</code> 與 <code>Content-Signal: ai-train=no, search=yes, ai-input=yes</code>，和官網一致。</li>
     <li>404 頁有自己的標題與 <code>noindex</code>；Next.js 的內部資料檔（<code>.txt</code>）與搜尋索引加上 <code>X-Robots-Tag: noindex</code>。</li>
     <li>Sitemap 加上 <code>lastmod</code>，並納入 <code>/install</code>。</li>
@@ -172,8 +172,7 @@
     <li><strong>官網根目錄的 <code>llms.txt</code> 加一條</strong>，連到 <code>https://tenten.co/pstack/llms.txt</code>。</li>
     <li><strong>設定 PageSpeed Insights 的 API 金鑰</strong>（環境變數 <code>GOOGLE_API_KEY</code>），才能量 Core Web Vitals。</li>
   </ol>
-  <p>另外有一個要你決定的選項：把中文字型改成系統字型，每頁可以再少載入約 1.1 到 1.3 MB 的字型切片，代價是各平台的中文字形會不一樣。</p>
-
+  
   <h2 id="deferred">六、這次沒做的</h2>
   <div class="table-wrap">
     <table>
@@ -182,8 +181,7 @@
         <tr><td>英文版的獨立網址（<code>/pstack/en/…</code>）</td><td>英文內容現在靠前端切換，搜尋引擎索引不到。要多一倍的頁面與 <code>hreflang</code>，建議等中文版有流量再決定</td></tr>
         <tr><td>比較頁（pstack 與同類技能包）</td><td>需要逐一查證其他技能包的事實，不適合在這輪趕出來</td></tr>
         <tr><td>截圖、GIF 或示範影片</td><td>SXO 稽核指出搜尋結果已有中文影片在排名，需要實際錄製</td></tr>
-        <tr><td>具名作者</td><td>目前署名是「Tenten 工程團隊」。要放個人姓名與簡介，需要你指定人選</td></tr>
-        <tr><td>把 <code>/pstack</code> 加進 tenten-index</td><td>要改 tenten-index 自己的頻道設定，不在這個 repo</td></tr>
+                <tr><td>把 <code>/pstack</code> 加進 tenten-index</td><td>要改 tenten-index 自己的頻道設定，不在這個 repo</td></tr>
       </tbody>
     </table>
   </div>

@@ -71,7 +71,7 @@ const NextLinkAdapter = forwardRef<
   if (isExternal) {
     return <a ref={ref} href={safeHref} {...rest} />;
   }
-  return <NextLink ref={ref} href={safeHref} {...rest} />;
+  return <NextLink ref={ref} href={safeHref} prefetch={false} {...rest} />;
 });
 
 export function AppProvider({ children }: { readonly children: ReactNode }) {

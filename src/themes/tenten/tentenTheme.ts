@@ -1,13 +1,18 @@
 import { defineTheme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral/built";
 
+const SYSTEM_SANS =
+  "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang TC', 'Hiragino Sans TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Noto Sans TC', sans-serif";
+const SYSTEM_MONO =
+  "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace";
+
 const fontFamilyTokens = {
   "--font-family-body":
-    "var(--font-figtree, 'Figtree'), var(--font-noto-tc, 'Noto Sans TC'), 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif",
+    SYSTEM_SANS,
   "--font-family-heading":
-    "var(--font-figtree, 'Figtree'), var(--font-noto-tc, 'Noto Sans TC'), 'PingFang TC', -apple-system, BlinkMacSystemFont, sans-serif",
+    SYSTEM_SANS,
   "--font-family-code":
-    "var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    SYSTEM_MONO,
 } as const;
 
 const fontSizeTokens = {

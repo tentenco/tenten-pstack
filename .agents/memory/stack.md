@@ -60,4 +60,5 @@
 - Next.js `<Script strategy="lazyOnload">` 在背景分頁會延後執行，驗證 GA4 時要等頁面可見後幾秒再查 `performance.getEntriesByType("resource")`。
 - `basePath: "/pstack"` 下，Next.js `<Link>`（已透過 `LinkProvider` 接進所有 Astryx `Link`／`Button href`）會自動加前綴；但純 `<img src>` 必須顯式帶 `/pstack/brand/...`。
 - Astryx `Stack`/`HStack`/`VStack` 的 `gap` 只接受 `0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 | 5 | 6 | 8 | 10`（沒有 `2.5`）；`Table` 資料 prop 是 `data`（不是 `rows`），`width` 為 `ColumnWidth` 而非自由 `number`/`px` 字串。
+- 不要再加 webfont 或拿掉 `NextLinkAdapter` 的 `prefetch={false}`：使用者要求檔案越小越好，字型與預先下載是這兩項的主要來源。
 - `tenten.co/pstack` 的 Open Graph `opengraph-image.tsx` 使用 Satori `ImageResponse`，需要顯式 `display: "flex"` 與 `gap` 避免相鄰元素間空白被壓縮。

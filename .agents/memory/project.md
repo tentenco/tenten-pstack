@@ -32,7 +32,7 @@
 - 每頁輸出一段 JSON-LD（`src/components/JsonLd.tsx`）：`BreadcrumbList` 加上 `TechArticle`（技能、Playbook、指南、實驗、對標）、`CollectionPage`（首頁、Playbooks、原則）或 `WebApplication`（路由器、Stack）。發行者指向官網既有的 `https://tenten.co/#organization`。
 - 站內語言切換是前端狀態，英文內容沒有獨立網址，因此沒有 `hreflang`。要讓英文版被索引，需要另開 `/en` 路由。
 - 標題與描述有寬度預算（全形字算 2）：標題 64、描述 160。技能頁與 Playbook 頁用 `fittedTitle()`／`fittedDescription()` 從幾個候選寫法挑第一個放得下的。
-- 每個內容頁有署名列（`PageByline`：Tenten 工程團隊、發布日、更新日、對應的上游版本）。不要寫出具名的個人作者。
+- 每個內容頁有署名列（`PageByline`：Tenten、發布日、更新日、對應的上游版本）。署名一律寫「Tenten」，不寫個人作者（使用者 2026-12-08 指定）。
 - 上游 Markdown 內的相對連結由 `src/domain/upstreamLinks.ts` 改寫：站內有對應頁面就連站內，否則連到 GitHub。
 - `.md` 版本、RSC 用的 `.txt` 與 `search-index.json` 都帶 `X-Robots-Tag: noindex`，`llms.txt` 例外。全站回應帶 `Content-Signal: ai-train=no, search=yes, ai-input=yes`，與官網一致。
 

@@ -2,6 +2,23 @@
   "name": "tenten-pstack",
   "version": "0.1.0",
   "private": true,
+  "description": "pstack 中文指南：Lauren Tan 的 Coding Agent 技能套件繁體中文導讀，含安裝教學與可複製的 Prompt",
+  "license": "MIT",
+  "homepage": "https://tenten.co/pstack",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tentenco/tenten-pstack.git"
+  },
+  "keywords": [
+    "pstack",
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "codex",
+    "prompt-engineering",
+    "ai-coding-agent",
+    "traditional-chinese"
+  ],
   "packageManager": "pnpm@11.3.0",
   "scripts": {
     "extract": "node scripts/extract-pstack.mjs",

@@ -2,6 +2,17 @@
 
 新的放最上面。作廢的不刪，狀態改成 `已取代` 並註明取代它的決策。
 
+## 2026-12-08 改用系統字型、關閉連結預先下載、程式碼採 MIT 授權（Claude Code）
+
+- 狀態：有效。
+- 原因：使用者要求不用中文字型、檔案越小越好，授權交給 Agent 決定。使用者也明確說 UI 庫（Meta Astryx）不用優化。
+- 做法：
+  - 移除 `next/font` 的 Figtree、Noto Sans TC、JetBrains Mono，字型堆疊改成系統字（`src/themes/tenten/tentenTheme.ts`，改完要重跑 `astryx theme build`）。建置後不再有任何 `.woff2`。
+  - `AppProvider` 的 `NextLinkAdapter` 設 `prefetch={false}`。原本開一個技能頁會預先下載 31 個 `.txt`、約 169 KB，比頁面本身大 8 倍；關掉後點擊時才抓 1 個檔。
+  - 授權選 MIT，與上游 pstack 相同；`LICENSE` 版權人為 Tenten。技能原文的著作權仍屬原作者。
+  - 署名一律寫「Tenten」。
+- 不做：Astryx 元件帶來的 JS（每頁約 890 KB 未壓縮）與 CSS（約 320 KB）不碰。
+
 ## 2026-12-08 依 SEO／GEO 稽核調整網站定位與結構（Claude Code）
 
 - 狀態：有效。

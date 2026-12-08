@@ -1,13 +1,8 @@
 # 目前交接
 
-- 更新：2026-12-08 13:40，Claude Code
-- 基準：`main` 分支，commit `a37c6b3` 已推上 `https://github.com/tentenco/tenten-pstack`（公開），正式環境的內容與這個 commit 一致。
-- 進行中的任務：使用者 2026-12-08 新增的五項，依序做。
-  1. 中文字型改用系統字型，不再載入中文 webfont。
-  2. 檔案大小壓到最小（HTML、CSS、JS、字型都要量過再砍）。
-  3. 署名作者改成「Tenten」。
-  4. 幫 repo 選授權並加上 LICENSE（使用者交給 Agent 決定，MIT 或 Apache 皆可）。
-  5. 把 GitHub 上的 Markdown 頁面寫好（README 等），目標是容易被搜尋到、容易被分享。
+- 更新：2026-12-08 15:40，Claude Code
+- 基準：`main` 分支，commit `a15ec00` 之後的版本已推上 GitHub 並部署（Worker 版本 `2d60109e`）。
+- 進行中的任務：無。使用者 2026-12-08 追加的五項都已完成：系統字型、縮小檔案（字型檔歸零、關閉連結預先下載）、署名改為 Tenten、MIT 授權、README 與 GitHub repo 資訊（描述、首頁、13 個主題標籤、社群預覽圖）。使用者明確說 UI 庫（Astryx）不用優化。
 
 ## 現況
 

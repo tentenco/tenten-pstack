@@ -157,11 +157,16 @@
     <li>用 Ego Lite Browser 看過首頁、安裝頁、指南、技能頁與 Playbook 頁的實際畫面。</li>
   </ul>
 
-  <h2 id="todo">五、需要你處理的事</h2>
-  <p>這幾項要改官網專案或其他系統，影響最大的排前面。</p>
+  <h2 id="todo">五、官網的配合修改</h2>
+  <p>2026-12-08 已在官網專案完成並部署：</p>
+  <ul>
+    <li><code>https://tenten.co/robots.txt</code> 宣告 <code>Sitemap: https://tenten.co/pstack/sitemap.xml</code>。</li>
+    <li>官網頁尾與「公司」選單的「資源」欄加上「pstack 中文指南」（英文版為「pstack Guide」），全站每一頁都連得到 <code>/pstack</code>。</li>
+    <li>官網根目錄的 <code>llms.txt</code> 新增 Guides 段落，連到 <code>/pstack</code> 與 <code>/pstack/llms.txt</code>。</li>
+  </ul>
+  <p>還需要你處理：</p>
   <ol>
-    <li><strong>官網 <code>robots.txt</code> 加一行</strong>：<code>Sitemap: https://tenten.co/pstack/sitemap.xml</code>。目前只有手動提交過的搜尋引擎知道這份 sitemap。</li>
-    <li><strong>從官網連到 <code>/pstack</code></strong>：導覽列、頁尾或資源頁放一個連結。現在整個官網沒有任何頁面連過來。Tenten 既有的 pstack 文章也請加上連結，它們已經有排名：
+    <li><strong>在 Tenten 既有的 pstack 文章裡加上連結</strong>。這些文章已經有排名，但放在其他系統，不在官網的程式碼裡：
       <ul>
         <li><code>skills.tenten.co/docs/skills-atlas-pstack</code></li>
         <li><code>tenten.co/learning/pstack-skills-field-guide/</code>（英文版在 <code>developer.tenten.co</code>）</li>
@@ -169,10 +174,9 @@
         <li><code>tenten.co/learning/lauren-tan-ai-agent-prompt-playbook/</code></li>
       </ul>
     </li>
-    <li><strong>官網根目錄的 <code>llms.txt</code> 加一條</strong>，連到 <code>https://tenten.co/pstack/llms.txt</code>。</li>
     <li><strong>設定 PageSpeed Insights 的 API 金鑰</strong>（環境變數 <code>GOOGLE_API_KEY</code>），才能量 Core Web Vitals。</li>
   </ol>
-  
+
   <h2 id="deferred">六、這次沒做的</h2>
   <div class="table-wrap">
     <table>

@@ -41,4 +41,5 @@
 - Google Search Console（網域資源 `tenten.co`）與 Bing Webmaster 都已提交 `https://tenten.co/pstack/sitemap.xml`。
 - IndexNow：金鑰檔放在 `public/`（檔名即金鑰，公開是協定的設計），上線後位於 `/pstack/<key>.txt`。`pnpm indexnow` 會把 sitemap 裡 `/pstack/` 之下的網址送出。首頁 `https://tenten.co/pstack` 不在金鑰範圍內，要在 Search Console 或 Bing 手動提交。
 - `tenten-index` MCP 的 `submit_url` 只收已啟用的文章頻道，不收 `/pstack` 網址。
+- 官網（姊妹資料夾，見 `.agents/siblings`）2026-12-08 已部署：`robots.txt` 宣告 `/pstack/sitemap.xml`、頁尾與「公司」選單的資源欄連到 `/pstack`、根目錄 `llms.txt` 有 Guides 段落。官網 repo push 到 `official` 的 `main` 就是正式部署，而且常有其他工作線的未提交變更，要用獨立 worktree 從 `official/main` 開分支改。
 - 稽核報告：`reports/pstack-seo-audit.html`。8 份原始稽核結果在 `reports/tenten.co-pstack-audit/findings/`（不進版控）。

@@ -2,7 +2,7 @@
 
 - 更新：2026-12-08 16:40，Claude Code
 - 基準：`main` 分支，commit `a15ec00` 之後的版本已推上 GitHub 並部署（Worker 版本 `2d60109e`）。
-- 進行中的任務：無。官網的三項配合修改已部署（官網 commit `d2c86b7`）：`robots.txt` 宣告 `/pstack/sitemap.xml`、頁尾與選單資源欄連到 `/pstack`、根目錄 `llms.txt` 新增 Guides 段落。官網工作區另一條工作線的導覽列改版（未部署）也加了 pstack 連結，已在官網的 `CODEX_HANDOFF.md` 註明整合時只留一筆。
+- 進行中的任務：無。既有 4 篇 pstack 文章都已加上連到 `/pstack` 的連結並上線（11 個頁面），也送出重新索引。
 
 ## 現況
 
@@ -28,6 +28,5 @@
 
 ## 待辦佇列
 
-1. Tenten 既有的 pstack 文章（learning、skills atlas、developer blog）加上連到 `/pstack` 的連結；這些不在官網 repo。
-2. 設定 PageSpeed Insights 的 API 金鑰後量 Core Web Vitals（目前沒有實驗室分數）。
-3. 內容：截圖、GIF 或示範影片；Playbook 中文導讀裡省略的長步驟細節；剩下的「優化」「複盤」「形狀」等用字。
+1. 設定 PageSpeed Insights 的 API 金鑰後量 Core Web Vitals（目前沒有實驗室分數）。
+2. 內容：截圖、GIF 或示範影片；Playbook 中文導讀裡省略的長步驟細節；剩下的「優化」「複盤」「形狀」等用字。

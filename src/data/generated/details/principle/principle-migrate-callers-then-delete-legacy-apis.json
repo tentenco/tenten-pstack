@@ -1,0 +1,19 @@
+{
+  "kind": "principle",
+  "slug": "principle-migrate-callers-then-delete-legacy-apis",
+  "sourcePath": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+  "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+  "rawMarkdown": "---\nname: principle-migrate-callers-then-delete-legacy-apis\ndescription: \"Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.\"\ndisable-model-invocation: true\n---\n\n# Migrate Callers Then Delete Legacy APIs\n\n- Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details\n\n**When this applies:**\n- No external users depend on backward compatibility\n- The project can absorb coordinated breaking changes\n- The new API is part of a simplification or refactor initiative\n",
+  "bodyMarkdown": "# Migrate Callers Then Delete Legacy APIs\n\n- Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details\n\n**When this applies:**\n- No external users depend on backward compatibility\n- The project can absorb coordinated breaking changes\n- The new API is part of a simplification or refactor initiative",
+  "headings": [
+    {
+      "level": 1,
+      "text": "Migrate Callers Then Delete Legacy APIs"
+    }
+  ],
+  "subfiles": {
+    "total": 0,
+    "preview": [],
+    "groups": []
+  }
+}

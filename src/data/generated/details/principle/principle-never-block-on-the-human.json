@@ -1,0 +1,19 @@
+{
+  "kind": "principle",
+  "slug": "principle-never-block-on-the-human",
+  "sourcePath": "skills/principle-never-block-on-the-human/SKILL.md",
+  "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md",
+  "rawMarkdown": "---\nname: principle-never-block-on-the-human\ndescription: \"Apply when tempted to ask 'should I do X?' on reversible work.\"\ndisable-model-invocation: true\n---\n\n# Never Block on the Human\n\nThe human supervises asynchronously. Agents must stay unblocked. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.\n\n- Proceed, then present. Do the work, show the result. Don't ask \"should I do X?\" Do X, explain why.\n- Make the system self-healing. When you notice a problem, log it and fix it in the next round.\n- Irreversible actions (force-push, delete production data, send external messages) still require confirmation.\n- Reversible actions (write code, edit notes, split tasks) should proceed without blocking.\n- Product direction comes from the human. Execution should not block.\n",
+  "bodyMarkdown": "# Never Block on the Human\n\nThe human supervises asynchronously. Agents must stay unblocked. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.\n\n- Proceed, then present. Do the work, show the result. Don't ask \"should I do X?\" Do X, explain why.\n- Make the system self-healing. When you notice a problem, log it and fix it in the next round.\n- Irreversible actions (force-push, delete production data, send external messages) still require confirmation.\n- Reversible actions (write code, edit notes, split tasks) should proceed without blocking.\n- Product direction comes from the human. Execution should not block.",
+  "headings": [
+    {
+      "level": 1,
+      "text": "Never Block on the Human"
+    }
+  ],
+  "subfiles": {
+    "total": 0,
+    "preview": [],
+    "groups": []
+  }
+}

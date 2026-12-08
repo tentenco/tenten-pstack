@@ -1,0 +1,25 @@
+{
+  "kind": "playbook",
+  "slug": "authoring-a-skill",
+  "sourcePath": "skills/poteto-mode/playbooks/authoring-a-skill.md",
+  "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md",
+  "rawMarkdown": "### Authoring or modifying a skill\n\n**You own the skill's voice.**\n\n1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).\n2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.\n3. Test cases if structural. Skip if subjective.\n4. Run **Opening a PR**.\n\nWhen in doubt, delete. Keep only prose that changes a decision. Tell it to do the thing and skip the reason. Explain only when the rule is confusing without one. Match tone to scope. Point at structural sources (types, READMEs, config) per the **encode-lessons-in-structure** principle skill. Delegate to other skills by path. Don't restate. A workflow you keep hitting but isn't captured → propose a new skill.\n\n**Reply:** summary of the skill, key design decisions, validation notes.\n",
+  "bodyMarkdown": "### Authoring or modifying a skill\n\n**You own the skill's voice.**\n\n1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).\n2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.\n3. Test cases if structural. Skip if subjective.\n4. Run **Opening a PR**.\n\nWhen in doubt, delete. Keep only prose that changes a decision. Tell it to do the thing and skip the reason. Explain only when the rule is confusing without one. Match tone to scope. Point at structural sources (types, READMEs, config) per the **encode-lessons-in-structure** principle skill. Delegate to other skills by path. Don't restate. A workflow you keep hitting but isn't captured → propose a new skill.\n\n**Reply:** summary of the skill, key design decisions, validation notes.",
+  "headings": [
+    {
+      "level": 3,
+      "text": "Authoring or modifying a skill"
+    }
+  ],
+  "steps": [
+    "Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).",
+    "Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.",
+    "Test cases if structural. Skip if subjective.",
+    "Run **Opening a PR**."
+  ],
+  "subfiles": {
+    "total": 0,
+    "preview": [],
+    "groups": []
+  }
+}

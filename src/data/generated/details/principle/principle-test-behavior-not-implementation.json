@@ -1,0 +1,19 @@
+{
+  "kind": "principle",
+  "slug": "principle-test-behavior-not-implementation",
+  "sourcePath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+  "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+  "rawMarkdown": "---\nname: principle-test-behavior-not-implementation\ndescription: \"Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change.\"\ndisable-model-invocation: true\n---\n\n# Test Behavior, Not Implementation\n\nA test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation.\n\nJudge each test against two imagined edits:\n\n- **Break the behavior** (a wrong value, a skipped or doubled effect). If the test still passes, it proves nothing. The usual causes are a loose assertion, an expected value computed by the code under test, and an assertion on data the test built itself.\n- **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.\n\nKeep a test that catches the first edit and survives the second. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair \"this never happens\" with a case where it does happen. Assert the error type that callers branch on, not the message.\n",
+  "bodyMarkdown": "# Test Behavior, Not Implementation\n\nA test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation.\n\nJudge each test against two imagined edits:\n\n- **Break the behavior** (a wrong value, a skipped or doubled effect). If the test still passes, it proves nothing. The usual causes are a loose assertion, an expected value computed by the code under test, and an assertion on data the test built itself.\n- **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.\n\nKeep a test that catches the first edit and survives the second. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair \"this never happens\" with a case where it does happen. Assert the error type that callers branch on, not the message.",
+  "headings": [
+    {
+      "level": 1,
+      "text": "Test Behavior, Not Implementation"
+    }
+  ],
+  "subfiles": {
+    "total": 0,
+    "preview": [],
+    "groups": []
+  }
+}

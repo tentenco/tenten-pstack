@@ -1,0 +1,14 @@
+{
+  "kind": "skill",
+  "slug": "bro",
+  "sourcePath": "skills/bro/SKILL.md",
+  "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md",
+  "rawMarkdown": "---\nname: bro\ndescription: Restate the last message in plain human language, with no jargon.\ndisable-model-invocation: true\n---\n\nRestate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.\n",
+  "bodyMarkdown": "Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.",
+  "headings": [],
+  "subfiles": {
+    "total": 0,
+    "preview": [],
+    "groups": []
+  }
+}

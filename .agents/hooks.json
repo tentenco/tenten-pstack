@@ -1,0 +1,25 @@
+{
+  "project-memory": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/agent-hook.py antigravity session-start",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/agent-hook.py antigravity prompt",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/agent-hook.py antigravity stop",
+        "timeout": 15
+      }
+    ]
+  }
+}

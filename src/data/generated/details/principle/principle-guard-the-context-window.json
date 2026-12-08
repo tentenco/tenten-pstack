@@ -1,0 +1,19 @@
+{
+  "kind": "principle",
+  "slug": "principle-guard-the-context-window",
+  "sourcePath": "skills/principle-guard-the-context-window/SKILL.md",
+  "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-guard-the-context-window/SKILL.md",
+  "rawMarkdown": "---\nname: principle-guard-the-context-window\ndescription: \"Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.\"\ndisable-model-invocation: true\n---\n\n# Guard the Context Window\n\n**Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.\n\n**Pattern:**\n- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.\n",
+  "bodyMarkdown": "# Guard the Context Window\n\n**Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.\n\n**Pattern:**\n- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.",
+  "headings": [
+    {
+      "level": 1,
+      "text": "Guard the Context Window"
+    }
+  ],
+  "subfiles": {
+    "total": 0,
+    "preview": [],
+    "groups": []
+  }
+}

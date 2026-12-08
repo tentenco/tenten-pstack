@@ -1,0 +1,37 @@
+{
+  "name": "tenten-pstack",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.3.0",
+  "scripts": {
+    "extract": "node scripts/extract-pstack.mjs",
+    "extract:check": "node scripts/extract-pstack.mjs --check",
+    "dev": "next dev --port 3215",
+    "build": "next build && node scripts/assemble-dist.mjs",
+    "start": "wrangler dev --port 3215",
+    "deploy": "pnpm build && wrangler deploy",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "doctor": "pnpm exec astryx doctor --built .next",
+    "verify": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.20",
+    "@astryxdesign/theme-neutral": "0.7.20",
+    "@heroicons/react": "^2.2.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.20",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.171.0"
+  }
+}

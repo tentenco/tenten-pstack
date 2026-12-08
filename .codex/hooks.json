@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'cat >/dev/null 2>&1 || true; root=$(git rev-parse --show-toplevel 2>/dev/null || pwd); [ -f \"$root/.agents/scripts/memory.sh\" ] && sh \"$root/.agents/scripts/memory.sh\" brief || true'",
+            "timeout": 10,
+            "statusMessage": "載入專案共用記憶摘要"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'root=$(git rev-parse --show-toplevel 2>/dev/null || pwd); [ -f \"$root/.agents/scripts/agent-hook.py\" ] && python3 \"$root/.agents/scripts/agent-hook.py\" codex prompt 2>/dev/null || true'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'root=$(git rev-parse --show-toplevel 2>/dev/null || pwd); [ -f \"$root/.agents/scripts/agent-hook.py\" ] && python3 \"$root/.agents/scripts/agent-hook.py\" codex stop 2>/dev/null || true'",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

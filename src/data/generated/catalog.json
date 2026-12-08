@@ -1,0 +1,2918 @@
+{
+  "meta": {
+    "name": "pstack",
+    "displayName": "pstack",
+    "version": "0.15.51",
+    "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+    "author": "Lauren Tan",
+    "authorHandle": "@poteto",
+    "license": "MIT",
+    "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
+    "repository": "https://github.com/cursor/plugins",
+    "commit": "ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8",
+    "shortCommit": "ecaecf2a",
+    "commitDate": "2026-12-07T18:08:01-08:00",
+    "counts": {
+      "totalSkills": 60,
+      "workflowSkills": 36,
+      "principles": 24,
+      "playbooks": 22,
+      "agents": 2,
+      "automations": 1,
+      "guides": 11
+    },
+    "contextBenchmarks": {
+      "potetoModeChars": 11200,
+      "workerChars": 1352,
+      "claudeAdapterChars": 6020,
+      "avgPlaybookChars": 2314,
+      "avgPrincipleChars": 904,
+      "totalWorkflowChars": 163858,
+      "autoInvocableSkills": [
+        "setup-pstack"
+      ],
+      "typicalCursorRunChars": 17578,
+      "typicalClaudeRunChars": 23598
+    }
+  },
+  "skills": [
+    {
+      "kind": "skill",
+      "slug": "architect",
+      "name": "architect",
+      "slashCommand": "/architect",
+      "claudeCommand": "/pstack:architect",
+      "description": "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape.",
+      "useWhenEn": "you're about to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first.",
+      "readmeExample": "design this instrumentation to be high signal with no false positives. /architect this first.",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 12,
+      "charCount": 722,
+      "estTokens": 181,
+      "wordCount": 69,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "arena"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/architect/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "figure-it-out",
+          "no-comments",
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "bug-fix",
+          "feature",
+          "investigation",
+          "perf-issue",
+          "prototype",
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "arena",
+      "name": "arena",
+      "slashCommand": "/arena",
+      "claudeCommand": "/pstack:arena",
+      "description": "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape.",
+      "useWhenEn": "you want N parallel attempts at the same thing, then to grab the best parts of each.",
+      "readmeExample": "/arena take my prompt to the arena verbatim. i want to compare their proposals with yours.",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 49,
+      "charCount": 4601,
+      "estTokens": 1151,
+      "wordCount": 679,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "principles": [
+          "principle-prove-it-works",
+          "principle-redesign-from-first-principles",
+          "principle-separate-before-serializing-shared-state"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/arena/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "architect",
+          "blast-radius",
+          "figure-it-out",
+          "interrogate",
+          "poteto-help",
+          "poteto-mode",
+          "setup-pstack"
+        ],
+        "playbooks": [
+          "eval",
+          "feature"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "automate-me",
+      "name": "automate-me",
+      "slashCommand": "/automate-me",
+      "claudeCommand": "/pstack:automate-me",
+      "description": "Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via create-skill + unslop, optionally pulling fresh evidence from recent transcripts.",
+      "useWhenEn": "you want your own `-mode` skill, drafted from how you've actually worked.",
+      "readmeExample": "/automate-me",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 105,
+      "charCount": 7270,
+      "estTokens": 1818,
+      "wordCount": 1018,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "poteto-mode",
+          "unslop"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/automate-me/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/automate-me/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help",
+          "recall"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "benchmark-checklist",
+      "name": "benchmark-checklist",
+      "slashCommand": "/benchmark-checklist",
+      "claudeCommand": "/pstack:benchmark-checklist",
+      "description": "Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you measured.",
+      "useWhenEn": "you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 40,
+      "charCount": 4965,
+      "estTokens": 1242,
+      "wordCount": 831,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": [
+          "hillclimb",
+          "perf-issue"
+        ]
+      },
+      "sourcePath": "skills/benchmark-checklist/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/benchmark-checklist/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "hillclimb",
+          "perf-issue"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "blast-radius",
+      "name": "blast-radius",
+      "slashCommand": "/blast-radius",
+      "claudeCommand": "/pstack:blast-radius",
+      "description": "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust.",
+      "useWhenEn": "you have a small-looking change and want to know what else it could break, with the one fact it's safe because of proven by running code, not asserted.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 51,
+      "charCount": 3819,
+      "estTokens": 955,
+      "wordCount": 641,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "arena",
+          "how",
+          "unslop",
+          "why"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/blast-radius/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "bro",
+      "name": "bro",
+      "slashCommand": "/bro",
+      "claudeCommand": "/pstack:bro",
+      "description": "Restate the last message in plain human language, with no jargon.",
+      "useWhenEn": "you want the last message restated in plain human language, no jargon.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 8,
+      "charCount": 267,
+      "estTokens": 67,
+      "wordCount": 22,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/bro/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/bro/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "ketchup",
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "correct",
+      "name": "correct",
+      "slashCommand": "/correct",
+      "claudeCommand": "/pstack:correct",
+      "description": "Find the mistakes agents keep repeating in this repo and make each one impossible. Try architecture first, then types, then a lint whose error names the fix, then a test, and write docs last. Prove each check fails on a real past mistake. Repeat this each time the operator corrects you. Use for /correct.",
+      "useWhenEn": "you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it.",
+      "readmeExample": "/correct",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 33,
+      "charCount": 2478,
+      "estTokens": 620,
+      "wordCount": 374,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/correct/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/correct/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "create-formal-verification-skill",
+      "name": "create-formal-verification-skill",
+      "slashCommand": "/create-formal-verification-skill",
+      "claudeCommand": "/pstack:create-formal-verification-skill",
+      "description": "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, \"model-check this race\", \"prove this invariant\", or when concurrency, retries, state machines, parsers, or unsafe code need more than tests.",
+      "useWhenEn": "tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 44,
+      "charCount": 5626,
+      "estTokens": 1407,
+      "wordCount": 927,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "maintain-formal-verification-skill",
+          "statechart"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/create-formal-verification-skill/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/create-formal-verification-skill/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "maintain-formal-verification-skill",
+          "poteto-help",
+          "setup-pstack"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "create-verification-skill",
+      "name": "create-verification-skill",
+      "slashCommand": "/create-verification-skill",
+      "claudeCommand": "/pstack:create-verification-skill",
+      "description": "Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has no scripted way to prove UI/CLI/service behavior.",
+      "useWhenEn": "your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 45,
+      "charCount": 6523,
+      "estTokens": 1631,
+      "wordCount": 1010,
+      "extraFileCount": 3,
+      "refs": {
+        "skills": [
+          "maintain-verification-skill"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/create-verification-skill/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "maintain-verification-skill",
+          "poteto-help",
+          "setup-pstack"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "figure-it-out",
+      "name": "figure-it-out",
+      "slashCommand": "/figure-it-out",
+      "claudeCommand": "/pstack:figure-it-out",
+      "description": "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out or 'figure it out'.",
+      "useWhenEn": "no bundled playbook fits. designs a rigorous, auditable playbook for the task.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 53,
+      "charCount": 4084,
+      "estTokens": 1021,
+      "wordCount": 598,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "architect",
+          "arena",
+          "poteto-mode",
+          "show-me-your-work"
+        ],
+        "principles": [
+          "principle-encode-lessons-in-structure",
+          "principle-foundational-thinking",
+          "principle-laziness-protocol",
+          "principle-never-block-on-the-human",
+          "principle-prove-it-works",
+          "principle-separate-before-serializing-shared-state",
+          "principle-sequence-verifiable-units"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/figure-it-out/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "how",
+      "name": "how",
+      "slashCommand": "/how",
+      "claudeCommand": "/pstack:how",
+      "description": "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation.",
+      "useWhenEn": "you want a walkthrough of how a subsystem works.",
+      "readmeExample": "/how do we cancel runs? do we have an n+1 when we look up every run to cancel?",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 22,
+      "charCount": 1207,
+      "estTokens": 302,
+      "wordCount": 133,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/how/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/how/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "blast-radius",
+          "poteto-help",
+          "teach"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "in-your-own-words",
+      "name": "in-your-own-words",
+      "slashCommand": "/in-your-own-words",
+      "claudeCommand": "/pstack:in-your-own-words",
+      "description": "Restate in your own words what you think the user's goals are and what problem they're trying to solve. Use for /in-your-own-words.",
+      "useWhenEn": "you want the agent to play back your goal and the problem before it starts. runs only when you type `/in-your-own-words`.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 8,
+      "charCount": 315,
+      "estTokens": 79,
+      "wordCount": 19,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/in-your-own-words/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/in-your-own-words/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "interrogate",
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "interrogate",
+      "name": "interrogate",
+      "slashCommand": "/interrogate",
+      "claudeCommand": "/pstack:interrogate",
+      "description": "Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". Adversaries try to break a change or design, and only findings proven by a run survive.",
+      "useWhenEn": "you have a diff and want different models to try to break it, keeping only findings a run proves.",
+      "readmeExample": "/interrogate review this pr.",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 32,
+      "charCount": 2314,
+      "estTokens": 579,
+      "wordCount": 341,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "arena",
+          "in-your-own-words"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/interrogate/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "bug-fix",
+          "feature"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "ketchup",
+      "name": "ketchup",
+      "slashCommand": "/ketchup",
+      "claudeCommand": "/pstack:ketchup",
+      "description": "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /ketchup.",
+      "useWhenEn": "you want what changed in this chat since your last message, in plain words and small visuals, with every item waiting on you listed and decidable from the reply alone, even when that makes the reply long.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 44,
+      "charCount": 6426,
+      "estTokens": 1607,
+      "wordCount": 1150,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "bro"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/ketchup/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "ketchup-video",
+          "poteto-help"
+        ],
+        "playbooks": [
+          "autopilot-full"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "ketchup-video",
+      "name": "ketchup-video",
+      "slashCommand": "/ketchup-video",
+      "claudeCommand": "/pstack:ketchup-video",
+      "description": "Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Use for /ketchup-video.",
+      "useWhenEn": "you want the `/ketchup` catch-up as a short subtitled video of slides, with the calls waiting on you as text under it.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 30,
+      "charCount": 3887,
+      "estTokens": 972,
+      "wordCount": 673,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "ketchup"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/ketchup-video/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/ketchup-video/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "maintain-formal-verification-skill",
+      "name": "maintain-formal-verification-skill",
+      "slashCommand": "/maintain-formal-verification-skill",
+      "claudeCommand": "/pstack:maintain-formal-verification-skill",
+      "description": "Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, and say whether each failure is drift in the verification or a bug in the code. Use for /maintain-formal-verification-skill, \"is the model still true to the code\", or after merges and refactors that touched verified code without rechecking it.",
+      "useWhenEn": "code your formal verification covers has changed since it was last checked. updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 59,
+      "charCount": 7012,
+      "estTokens": 1753,
+      "wordCount": 1156,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "create-formal-verification-skill"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/maintain-formal-verification-skill/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-formal-verification-skill/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "create-formal-verification-skill",
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "maintain-verification-skill",
+      "name": "maintain-verification-skill",
+      "slashCommand": "/maintain-verification-skill",
+      "claudeCommand": "/pstack:maintain-verification-skill",
+      "description": "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections. Use for /maintain-verification-skill or \"audit the verify skill\".",
+      "useWhenEn": "your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 40,
+      "charCount": 4890,
+      "estTokens": 1223,
+      "wordCount": 720,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "create-verification-skill"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/maintain-verification-skill/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "create-verification-skill",
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "make-bot-ui",
+      "name": "make-bot-ui",
+      "slashCommand": "/make-bot-ui",
+      "claudeCommand": "/pstack:make-bot-ui",
+      "description": "Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on Tailscale.",
+      "useWhenEn": "you want a page or dashboard whose buttons wake a Grok Bot over a webhook, including the sender-key handoff and Tailscale.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 116,
+      "charCount": 4649,
+      "estTokens": 1163,
+      "wordCount": 713,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/make-bot-ui/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/make-bot-ui/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "no-comments",
+      "name": "no-comments",
+      "slashCommand": "/no-comments",
+      "claudeCommand": "/pstack:no-comments",
+      "description": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
+      "useWhenEn": "strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 25,
+      "charCount": 2668,
+      "estTokens": 667,
+      "wordCount": 378,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "architect",
+          "poteto-mode",
+          "why"
+        ],
+        "principles": [
+          "principle-fix-root-causes",
+          "principle-redesign-from-first-principles"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/no-comments/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "autopilot-full"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "no-prose",
+      "name": "no-prose",
+      "slashCommand": "/no-prose",
+      "claudeCommand": "/pstack:no-prose",
+      "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
+      "useWhenEn": "you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation.",
+      "readmeExample": "/no-prose",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 47,
+      "charCount": 4332,
+      "estTokens": 1083,
+      "wordCount": 635,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "principles": [
+          "principle-encode-lessons-in-structure"
+        ],
+        "playbooks": [
+          "eval"
+        ]
+      },
+      "sourcePath": "skills/no-prose/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "poteto-help",
+      "name": "poteto-help",
+      "slashCommand": "/poteto-help",
+      "claudeCommand": "/pstack:poteto-help",
+      "description": "Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Type /poteto-help with a question.",
+      "useWhenEn": "you're new to pstack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `/poteto-help`.",
+      "readmeExample": "/poteto-help which skill should i use to review this branch?",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 166,
+      "charCount": 15960,
+      "estTokens": 3990,
+      "wordCount": 2429,
+      "extraFileCount": 2,
+      "refs": {
+        "skills": [
+          "architect",
+          "arena",
+          "automate-me",
+          "benchmark-checklist",
+          "blast-radius",
+          "bro",
+          "correct",
+          "create-formal-verification-skill",
+          "create-verification-skill",
+          "figure-it-out",
+          "how",
+          "in-your-own-words",
+          "interrogate",
+          "ketchup",
+          "ketchup-video",
+          "maintain-formal-verification-skill",
+          "maintain-verification-skill",
+          "make-bot-ui",
+          "no-comments",
+          "no-prose",
+          "poteto-mode",
+          "recall",
+          "reflect",
+          "reframe",
+          "setup-pstack",
+          "sharpen",
+          "show-me-your-work",
+          "statechart",
+          "swarm",
+          "tdd",
+          "teach",
+          "technical-writing",
+          "typescript-best-practices",
+          "unslop",
+          "why"
+        ],
+        "principles": [],
+        "playbooks": [
+          "multi-phase-plan"
+        ]
+      },
+      "sourcePath": "skills/poteto-help/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-help/SKILL.md",
+      "referencedBy": {
+        "skills": [],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "poteto-mode",
+      "name": "poteto-mode",
+      "slashCommand": "/poteto-mode",
+      "claudeCommand": "/pstack:poteto-mode",
+      "description": "poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.",
+      "useWhenEn": "default entry point for any non-trivial task.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": "crown",
+      "color": "yellow",
+      "paths": [],
+      "lineCount": 111,
+      "charCount": 11200,
+      "estTokens": 2800,
+      "wordCount": 1681,
+      "extraFileCount": 40,
+      "refs": {
+        "skills": [
+          "architect",
+          "arena",
+          "benchmark-checklist",
+          "figure-it-out",
+          "interrogate",
+          "no-comments",
+          "setup-pstack",
+          "show-me-your-work",
+          "swarm",
+          "technical-writing",
+          "unslop"
+        ],
+        "principles": [
+          "principle-attack-the-premise",
+          "principle-boundary-discipline",
+          "principle-build-the-lever",
+          "principle-encode-lessons-in-structure",
+          "principle-exhaust-the-design-space",
+          "principle-experience-first",
+          "principle-explain-the-number",
+          "principle-fix-root-causes",
+          "principle-foundational-thinking",
+          "principle-guard-the-context-window",
+          "principle-laziness-protocol",
+          "principle-make-operations-idempotent",
+          "principle-migrate-callers-then-delete-legacy-apis",
+          "principle-minimize-reader-load",
+          "principle-model-the-domain",
+          "principle-never-block-on-the-human",
+          "principle-prove-it-works",
+          "principle-redesign-from-first-principles",
+          "principle-separate-before-serializing-shared-state",
+          "principle-sequence-verifiable-units",
+          "principle-subtract-before-you-add",
+          "principle-type-system-discipline"
+        ],
+        "playbooks": [
+          "babysit",
+          "bug-fix",
+          "hillclimb",
+          "perf-issue",
+          "prototype",
+          "shipping"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "arena",
+          "automate-me",
+          "figure-it-out",
+          "no-comments",
+          "no-prose",
+          "poteto-help",
+          "recall",
+          "show-me-your-work",
+          "swarm"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "recall",
+      "name": "recall",
+      "slashCommand": "/recall",
+      "claudeCommand": "/pstack:recall",
+      "description": "Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work.",
+      "useWhenEn": "you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 36,
+      "charCount": 5176,
+      "estTokens": 1294,
+      "wordCount": 796,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "automate-me",
+          "poteto-mode",
+          "unslop"
+        ],
+        "principles": [],
+        "playbooks": [
+          "session-pickup"
+        ]
+      },
+      "sourcePath": "skills/recall/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/recall/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "reflect",
+      "name": "reflect",
+      "slashCommand": "/reflect",
+      "claudeCommand": "/pstack:reflect",
+      "description": "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect.",
+      "useWhenEn": "a long task landed and you want the recipe captured as a skill edit.",
+      "readmeExample": "/reflect that took too long. capture what we learned so the next run doesn't repeat it.",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 18,
+      "charCount": 1396,
+      "estTokens": 349,
+      "wordCount": 195,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/reflect/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "reframe",
+      "name": "reframe",
+      "slashCommand": "/reframe",
+      "claudeCommand": "/pstack:reframe",
+      "description": "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe.",
+      "useWhenEn": "you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/reframe`.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 17,
+      "charCount": 1330,
+      "estTokens": 333,
+      "wordCount": 202,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/reframe/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "setup-pstack",
+      "name": "setup-pstack",
+      "slashCommand": "/setup-pstack",
+      "claudeCommand": "/pstack:setup-pstack",
+      "description": "Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, \"configure pstack models\", \"pstack budget\", or changing pstack's model choices.",
+      "useWhenEn": "you want to pick which models pstack uses per role. detects your models and writes a config rule.",
+      "readmeExample": null,
+      "disableModelInvocation": false,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 81,
+      "charCount": 8745,
+      "estTokens": 2187,
+      "wordCount": 1226,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "arena",
+          "create-formal-verification-skill",
+          "create-verification-skill"
+        ],
+        "principles": [],
+        "playbooks": [
+          "bug-fix",
+          "hillclimb",
+          "perf-issue"
+        ]
+      },
+      "sourcePath": "skills/setup-pstack/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/setup-pstack/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "sharpen",
+      "name": "sharpen",
+      "slashCommand": "/sharpen",
+      "claudeCommand": "/pstack:sharpen",
+      "description": "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen.",
+      "useWhenEn": "you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `/sharpen`.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 17,
+      "charCount": 816,
+      "estTokens": 204,
+      "wordCount": 124,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/sharpen/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "show-me-your-work",
+      "name": "show-me-your-work",
+      "slashCommand": "/show-me-your-work",
+      "claudeCommand": "/pstack:show-me-your-work",
+      "description": "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away.",
+      "useWhenEn": "you want a reviewable decision trail. logs decisions to a tsv you can commit.",
+      "readmeExample": "/show-me-your-work keep a decision trail i can review when i'm back.",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 83,
+      "charCount": 6522,
+      "estTokens": 1631,
+      "wordCount": 904,
+      "extraFileCount": 2,
+      "refs": {
+        "skills": [
+          "poteto-mode",
+          "unslop"
+        ],
+        "principles": [
+          "principle-encode-lessons-in-structure"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/show-me-your-work/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "figure-it-out",
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "autonomous-run",
+          "autopilot-full",
+          "hillclimb"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "statechart",
+      "name": "statechart",
+      "slashCommand": "/statechart",
+      "claudeCommand": "/pstack:statechart",
+      "description": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.",
+      "useWhenEn": "someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 139,
+      "charCount": 13297,
+      "estTokens": 3325,
+      "wordCount": 2118,
+      "extraFileCount": 497,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/statechart/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/statechart/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "create-formal-verification-skill",
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "swarm",
+      "name": "swarm",
+      "slashCommand": "/swarm",
+      "claudeCommand": "/pstack:swarm",
+      "description": "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration.",
+      "useWhenEn": "you want N parallel workers across different slices or races, then one aggregated report.",
+      "readmeExample": "/swarm check every package under packages/ against its check.sh. one worker per package. one report.",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 42,
+      "charCount": 2718,
+      "estTokens": 680,
+      "wordCount": 423,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/swarm/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "autopilot-full"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "tdd",
+      "name": "tdd",
+      "slashCommand": "/tdd",
+      "claudeCommand": "/pstack:tdd",
+      "description": "Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested.",
+      "useWhenEn": "you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix.",
+      "readmeExample": "/tdd implement",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 43,
+      "charCount": 3143,
+      "estTokens": 786,
+      "wordCount": 443,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/tdd/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": [
+          "bug-fix"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "teach",
+      "name": "teach",
+      "slashCommand": "/teach",
+      "claudeCommand": "/pstack:teach",
+      "description": "Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'.",
+      "useWhenEn": "you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 22,
+      "charCount": 5370,
+      "estTokens": 1343,
+      "wordCount": 920,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "how",
+          "unslop",
+          "why"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/teach/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/teach/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "technical-writing",
+      "name": "technical-writing",
+      "slashCommand": "/technical-writing",
+      "claudeCommand": "/pstack:technical-writing",
+      "description": "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages.",
+      "useWhenEn": "layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 71,
+      "charCount": 4434,
+      "estTokens": 1109,
+      "wordCount": 709,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [
+          "unslop"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/technical-writing/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help",
+          "poteto-mode"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "typescript-best-practices",
+      "name": "typescript-best-practices",
+      "slashCommand": "/typescript-best-practices",
+      "claudeCommand": "/pstack:typescript-best-practices",
+      "description": "TypeScript best practices. Use when reading or editing any .ts or .tsx file.",
+      "useWhenEn": "you're reading or editing typescript. grounds the type-system-discipline principle in syntax.",
+      "readmeExample": null,
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [
+        "**/*.ts",
+        "**/*.tsx"
+      ],
+      "lineCount": 32,
+      "charCount": 2765,
+      "estTokens": 692,
+      "wordCount": 414,
+      "extraFileCount": 1,
+      "refs": {
+        "skills": [],
+        "principles": [
+          "principle-boundary-discipline",
+          "principle-type-system-discipline"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/typescript-best-practices/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/typescript-best-practices/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-help"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "unslop",
+      "name": "unslop",
+      "slashCommand": "/unslop",
+      "claudeCommand": "/pstack:unslop",
+      "description": "Cut AI tells from any writing.",
+      "useWhenEn": "you're cleaning up writing. removes AI tells.",
+      "readmeExample": "can we unslop and tighten the new changes?",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 41,
+      "charCount": 2380,
+      "estTokens": 595,
+      "wordCount": 381,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/unslop/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "automate-me",
+          "blast-radius",
+          "poteto-help",
+          "poteto-mode",
+          "recall",
+          "show-me-your-work",
+          "teach",
+          "technical-writing"
+        ],
+        "playbooks": [
+          "investigation"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "slug": "why",
+      "name": "why",
+      "slashCommand": "/why",
+      "claudeCommand": "/pstack:why",
+      "description": "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior.",
+      "useWhenEn": "you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer.",
+      "readmeExample": "/why is this feature flag not on yet?",
+      "disableModelInvocation": true,
+      "icon": null,
+      "color": null,
+      "paths": [],
+      "lineCount": 10,
+      "charCount": 551,
+      "estTokens": 138,
+      "wordCount": 50,
+      "extraFileCount": 0,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/why/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/why/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "blast-radius",
+          "no-comments",
+          "poteto-help",
+          "teach"
+        ],
+        "playbooks": [
+          "bug-fix",
+          "investigation"
+        ]
+      }
+    }
+  ],
+  "principles": [
+    {
+      "kind": "principle",
+      "slug": "principle-attack-the-premise",
+      "shortName": "attack-the-premise",
+      "title": "Attack the Premise",
+      "group": "core",
+      "ruleEn": "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.",
+      "description": "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.",
+      "slashCommand": "/principle-attack-the-premise",
+      "claudeCommand": "/pstack:principle-attack-the-premise",
+      "disableModelInvocation": true,
+      "lineCount": 16,
+      "charCount": 958,
+      "estTokens": 240,
+      "wordCount": 129,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-attack-the-premise/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-boundary-discipline",
+      "shortName": "boundary-discipline",
+      "title": "Boundary Discipline",
+      "group": "architecture",
+      "ruleEn": "Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
+      "description": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
+      "slashCommand": "/principle-boundary-discipline",
+      "claudeCommand": "/pstack:principle-boundary-discipline",
+      "disableModelInvocation": true,
+      "lineCount": 12,
+      "charCount": 911,
+      "estTokens": 228,
+      "wordCount": 100,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-boundary-discipline/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode",
+          "typescript-best-practices"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-build-the-lever",
+      "shortName": "build-the-lever",
+      "title": "Build the Lever",
+      "group": "core",
+      "ruleEn": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.",
+      "description": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.",
+      "slashCommand": "/principle-build-the-lever",
+      "claudeCommand": "/pstack:principle-build-the-lever",
+      "disableModelInvocation": true,
+      "lineCount": 15,
+      "charCount": 1127,
+      "estTokens": 282,
+      "wordCount": 141,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-build-the-lever/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-build-the-lever/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "hillclimb",
+          "worktree-cleanup"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-encode-lessons-in-structure",
+      "shortName": "encode-lessons-in-structure",
+      "title": "Encode Lessons in Structure",
+      "group": "meta",
+      "ruleEn": "Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.",
+      "description": "Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.",
+      "slashCommand": "/principle-encode-lessons-in-structure",
+      "claudeCommand": "/pstack:principle-encode-lessons-in-structure",
+      "disableModelInvocation": true,
+      "lineCount": 12,
+      "charCount": 558,
+      "estTokens": 140,
+      "wordCount": 43,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-encode-lessons-in-structure/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "figure-it-out",
+          "no-prose",
+          "poteto-mode",
+          "show-me-your-work"
+        ],
+        "playbooks": [
+          "authoring-a-skill",
+          "worktree-cleanup"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-exhaust-the-design-space",
+      "shortName": "exhaust-the-design-space",
+      "title": "Exhaust the Design Space",
+      "group": "core",
+      "ruleEn": "Build 2-3 competing prototypes and compare side by side before committing.",
+      "description": "Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing.",
+      "slashCommand": "/principle-exhaust-the-design-space",
+      "claudeCommand": "/pstack:principle-exhaust-the-design-space",
+      "disableModelInvocation": true,
+      "lineCount": 10,
+      "charCount": 395,
+      "estTokens": 99,
+      "wordCount": 20,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-exhaust-the-design-space/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-exhaust-the-design-space/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "prototype"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-experience-first",
+      "shortName": "experience-first",
+      "title": "Experience First",
+      "group": "core",
+      "ruleEn": "Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
+      "description": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
+      "slashCommand": "/principle-experience-first",
+      "claudeCommand": "/pstack:principle-experience-first",
+      "disableModelInvocation": true,
+      "lineCount": 20,
+      "charCount": 1184,
+      "estTokens": 296,
+      "wordCount": 148,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-experience-first/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-experience-first/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-explain-the-number",
+      "shortName": "explain-the-number",
+      "title": "Explain the Number",
+      "group": "verification",
+      "ruleEn": "Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.",
+      "description": "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.",
+      "slashCommand": "/principle-explain-the-number",
+      "claudeCommand": "/pstack:principle-explain-the-number",
+      "disableModelInvocation": true,
+      "lineCount": 15,
+      "charCount": 1200,
+      "estTokens": 300,
+      "wordCount": 146,
+      "refs": {
+        "skills": [
+          "benchmark-checklist"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-explain-the-number/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-explain-the-number/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-fix-root-causes",
+      "shortName": "fix-root-causes",
+      "title": "Fix Root Causes",
+      "group": "verification",
+      "ruleEn": "Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.",
+      "description": "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.",
+      "slashCommand": "/principle-fix-root-causes",
+      "claudeCommand": "/pstack:principle-fix-root-causes",
+      "disableModelInvocation": true,
+      "lineCount": 15,
+      "charCount": 1060,
+      "estTokens": 265,
+      "wordCount": 149,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-fix-root-causes/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-fix-root-causes/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "no-comments",
+          "poteto-mode"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-foundational-thinking",
+      "shortName": "foundational-thinking",
+      "title": "Foundational Thinking",
+      "group": "core",
+      "ruleEn": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.",
+      "description": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.",
+      "slashCommand": "/principle-foundational-thinking",
+      "claudeCommand": "/pstack:principle-foundational-thinking",
+      "disableModelInvocation": true,
+      "lineCount": 14,
+      "charCount": 807,
+      "estTokens": 202,
+      "wordCount": 76,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-foundational-thinking/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-foundational-thinking/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "figure-it-out",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-guard-the-context-window",
+      "shortName": "guard-the-context-window",
+      "title": "Guard the Context Window",
+      "group": "delegation",
+      "ruleEn": "Route bulk to subagents; keep summaries in the main thread, not raw payloads.",
+      "description": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.",
+      "slashCommand": "/principle-guard-the-context-window",
+      "claudeCommand": "/pstack:principle-guard-the-context-window",
+      "disableModelInvocation": true,
+      "lineCount": 13,
+      "charCount": 519,
+      "estTokens": 130,
+      "wordCount": 35,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-guard-the-context-window/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-guard-the-context-window/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "hillclimb",
+          "runtime-forensics",
+          "session-pickup",
+          "trace-forensics",
+          "worktree-cleanup"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-laziness-protocol",
+      "shortName": "laziness-protocol",
+      "title": "Laziness Protocol",
+      "group": "core",
+      "ruleEn": "Bias toward deletion and the smallest change that solves the problem.",
+      "description": "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
+      "slashCommand": "/principle-laziness-protocol",
+      "claudeCommand": "/pstack:principle-laziness-protocol",
+      "disableModelInvocation": true,
+      "lineCount": 11,
+      "charCount": 552,
+      "estTokens": 138,
+      "wordCount": 47,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-laziness-protocol/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-laziness-protocol/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "figure-it-out",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "hillclimb",
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-make-operations-idempotent",
+      "shortName": "make-operations-idempotent",
+      "title": "Make Operations Idempotent",
+      "group": "architecture",
+      "ruleEn": "Converge to the same end state regardless of partial prior runs.",
+      "description": "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs.",
+      "slashCommand": "/principle-make-operations-idempotent",
+      "claudeCommand": "/pstack:principle-make-operations-idempotent",
+      "disableModelInvocation": true,
+      "lineCount": 16,
+      "charCount": 1052,
+      "estTokens": 263,
+      "wordCount": 133,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-make-operations-idempotent/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-migrate-callers-then-delete-legacy-apis",
+      "shortName": "migrate-callers-then-delete-legacy-apis",
+      "title": "Migrate Callers Then Delete Legacy APIs",
+      "group": "architecture",
+      "ruleEn": "Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.",
+      "description": "Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.",
+      "slashCommand": "/principle-migrate-callers-then-delete-legacy-apis",
+      "claudeCommand": "/pstack:principle-migrate-callers-then-delete-legacy-apis",
+      "disableModelInvocation": true,
+      "lineCount": 15,
+      "charCount": 637,
+      "estTokens": 160,
+      "wordCount": 55,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-minimize-reader-load",
+      "shortName": "minimize-reader-load",
+      "title": "Minimize Reader Load",
+      "group": "core",
+      "ruleEn": "Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.",
+      "description": "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.",
+      "slashCommand": "/principle-minimize-reader-load",
+      "claudeCommand": "/pstack:principle-minimize-reader-load",
+      "disableModelInvocation": true,
+      "lineCount": 16,
+      "charCount": 1004,
+      "estTokens": 251,
+      "wordCount": 123,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-minimize-reader-load/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-model-the-domain",
+      "shortName": "model-the-domain",
+      "title": "Model the Domain",
+      "group": "architecture",
+      "ruleEn": "Encode the domain in a structure instead of scattered conditionals.",
+      "description": "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.",
+      "slashCommand": "/principle-model-the-domain",
+      "claudeCommand": "/pstack:principle-model-the-domain",
+      "disableModelInvocation": true,
+      "lineCount": 16,
+      "charCount": 1035,
+      "estTokens": 259,
+      "wordCount": 138,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-model-the-domain/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-model-the-domain/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "feature",
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-never-block-on-the-human",
+      "shortName": "never-block-on-the-human",
+      "title": "Never Block on the Human",
+      "group": "delegation",
+      "ruleEn": "Proceed, present the result, let the human course-correct after the fact; reserve confirmation for irreversible actions.",
+      "description": "Apply when tempted to ask 'should I do X?' on reversible work.",
+      "slashCommand": "/principle-never-block-on-the-human",
+      "claudeCommand": "/pstack:principle-never-block-on-the-human",
+      "disableModelInvocation": true,
+      "lineCount": 16,
+      "charCount": 910,
+      "estTokens": 228,
+      "wordCount": 117,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-never-block-on-the-human/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-never-block-on-the-human/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "figure-it-out",
+          "poteto-mode"
+        ],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-outcome-oriented-execution",
+      "shortName": "outcome-oriented-execution",
+      "title": "Outcome-Oriented Execution",
+      "group": "core",
+      "ruleEn": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
+      "description": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
+      "slashCommand": "/principle-outcome-oriented-execution",
+      "claudeCommand": "/pstack:principle-outcome-oriented-execution",
+      "disableModelInvocation": true,
+      "lineCount": 22,
+      "charCount": 1078,
+      "estTokens": 270,
+      "wordCount": 105,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-outcome-oriented-execution/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+      "referencedBy": {
+        "skills": [],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-prove-it-works",
+      "shortName": "prove-it-works",
+      "title": "Prove It Works",
+      "group": "verification",
+      "ruleEn": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'.",
+      "description": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'",
+      "slashCommand": "/principle-prove-it-works",
+      "claudeCommand": "/pstack:principle-prove-it-works",
+      "disableModelInvocation": true,
+      "lineCount": 12,
+      "charCount": 768,
+      "estTokens": 192,
+      "wordCount": 82,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-prove-it-works/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "arena",
+          "figure-it-out",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "hillclimb",
+          "refactoring",
+          "session-pickup",
+          "worktree-cleanup"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-redesign-from-first-principles",
+      "shortName": "redesign-from-first-principles",
+      "title": "Redesign From First Principles",
+      "group": "core",
+      "ruleEn": "Redesign as if the requirement had been a foundational assumption from day one, instead of bolting it on.",
+      "description": "Apply when integrating a new requirement into an existing design.",
+      "slashCommand": "/principle-redesign-from-first-principles",
+      "claudeCommand": "/pstack:principle-redesign-from-first-principles",
+      "disableModelInvocation": true,
+      "lineCount": 17,
+      "charCount": 758,
+      "estTokens": 190,
+      "wordCount": 93,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-redesign-from-first-principles/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-redesign-from-first-principles/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "arena",
+          "no-comments",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-separate-before-serializing-shared-state",
+      "shortName": "separate-before-serializing-shared-state",
+      "title": "Separate Before Serializing Shared State",
+      "group": "architecture",
+      "ruleEn": "Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.",
+      "description": "Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.",
+      "slashCommand": "/principle-separate-before-serializing-shared-state",
+      "claudeCommand": "/pstack:principle-separate-before-serializing-shared-state",
+      "disableModelInvocation": true,
+      "lineCount": 12,
+      "charCount": 947,
+      "estTokens": 237,
+      "wordCount": 102,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "arena",
+          "figure-it-out",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "feature",
+          "hillclimb",
+          "visual-parity"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-sequence-verifiable-units",
+      "shortName": "sequence-verifiable-units",
+      "title": "Sequence work into verifiable units",
+      "group": "verification",
+      "ruleEn": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.",
+      "description": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.",
+      "slashCommand": "/principle-sequence-verifiable-units",
+      "claudeCommand": "/pstack:principle-sequence-verifiable-units",
+      "disableModelInvocation": true,
+      "lineCount": 14,
+      "charCount": 883,
+      "estTokens": 221,
+      "wordCount": 94,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-sequence-verifiable-units/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "figure-it-out",
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "autonomous-run",
+          "bug-fix",
+          "feature",
+          "hillclimb",
+          "multi-phase-plan",
+          "perf-issue",
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-subtract-before-you-add",
+      "shortName": "subtract-before-you-add",
+      "title": "Subtract Before You Add",
+      "group": "core",
+      "ruleEn": "Remove dead weight, redundant validators, and stub references first, then build on the simpler base.",
+      "description": "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base.",
+      "slashCommand": "/principle-subtract-before-you-add",
+      "claudeCommand": "/pstack:principle-subtract-before-you-add",
+      "disableModelInvocation": true,
+      "lineCount": 19,
+      "charCount": 909,
+      "estTokens": 228,
+      "wordCount": 102,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-subtract-before-you-add/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "playbooks": [
+          "refactoring"
+        ]
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-test-behavior-not-implementation",
+      "shortName": "test-behavior-not-implementation",
+      "title": "Test Behavior, Not Implementation",
+      "group": "verification",
+      "ruleEn": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change.",
+      "description": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change.",
+      "slashCommand": "/principle-test-behavior-not-implementation",
+      "claudeCommand": "/pstack:principle-test-behavior-not-implementation",
+      "disableModelInvocation": true,
+      "lineCount": 17,
+      "charCount": 1408,
+      "estTokens": 352,
+      "wordCount": 188,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "referencedBy": {
+        "skills": [],
+        "playbooks": []
+      }
+    },
+    {
+      "kind": "principle",
+      "slug": "principle-type-system-discipline",
+      "shortName": "type-system-discipline",
+      "title": "Type System Discipline",
+      "group": "architecture",
+      "ruleEn": "Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas.",
+      "description": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas.",
+      "slashCommand": "/principle-type-system-discipline",
+      "claudeCommand": "/pstack:principle-type-system-discipline",
+      "disableModelInvocation": true,
+      "lineCount": 16,
+      "charCount": 1036,
+      "estTokens": 259,
+      "wordCount": 101,
+      "refs": {
+        "skills": [
+          "typescript-best-practices"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/principle-type-system-discipline/SKILL.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/principle-type-system-discipline/SKILL.md",
+      "referencedBy": {
+        "skills": [
+          "poteto-mode",
+          "typescript-best-practices"
+        ],
+        "playbooks": []
+      }
+    }
+  ],
+  "playbooks": [
+    {
+      "kind": "playbook",
+      "slug": "authoring-a-skill",
+      "title": "Authoring or modifying a skill",
+      "label": "authoring a skill",
+      "summaryEn": "writing or editing a SKILL.md.",
+      "stepCount": 4,
+      "lineCount": 13,
+      "charCount": 829,
+      "estTokens": 208,
+      "wordCount": 127,
+      "refs": {
+        "skills": [],
+        "principles": [
+          "principle-encode-lessons-in-structure"
+        ],
+        "playbooks": [
+          "opening-a-pr"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/authoring-a-skill.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "autonomous-run",
+      "title": "Autonomous run",
+      "label": "autonomous run",
+      "summaryEn": "drive a long task to completion without stopping.",
+      "stepCount": 6,
+      "lineCount": 14,
+      "charCount": 1977,
+      "estTokens": 495,
+      "wordCount": 313,
+      "refs": {
+        "skills": [
+          "show-me-your-work"
+        ],
+        "principles": [
+          "principle-sequence-verifiable-units"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/autonomous-run.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "autopilot-full",
+      "title": "Autopilot-full",
+      "label": "autopilot-full",
+      "summaryEn": "run independent prs to merged with one owner per pr. a swarm verifies each code-ready head, and every later change to the patch gets a fresh check.",
+      "stepCount": 7,
+      "lineCount": 26,
+      "charCount": 6832,
+      "estTokens": 1708,
+      "wordCount": 1203,
+      "refs": {
+        "skills": [
+          "ketchup",
+          "no-comments",
+          "show-me-your-work",
+          "swarm"
+        ],
+        "principles": [],
+        "playbooks": [
+          "babysit",
+          "opening-a-pr",
+          "shipping"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/autopilot-full.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-full.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "autopilot-stack",
+      "title": "Autopilot-stack",
+      "label": "autopilot-stack",
+      "summaryEn": "autopilot-full without the merge. build and verify prs for the operator to review and land, stacking a pr only on a pr it builds on.",
+      "stepCount": 2,
+      "lineCount": 9,
+      "charCount": 854,
+      "estTokens": 214,
+      "wordCount": 154,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": [
+          "opening-a-pr"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/autopilot-stack.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-stack.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "babysit",
+      "title": "Babysit",
+      "label": "babysit",
+      "summaryEn": "drive a pr or a stack to merge-ready: conflicts, review threads, ci.",
+      "stepCount": 0,
+      "lineCount": 11,
+      "charCount": 1798,
+      "estTokens": 450,
+      "wordCount": 282,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/babysit.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "bug-fix",
+      "title": "Bug fix",
+      "label": "bug fix",
+      "summaryEn": "reproduce a defect, root-cause it, and fix with runtime evidence.",
+      "stepCount": 6,
+      "lineCount": 16,
+      "charCount": 2347,
+      "estTokens": 587,
+      "wordCount": 367,
+      "refs": {
+        "skills": [
+          "architect",
+          "interrogate",
+          "tdd",
+          "why"
+        ],
+        "principles": [
+          "principle-sequence-verifiable-units"
+        ],
+        "playbooks": [
+          "opening-a-pr"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/bug-fix.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "eval",
+      "title": "Eval",
+      "label": "eval",
+      "summaryEn": "test how a skill or prompt change affects agent behavior, blinded.",
+      "stepCount": 7,
+      "lineCount": 26,
+      "charCount": 4185,
+      "estTokens": 1047,
+      "wordCount": 630,
+      "refs": {
+        "skills": [
+          "arena"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/eval.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "feature",
+      "title": "Feature",
+      "label": "feature",
+      "summaryEn": "new or changed behavior, built from a named data shape.",
+      "stepCount": 8,
+      "lineCount": 22,
+      "charCount": 2800,
+      "estTokens": 700,
+      "wordCount": 389,
+      "refs": {
+        "skills": [
+          "architect",
+          "arena",
+          "interrogate"
+        ],
+        "principles": [
+          "principle-model-the-domain",
+          "principle-separate-before-serializing-shared-state",
+          "principle-sequence-verifiable-units"
+        ],
+        "playbooks": [
+          "opening-a-pr"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/feature.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "hillclimb",
+      "title": "Hillclimb",
+      "label": "hillclimb",
+      "summaryEn": "sustained, scientific improvement of one metric against a target, looping hypotheses with before/after measurement and one commit per accepted win.",
+      "stepCount": 8,
+      "lineCount": 22,
+      "charCount": 4466,
+      "estTokens": 1117,
+      "wordCount": 702,
+      "refs": {
+        "skills": [
+          "benchmark-checklist",
+          "show-me-your-work"
+        ],
+        "principles": [
+          "principle-build-the-lever",
+          "principle-guard-the-context-window",
+          "principle-laziness-protocol",
+          "principle-prove-it-works",
+          "principle-separate-before-serializing-shared-state",
+          "principle-sequence-verifiable-units"
+        ],
+        "playbooks": [
+          "autonomous-run",
+          "opening-a-pr",
+          "perf-issue"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/hillclimb.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/hillclimb.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "investigation",
+      "title": "Investigation",
+      "label": "investigation",
+      "summaryEn": "a read-only question. how does x work, why was y built this way, are we sure.",
+      "stepCount": 4,
+      "lineCount": 15,
+      "charCount": 920,
+      "estTokens": 230,
+      "wordCount": 146,
+      "refs": {
+        "skills": [
+          "architect",
+          "unslop",
+          "why"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/investigation.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/investigation.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "multi-phase-plan",
+      "title": "Multi-phase or multi-PR plan",
+      "label": "multi-phase plan",
+      "summaryEn": "work that spans phases or stacked PRs.",
+      "stepCount": 5,
+      "lineCount": 12,
+      "charCount": 1539,
+      "estTokens": 385,
+      "wordCount": 267,
+      "refs": {
+        "skills": [],
+        "principles": [
+          "principle-sequence-verifiable-units"
+        ],
+        "playbooks": [
+          "prototype"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/multi-phase-plan.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "opening-a-pr",
+      "title": "Opening a PR",
+      "label": "opening a pr",
+      "summaryEn": "open a ready pr from small ordered commits with a conventional commits title and a briefing-style body. invoked at the end of every other playbook.",
+      "stepCount": 0,
+      "lineCount": 10,
+      "charCount": 845,
+      "estTokens": 212,
+      "wordCount": 135,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/opening-a-pr.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/opening-a-pr.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "pause-safely",
+      "title": "Pause safely",
+      "label": "pause safely",
+      "summaryEn": "suspend in-flight work cleanly so it can be resumed later.",
+      "stepCount": 4,
+      "lineCount": 11,
+      "charCount": 1135,
+      "estTokens": 284,
+      "wordCount": 202,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/pause-safely.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/pause-safely.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "perf-issue",
+      "title": "Perf issue",
+      "label": "perf",
+      "summaryEn": "trace a measured slowness and improve it against a baseline.",
+      "stepCount": 6,
+      "lineCount": 26,
+      "charCount": 1539,
+      "estTokens": 385,
+      "wordCount": 236,
+      "refs": {
+        "skills": [
+          "architect",
+          "benchmark-checklist"
+        ],
+        "principles": [
+          "principle-sequence-verifiable-units"
+        ],
+        "playbooks": [
+          "hillclimb",
+          "opening-a-pr"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/perf-issue.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/perf-issue.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "prototype",
+      "title": "Prototype",
+      "label": "prototype",
+      "summaryEn": "a throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it.",
+      "stepCount": 6,
+      "lineCount": 15,
+      "charCount": 2161,
+      "estTokens": 541,
+      "wordCount": 334,
+      "refs": {
+        "skills": [
+          "architect"
+        ],
+        "principles": [
+          "principle-exhaust-the-design-space"
+        ],
+        "playbooks": [
+          "feature"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/prototype.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "refactoring",
+      "title": "Refactoring",
+      "label": "refactoring",
+      "summaryEn": "a behavior-preserving change to structure or shape.",
+      "stepCount": 8,
+      "lineCount": 17,
+      "charCount": 3243,
+      "estTokens": 811,
+      "wordCount": 464,
+      "refs": {
+        "skills": [
+          "architect",
+          "figure-it-out"
+        ],
+        "principles": [
+          "principle-foundational-thinking",
+          "principle-laziness-protocol",
+          "principle-migrate-callers-then-delete-legacy-apis",
+          "principle-minimize-reader-load",
+          "principle-model-the-domain",
+          "principle-prove-it-works",
+          "principle-redesign-from-first-principles",
+          "principle-sequence-verifiable-units",
+          "principle-subtract-before-you-add"
+        ],
+        "playbooks": [
+          "opening-a-pr"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/refactoring.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/refactoring.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "runtime-forensics",
+      "title": "Runtime forensics",
+      "label": "runtime forensics",
+      "summaryEn": "diagnose a live symptom (leak, idle-cpu spin, glitch) from instrumentation.",
+      "stepCount": 5,
+      "lineCount": 12,
+      "charCount": 1287,
+      "estTokens": 322,
+      "wordCount": 210,
+      "refs": {
+        "skills": [],
+        "principles": [
+          "principle-guard-the-context-window"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/runtime-forensics.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/runtime-forensics.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "session-pickup",
+      "title": "Session pickup",
+      "label": "session pickup",
+      "summaryEn": "resume or take over a prior agent's in-flight work.",
+      "stepCount": 5,
+      "lineCount": 12,
+      "charCount": 1755,
+      "estTokens": 439,
+      "wordCount": 269,
+      "refs": {
+        "skills": [],
+        "principles": [
+          "principle-guard-the-context-window",
+          "principle-prove-it-works"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/session-pickup.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/session-pickup.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "shipping",
+      "title": "Shipping",
+      "label": "shipping",
+      "summaryEn": "independently verify a green stack, then land the contiguous verified run bottom-up through github by default or origin when available.",
+      "stepCount": 6,
+      "lineCount": 13,
+      "charCount": 4428,
+      "estTokens": 1107,
+      "wordCount": 783,
+      "refs": {
+        "skills": [],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/shipping.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/shipping.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "trace-forensics",
+      "title": "Trace forensics",
+      "label": "trace forensics",
+      "summaryEn": "diagnose a captured profiling artifact (cpuprofile, trace, spindump, heap snapshot).",
+      "stepCount": 6,
+      "lineCount": 15,
+      "charCount": 1840,
+      "estTokens": 460,
+      "wordCount": 309,
+      "refs": {
+        "skills": [],
+        "principles": [
+          "principle-guard-the-context-window"
+        ],
+        "playbooks": [
+          "runtime-forensics"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/trace-forensics.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/trace-forensics.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "visual-parity",
+      "title": "Visual parity",
+      "label": "visual parity",
+      "summaryEn": "pixel-exact ui equivalence between two implementations.",
+      "stepCount": 5,
+      "lineCount": 12,
+      "charCount": 1197,
+      "estTokens": 300,
+      "wordCount": 182,
+      "refs": {
+        "skills": [],
+        "principles": [
+          "principle-separate-before-serializing-shared-state"
+        ],
+        "playbooks": [
+          "opening-a-pr"
+        ]
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/visual-parity.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/visual-parity.md"
+    },
+    {
+      "kind": "playbook",
+      "slug": "worktree-cleanup",
+      "title": "Worktree and simulator cleanup",
+      "label": "worktree cleanup",
+      "summaryEn": "reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated.",
+      "stepCount": 6,
+      "lineCount": 13,
+      "charCount": 2920,
+      "estTokens": 730,
+      "wordCount": 438,
+      "refs": {
+        "skills": [],
+        "principles": [
+          "principle-build-the-lever",
+          "principle-encode-lessons-in-structure",
+          "principle-guard-the-context-window",
+          "principle-prove-it-works"
+        ],
+        "playbooks": []
+      },
+      "sourcePath": "skills/poteto-mode/playbooks/worktree-cleanup.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md"
+    }
+  ],
+  "agents": [
+    {
+      "kind": "agent",
+      "slug": "comment-sicko",
+      "name": "comment-sicko",
+      "description": "A deranged comment-hater that savors deletion and condemns workaround code.",
+      "model": null,
+      "isBackground": false,
+      "lineCount": 33,
+      "charCount": 2219,
+      "estTokens": 555,
+      "wordCount": 346,
+      "refs": {
+        "skills": [
+          "why"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "agents/comment-sicko.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md"
+    },
+    {
+      "kind": "agent",
+      "slug": "poteto-agent",
+      "name": "poteto-agent",
+      "description": "Delegate subagent for code-writing and helper tasks spawned during a `/poteto-mode` run. Use for delegates, not as the runner for `/poteto-mode` itself. Spawn a fresh `poteto-agent` for each new task, and resume one only in the strict cases that poteto-mode's Subagents section names. Reads the `poteto-mode` skill's `SKILL.md` in full before any work, including its inline Principles index. Substituting `generalPurpose` skips that read and drifts.",
+      "model": "claude-opus-5-5-xhigh-fast",
+      "isBackground": true,
+      "lineCount": 11,
+      "charCount": 1350,
+      "estTokens": 338,
+      "wordCount": 126,
+      "refs": {
+        "skills": [
+          "poteto-mode"
+        ],
+        "principles": [],
+        "playbooks": []
+      },
+      "sourcePath": "agents/poteto-agent.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/agents/poteto-agent.md"
+    }
+  ],
+  "automations": [
+    {
+      "kind": "automation",
+      "slug": "benny",
+      "name": "benny",
+      "description": "Two Cursor automations for Slack issue reports: triage each report, then reproduce confirmed bugs with real UI evidence and optionally prepare a small draft fix.",
+      "cursorOnly": true,
+      "fileCount": 12,
+      "lineCount": 24,
+      "sourcePath": "automations/benny/README.md",
+      "githubUrl": "https://github.com/cursor/plugins/tree/main/pstack/automations/benny"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "01-setup",
+      "order": 0,
+      "title": "Set up pstack",
+      "lineCount": 67,
+      "charCount": 5601,
+      "estTokens": 1401,
+      "wordCount": 859,
+      "sourcePath": "docs/guide/01-setup.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md"
+    },
+    {
+      "slug": "02-poteto-mode",
+      "order": 1,
+      "title": "Route work through /poteto-mode",
+      "lineCount": 148,
+      "charCount": 8678,
+      "estTokens": 2170,
+      "wordCount": 1119,
+      "sourcePath": "docs/guide/02-poteto-mode.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md"
+    },
+    {
+      "slug": "03-understand",
+      "order": 2,
+      "title": "Understand the code before changing it",
+      "lineCount": 80,
+      "charCount": 5062,
+      "estTokens": 1266,
+      "wordCount": 666,
+      "sourcePath": "docs/guide/03-understand.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/03-understand.md"
+    },
+    {
+      "slug": "04-design",
+      "order": 3,
+      "title": "Design before you write code",
+      "lineCount": 128,
+      "charCount": 8553,
+      "estTokens": 2139,
+      "wordCount": 1102,
+      "sourcePath": "docs/guide/04-design.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md"
+    },
+    {
+      "slug": "05-build-and-clean",
+      "order": 4,
+      "title": "Build the change and clean the diff",
+      "lineCount": 84,
+      "charCount": 5720,
+      "estTokens": 1430,
+      "wordCount": 697,
+      "sourcePath": "docs/guide/05-build-and-clean.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/05-build-and-clean.md"
+    },
+    {
+      "slug": "06-verify-and-ship",
+      "order": 5,
+      "title": "Verify the result and open a PR",
+      "lineCount": 163,
+      "charCount": 13484,
+      "estTokens": 3371,
+      "wordCount": 1995,
+      "sourcePath": "docs/guide/06-verify-and-ship.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md"
+    },
+    {
+      "slug": "07-overnight",
+      "order": 6,
+      "title": "Run work while you sleep",
+      "lineCount": 123,
+      "charCount": 9506,
+      "estTokens": 2377,
+      "wordCount": 1299,
+      "sourcePath": "docs/guide/07-overnight.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md"
+    },
+    {
+      "slug": "08-principles",
+      "order": 7,
+      "title": "Steer with principle names",
+      "lineCount": 73,
+      "charCount": 5868,
+      "estTokens": 1467,
+      "wordCount": 664,
+      "sourcePath": "docs/guide/08-principles.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md"
+    },
+    {
+      "slug": "09-make-it-yours",
+      "order": 8,
+      "title": "Make it yours",
+      "lineCount": 111,
+      "charCount": 8822,
+      "estTokens": 2206,
+      "wordCount": 1194,
+      "sourcePath": "docs/guide/09-make-it-yours.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md"
+    },
+    {
+      "slug": "10-recipes-and-pitfalls",
+      "order": 9,
+      "title": "Recipes and pitfalls",
+      "lineCount": 183,
+      "charCount": 8784,
+      "estTokens": 2196,
+      "wordCount": 1142,
+      "sourcePath": "docs/guide/10-recipes-and-pitfalls.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md"
+    },
+    {
+      "slug": "readme",
+      "order": 10,
+      "title": "The pstack guide",
+      "lineCount": 39,
+      "charCount": 2649,
+      "estTokens": 663,
+      "wordCount": 371,
+      "sourcePath": "docs/guide/README.md",
+      "githubUrl": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md"
+    }
+  ]
+}

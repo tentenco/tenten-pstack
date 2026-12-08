@@ -1,6 +1,6 @@
 # tenten-pstack
 
-[tenten.co/pstack](https://tenten.co/pstack) 的原始碼：Lauren Tan (@poteto) 開源的 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的繁體中文／英文互動指南。收錄 36 個工作流技能、22 套 Playbooks 與 24 項工程原則，每頁附可填入變數後直接複製的 Prompt。
+[tenten.co/pstack](https://tenten.co/pstack) 的原始碼：Lauren Tan (@poteto) 開源的 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 的非官方繁體中文導讀（介面可切換英文）。收錄 36 個工作流技能、22 套 Playbooks 與 24 條工程原則，每頁附可填入變數後直接複製的 Prompt，以及同網址加 `.md` 的 Markdown 版本。
 
 ## 開發
 
@@ -35,6 +35,7 @@ pnpm extract:check
 ```sh
 pnpm exec wrangler login
 pnpm run deploy
+pnpm indexnow
 ```
 
 細節見 [cloudflare/README.md](cloudflare/README.md)。

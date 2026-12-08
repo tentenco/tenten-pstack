@@ -15,6 +15,14 @@ if (!exported) {
 await rm(distDir, { recursive: true, force: true });
 await mkdir(distDir, { recursive: true });
 await cp(exportDir, mountDir, { recursive: true });
+await Promise.all(
+  ["_not-found", "_not-found.html", "_not-found.txt"].map((entry) =>
+    rm(path.join(mountDir, entry), { recursive: true, force: true }),
+  ),
+);
+const markdownTwinsDir = path.join(mountDir, "md");
+await cp(markdownTwinsDir, mountDir, { recursive: true });
+await rm(markdownTwinsDir, { recursive: true, force: true });
 await cp(headersSource, path.join(distDir, "_headers"));
 
 console.log(`assembled ${path.relative(root, mountDir)} for tenten.co/pstack`);

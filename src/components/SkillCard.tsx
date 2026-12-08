@@ -19,14 +19,14 @@ import { Token } from "@astryxdesign/core/Token";
 import { useAppState } from "@/components/AppProvider";
 import { CopyButton } from "@/components/CopyButton";
 import {
-  type EnrichedSkill,
   formatHarnessPrompt,
   interpolatePrompt,
   SKILL_CATEGORIES,
+  type SkillCardSummary,
 } from "@/domain/pstack";
 
 interface SkillCardProps {
-  readonly skill: EnrichedSkill;
+  readonly skill: SkillCardSummary;
   readonly indexLabel?: string;
 }
 
@@ -96,14 +96,14 @@ export function SkillCard({ skill, indexLabel }: SkillCardProps) {
 
       <VStack gap={1.5} className="pstack-card-grow">
         <Link href={`/skills/${skill.slug}`} color="primary">
-          <Text size="xsm" weight="semibold" color="accent" className="pstack-mono">
-            {displayCommand}
-          </Text>
-        </Link>
-        <Link href={`/skills/${skill.slug}`} color="primary">
-          <Heading level={3}>
-            {locale === "zh" ? skill.curated.titleZh : skill.name}
-          </Heading>
+          <VStack gap={1.5}>
+            <Text size="xsm" weight="semibold" color="accent" className="pstack-mono">
+              {displayCommand}
+            </Text>
+            <Heading level={3}>
+              {locale === "zh" ? skill.curated.titleZh : skill.name}
+            </Heading>
+          </VStack>
         </Link>
         <Text
           size="sm"
@@ -120,14 +120,14 @@ export function SkillCard({ skill, indexLabel }: SkillCardProps) {
           <HStack gap={1} align="center">
             <StatusDot variant="success" label="Auto-routed" />
             <Text size="2xs" color="secondary">
-              {locale === "zh" ? "自動路由" : "Auto-routed"}
+              {locale === "zh" ? "/poteto-mode 會呼叫" : "Called by /poteto-mode"}
             </Text>
           </HStack>
         ) : (
           <HStack gap={1} align="center">
             <StatusDot variant="neutral" label="Direct slash" />
             <Text size="2xs" color="secondary">
-              {locale === "zh" ? "手動呼叫" : "Manual /"}
+              {locale === "zh" ? "手動輸入指令" : "Typed by you"}
             </Text>
           </HStack>
         )}
@@ -140,8 +140,8 @@ export function SkillCard({ skill, indexLabel }: SkillCardProps) {
           </Text>
         ) : null}
         <Text size="2xs" color="secondary" className="pstack-mono">
-          · {skill.curated.samples.length}{" "}
-          {locale === "zh" ? "範例" : skill.curated.samples.length > 1 ? "prompts" : "prompt"}
+          · {skill.curated.sampleCount}{" "}
+          {locale === "zh" ? "範例" : skill.curated.sampleCount > 1 ? "prompts" : "prompt"}
         </Text>
       </HStack>
 
@@ -149,7 +149,7 @@ export function SkillCard({ skill, indexLabel }: SkillCardProps) {
 
       <HStack justify="between" align="center" gap={2}>
         <Button
-          label={locale === "zh" ? "檢視與自訂" : "Inspect"}
+          label={locale === "zh" ? `${skill.slashCommand} 用法` : `${skill.slashCommand} usage`}
           variant="ghost"
           size="sm"
           href={`/skills/${skill.slug}`}

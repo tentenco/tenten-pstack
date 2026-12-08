@@ -27,40 +27,48 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { Token } from "@astryxdesign/core/Token";
 import { useAppState } from "@/components/AppProvider";
 import { CopyButton } from "@/components/CopyButton";
+import { FaqSection } from "@/components/FaqSection";
+import { PageByline } from "@/components/PageByline";
 import { SkillCard } from "@/components/SkillCard";
-import { STARTER_STACKS } from "@/data/benchmarks-and-experiment";
+import { STARTER_STACKS } from "@/data/starter-stacks";
 import {
-  type EnrichedAgent,
-  type EnrichedAutomation,
-  type EnrichedPlaybook,
-  type EnrichedPrinciple,
-  type EnrichedSkill,
   filterAndSortSkills,
   formatInstallCommand,
-  HarnessTargetSchema,
+  isHarnessTarget,
   type RawCatalog,
   SKILL_CATEGORIES,
+  type SkillCardSummary,
   type SkillCategory,
   type SortOrder,
-  SortOrderSchema,
+  isSortOrder,
 } from "@/domain/pstack";
+import {
+  faqEntries,
+  LINUX_DISAMBIGUATION,
+  pstackDefinition,
+  SITE_RELATIONSHIP,
+} from "@/lib/siteFacts";
 
 interface CatalogHomeViewProps {
   readonly meta: RawCatalog["meta"];
-  readonly skills: readonly EnrichedSkill[];
-  readonly principles: readonly EnrichedPrinciple[];
-  readonly playbooks: readonly EnrichedPlaybook[];
-  readonly agents: readonly EnrichedAgent[];
-  readonly automations: readonly EnrichedAutomation[];
+  readonly skills: readonly SkillCardSummary[];
+  readonly principleCount: number;
+  readonly playbookCount: number;
+  readonly agentCount: number;
+  readonly automationCount: number;
+  readonly publishedDate: string;
+  readonly modifiedDate: string;
 }
 
 export function CatalogHomeView({
   meta,
   skills,
-  principles,
-  playbooks,
-  agents,
-  automations,
+  principleCount,
+  playbookCount,
+  agentCount,
+  automationCount,
+  publishedDate,
+  modifiedDate,
 }: CatalogHomeViewProps) {
   const { locale, harness, setHarness, replaceStack, setIsStackDrawerOpen, showToast } =
     useAppState();
@@ -129,6 +137,7 @@ export function CatalogHomeView({
   };
 
   const installCmd = formatInstallCommand(harness);
+  const definition = pstackDefinition(meta);
 
   const sortOptions = useMemo(
     () => [
@@ -160,54 +169,63 @@ export function CatalogHomeView({
                 </Text>
               </HStack>
 
-              <h1 className="pstack-hero-title">
+              <p className="pstack-hero-title" aria-hidden="true">
                 pstack
                 <Text color="accent" type="inherit" weight="normal">
                   .
                 </Text>
-              </h1>
+              </p>
 
-              <VStack gap={2} maxWidth={660}>
-                <Heading level={2} weight="medium">
+              <VStack gap={3} maxWidth={680}>
+                <Heading level={1} weight="medium" textWrap="balance">
                   {locale === "zh"
-                    ? "想跑得快，先走得深。直接複製可用的工程 Agent 技能庫。"
-                    : "If you want to go fast, go deep first. Copy-ready engineering agent skills."}
+                    ? "pstack 中文指南：Lauren Tan 的 Coding Agent 技能套件"
+                    : "pstack guide: Lauren Tan's coding-agent skill set"}
                 </Heading>
-                <Text size="base" color="secondary" as="p">
-                  {locale === "zh"
-                    ? "完整收錄 React 核心團隊成員 Lauren Tan (@poteto) 開源的 60 個 skills、22 套 playbooks 與 2 個 subagents。提供繁中解說、填空即複製的 Prompt 工作台，支援 Cursor、Claude Code、Codex 與 Antigravity。"
-                    : "All 60 skills, 22 playbooks, and 2 subagents extracted straight from Lauren Tan's (@poteto) open-source pstack plugin. Editable prompts ready for Cursor, Claude Code, Codex, and Antigravity."}
+                <Text size="base" color="primary" as="p">
+                  {definition[locale]}
                 </Text>
+                <Text size="sm" color="secondary" as="p">
+                  {SITE_RELATIONSHIP[locale]} {LINUX_DISAMBIGUATION[locale]}
+                </Text>
+                <PageByline
+                  publishedDate={publishedDate}
+                  modifiedDate={modifiedDate}
+                  meta={meta}
+                />
               </VStack>
 
               <HStack gap={3} wrap="wrap" align="center">
                 <Button
-                  label={locale === "zh" ? "探索所有技能" : "Explore all skills"}
+                  label={locale === "zh" ? "安裝 pstack" : "Install pstack"}
                   variant="primary"
                   size="lg"
-                  href="#catalog"
+                  href="/install"
                   endContent={<Icon icon={ArrowRightIcon} size="sm" />}
                 />
                 <Button
-                  label={locale === "zh" ? "不知道用哪個？開情境路由" : "Open scenario router"}
+                  label={
+                    locale === "zh"
+                      ? `看 ${meta.counts.workflowSkills} 個工作流技能`
+                      : `Browse ${meta.counts.workflowSkills} workflow skills`
+                  }
                   variant="secondary"
+                  size="lg"
+                  href="#catalog"
+                />
+                <Button
+                  label={locale === "zh" ? "用情境找技能" : "Find a skill by scenario"}
+                  variant="ghost"
                   size="lg"
                   href="/router"
                   icon={<Icon icon={SparklesIcon} size="sm" />}
                 />
                 <Button
-                  label={locale === "zh" ? "看實戰指南與串聯演練" : "Field guide & walkthroughs"}
+                  label={locale === "zh" ? "pstack 實戰指南" : "pstack field guide"}
                   variant="ghost"
                   size="lg"
                   href="/guide"
                   icon={<Icon icon={BookOpenIcon} size="sm" />}
-                />
-                <Button
-                  label={locale === "zh" ? "實戰實驗紀錄" : "Build experiment"}
-                  variant="ghost"
-                  size="lg"
-                  href="/experiment"
-                  icon={<Icon icon={BeakerIcon} size="sm" />}
                 />
               </HStack>
 
@@ -220,9 +238,8 @@ export function CatalogHomeView({
                     label={locale === "zh" ? "選擇安裝目標工具" : "Select install target"}
                     value={harness}
                     onChange={(val) => {
-                      const parsed = HarnessTargetSchema.safeParse(val);
-                      if (parsed.success) {
-                        setHarness(parsed.data);
+                      if (isHarnessTarget(val)) {
+                        setHarness(val);
                       }
                     }}
                     size="sm"
@@ -231,7 +248,7 @@ export function CatalogHomeView({
                     <SegmentedControlItem value="claude-code" label="Claude Code" />
                     <SegmentedControlItem
                       value="universal"
-                      label={locale === "zh" ? "Codex / AGY" : "Universal"}
+                      label={locale === "zh" ? "Codex / Antigravity" : "Universal"}
                     />
                   </SegmentedControl>
                 </HStack>
@@ -245,6 +262,11 @@ export function CatalogHomeView({
                     size="sm"
                   />
                 </HStack>
+                <Link href="/install" size="sm" color="accent" weight="medium">
+                  {locale === "zh"
+                    ? "pstack 安裝教學：三種工具的完整步驟 →"
+                    : "pstack install guide: full steps for all three tools →"}
+                </Link>
               </VStack>
             </VStack>
 
@@ -441,8 +463,8 @@ export function CatalogHomeView({
               </Link>
               <Link href="/playbooks#subagents" size="sm" color="primary">
                 {locale === "zh"
-                  ? `${agents.length} 個 Subagents + benny ↗`
-                  : `${agents.length} Subagents + benny ↗`}
+                  ? `${agentCount} 個 Subagents + benny ↗`
+                  : `${agentCount} Subagents + benny ↗`}
               </Link>
             </VStack>
 
@@ -504,9 +526,8 @@ export function CatalogHomeView({
                     options={sortOptions}
                     value={sort}
                     onChange={(val) => {
-                      const parsed = SortOrderSchema.safeParse(val);
-                      if (parsed.success) {
-                        setSort(parsed.data);
+                      if (isSortOrder(val)) {
+                        setSort(val);
                       }
                     }}
                     size="sm"
@@ -562,7 +583,7 @@ export function CatalogHomeView({
                       </HStack>
                       <Text size="sm" color="secondary">
                         {locale === "zh"
-                          ? "剛裝好 pstack 先用這 6 個技能，就能涵蓋規劃、寫扣、審查與去 AI 味。"
+                          ? "剛裝好 pstack 先用這 6 個技能，就能涵蓋規劃、寫程式碼、審查與去 AI 味。"
                           : "Start with these six skills to cover routing, framing, architecture, review, and cleanup."}
                       </Text>
                     </VStack>
@@ -629,7 +650,7 @@ export function CatalogHomeView({
                       PLAYBOOKS & SUBAGENTS
                     </Text>
                     <Text size="2xs" color="accent" className="pstack-mono">
-                      {playbooks.length} + {agents.length} + {automations.length}
+                      {playbookCount} + {agentCount} + {automationCount}
                     </Text>
                   </HStack>
                   <Heading level={3}>
@@ -657,7 +678,7 @@ export function CatalogHomeView({
                       ENGINEERING PRINCIPLES
                     </Text>
                     <Text size="2xs" color="accent" className="pstack-mono">
-                      {principles.length} RULES
+                      {principleCount} RULES
                     </Text>
                   </HStack>
                   <Heading level={3}>
@@ -706,22 +727,22 @@ export function CatalogHomeView({
                 <VStack gap={3} padding={5} className="pstack-card-editorial">
                   <HStack justify="between" align="center">
                     <Text size="2xs" color="secondary" className="pstack-eyebrow">
-                      COMPETITIVE BENCHMARKS
+                      RESOURCE COMPARISON
                     </Text>
                     <Icon icon={Squares2X2Icon} size="sm" color="accent" />
                   </HStack>
                   <Heading level={3}>
                     {locale === "zh"
-                      ? "同類型平台對標與高黏度設計"
-                      : "Directory benchmarks & viral mechanics"}
+                      ? "pstack 中文資源與同類平台功能對照"
+                      : "pstack resources and platform feature matrix"}
                   </Heading>
                   <Text size="sm" color="secondary" as="p" className="pstack-card-grow">
                     {locale === "zh"
-                      ? "對照 cursor.directory、skills.sh、prompts.chat、smithery.ai 與原始 GitHub README，整理六項讓開發者想收藏分享的功能。"
+                      ? "本站與 OpenFabrica pstack-guide、cursor.directory、skills.sh、prompts.chat、smithery.ai 及上游 README 的功能對照表。"
                       : "Side-by-side matrix against cursor.directory, skills.sh, prompts.chat, smithery.ai, and raw GitHub README."}
                   </Text>
                   <Button
-                    label={locale === "zh" ? "查看競品對標矩陣" : "View benchmark matrix"}
+                    label={locale === "zh" ? "看功能對照表" : "View the comparison table"}
                     variant="secondary"
                     size="sm"
                     href="/benchmarks"
@@ -731,6 +752,14 @@ export function CatalogHomeView({
               </Stack>
             </VStack>
           </VStack>
+        </Stack>
+      </Stack>
+
+      <Divider />
+
+      <Stack as="section" paddingBlock={10}>
+        <Stack className="pstack-container">
+          <FaqSection entries={faqEntries(meta)} />
         </Stack>
       </Stack>
     </VStack>

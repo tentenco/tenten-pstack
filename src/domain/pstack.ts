@@ -1,220 +1,77 @@
-import { z } from "zod";
+import type {
+  EntryDetail,
+  RawAgent,
+  RawAutomation,
+  RawCatalog,
+  RawGuide,
+  RawPlaybook,
+  RawPrinciple,
+  RawSkill,
+} from "./pstack.schemas";
 
-export const LocaleSchema = z.enum(["zh", "en"]);
-export type Locale = z.infer<typeof LocaleSchema>;
+export type {
+  EntryDetail,
+  RawAgent,
+  RawAutomation,
+  RawCatalog,
+  RawGuide,
+  RawPlaybook,
+  RawPrinciple,
+  RawSkill,
+};
 
-export const HarnessTargetSchema = z.enum(["cursor", "claude-code", "universal"]);
-export type HarnessTarget = z.infer<typeof HarnessTargetSchema>;
+export const LOCALES = ["zh", "en"] as const;
+export type Locale = (typeof LOCALES)[number];
 
-export const SkillCategorySchema = z.enum([
+export const HARNESS_TARGETS = ["cursor", "claude-code", "universal"] as const;
+export type HarnessTarget = (typeof HARNESS_TARGETS)[number];
+
+export const SKILL_CATEGORY_IDS = [
   "entry",
   "frame",
   "understand",
   "design",
   "build",
   "review",
-]);
-export type SkillCategory = z.infer<typeof SkillCategorySchema>;
+] as const;
+export type SkillCategory = (typeof SKILL_CATEGORY_IDS)[number];
 
-export const PrincipleGroupSchema = z.enum([
+export const PRINCIPLE_GROUP_IDS = [
   "core",
   "architecture",
   "verification",
   "delegation",
   "meta",
-]);
-export type PrincipleGroup = z.infer<typeof PrincipleGroupSchema>;
+] as const;
+export type PrincipleGroup = (typeof PRINCIPLE_GROUP_IDS)[number];
 
-export const PlaybookCategorySchema = z.enum([
+export const PLAYBOOK_CATEGORY_IDS = [
   "diagnose",
   "build",
   "ship",
   "autonomous",
   "meta",
-]);
-export type PlaybookCategory = z.infer<typeof PlaybookCategorySchema>;
+] as const;
+export type PlaybookCategory = (typeof PLAYBOOK_CATEGORY_IDS)[number];
 
-export const SortOrderSchema = z.enum(["featured", "referenced", "shortest", "name"]);
-export type SortOrder = z.infer<typeof SortOrderSchema>;
+export const SORT_ORDERS = ["featured", "referenced", "shortest", "name"] as const;
+export type SortOrder = (typeof SORT_ORDERS)[number];
 
-const CrossRefSchema = z.object({
-  skills: z.array(z.string()),
-  principles: z.array(z.string()),
-  playbooks: z.array(z.string()),
-});
+function isOneOf<T extends string>(options: readonly T[], value: unknown): value is T {
+  return options.some((option) => option === value);
+}
 
-const ReferencedBySchema = z.object({
-  skills: z.array(z.string()),
-  playbooks: z.array(z.string()),
-});
+export function isLocale(value: unknown): value is Locale {
+  return isOneOf(LOCALES, value);
+}
 
-export const RawSkillSchema = z.object({
-  kind: z.literal("skill"),
-  slug: z.string().min(1),
-  name: z.string().min(1),
-  slashCommand: z.string().min(2),
-  claudeCommand: z.string().min(2),
-  description: z.string(),
-  useWhenEn: z.string(),
-  readmeExample: z.string().nullable(),
-  disableModelInvocation: z.boolean(),
-  icon: z.string().nullable(),
-  color: z.string().nullable(),
-  paths: z.array(z.string()),
-  lineCount: z.number().int().positive(),
-  charCount: z.number().int().positive(),
-  estTokens: z.number().int().positive(),
-  wordCount: z.number().int().nonnegative(),
-  extraFileCount: z.number().int().nonnegative(),
-  refs: CrossRefSchema,
-  referencedBy: ReferencedBySchema,
-  sourcePath: z.string(),
-  githubUrl: z.string().url(),
-});
-export type RawSkill = z.infer<typeof RawSkillSchema>;
+export function isHarnessTarget(value: unknown): value is HarnessTarget {
+  return isOneOf(HARNESS_TARGETS, value);
+}
 
-export const RawPrincipleSchema = z.object({
-  kind: z.literal("principle"),
-  slug: z.string().min(1),
-  shortName: z.string().min(1),
-  title: z.string().min(1),
-  group: PrincipleGroupSchema,
-  ruleEn: z.string(),
-  description: z.string(),
-  slashCommand: z.string().min(2),
-  claudeCommand: z.string().min(2),
-  disableModelInvocation: z.boolean(),
-  lineCount: z.number().int().positive(),
-  charCount: z.number().int().positive(),
-  estTokens: z.number().int().positive(),
-  wordCount: z.number().int().nonnegative(),
-  refs: CrossRefSchema,
-  referencedBy: ReferencedBySchema,
-  sourcePath: z.string(),
-  githubUrl: z.string().url(),
-});
-export type RawPrinciple = z.infer<typeof RawPrincipleSchema>;
-
-export const RawPlaybookSchema = z.object({
-  kind: z.literal("playbook"),
-  slug: z.string().min(1),
-  title: z.string().min(1),
-  label: z.string().min(1),
-  summaryEn: z.string(),
-  stepCount: z.number().int().nonnegative(),
-  lineCount: z.number().int().positive(),
-  charCount: z.number().int().positive(),
-  estTokens: z.number().int().positive(),
-  wordCount: z.number().int().nonnegative(),
-  refs: CrossRefSchema,
-  sourcePath: z.string(),
-  githubUrl: z.string().url(),
-});
-export type RawPlaybook = z.infer<typeof RawPlaybookSchema>;
-
-export const RawAgentSchema = z.object({
-  kind: z.literal("agent"),
-  slug: z.string().min(1),
-  name: z.string().min(1),
-  description: z.string(),
-  model: z.string().nullable(),
-  isBackground: z.boolean(),
-  lineCount: z.number().int().positive(),
-  charCount: z.number().int().positive(),
-  estTokens: z.number().int().positive(),
-  wordCount: z.number().int().nonnegative(),
-  refs: CrossRefSchema,
-  sourcePath: z.string(),
-  githubUrl: z.string().url(),
-});
-export type RawAgent = z.infer<typeof RawAgentSchema>;
-
-export const RawAutomationSchema = z.object({
-  kind: z.literal("automation"),
-  slug: z.string().min(1),
-  name: z.string().min(1),
-  description: z.string(),
-  cursorOnly: z.boolean(),
-  fileCount: z.number().int().positive(),
-  lineCount: z.number().int().positive(),
-  sourcePath: z.string(),
-  githubUrl: z.string().url(),
-});
-export type RawAutomation = z.infer<typeof RawAutomationSchema>;
-
-export const RawGuideSchema = z.object({
-  slug: z.string().min(1),
-  order: z.number().int().nonnegative(),
-  title: z.string().min(1),
-  lineCount: z.number().int().positive(),
-  charCount: z.number().int().positive(),
-  estTokens: z.number().int().positive(),
-  wordCount: z.number().int().nonnegative(),
-  sourcePath: z.string(),
-  githubUrl: z.string().url(),
-});
-export type RawGuide = z.infer<typeof RawGuideSchema>;
-
-export const RawCatalogSchema = z.object({
-  meta: z.object({
-    name: z.string(),
-    displayName: z.string(),
-    version: z.string(),
-    description: z.string(),
-    author: z.string(),
-    authorHandle: z.string(),
-    license: z.string(),
-    homepage: z.string().url(),
-    repository: z.string().url(),
-    commit: z.string(),
-    shortCommit: z.string(),
-    commitDate: z.string(),
-    counts: z.object({
-      totalSkills: z.number().int(),
-      workflowSkills: z.number().int(),
-      principles: z.number().int(),
-      playbooks: z.number().int(),
-      agents: z.number().int(),
-      automations: z.number().int(),
-      guides: z.number().int(),
-    }),
-    contextBenchmarks: z.object({
-      potetoModeChars: z.number().int().nonnegative(),
-      workerChars: z.number().int().nonnegative(),
-      claudeAdapterChars: z.number().int().nonnegative(),
-      avgPlaybookChars: z.number().int().nonnegative(),
-      avgPrincipleChars: z.number().int().nonnegative(),
-      totalWorkflowChars: z.number().int().nonnegative(),
-      autoInvocableSkills: z.array(z.string()),
-      typicalCursorRunChars: z.number().int().nonnegative(),
-      typicalClaudeRunChars: z.number().int().nonnegative(),
-    }),
-  }),
-  skills: z.array(RawSkillSchema),
-  principles: z.array(RawPrincipleSchema),
-  playbooks: z.array(RawPlaybookSchema),
-  agents: z.array(RawAgentSchema),
-  automations: z.array(RawAutomationSchema),
-  guides: z.array(RawGuideSchema),
-});
-export type RawCatalog = z.infer<typeof RawCatalogSchema>;
-
-export const EntryDetailSchema = z.object({
-  kind: z.enum(["skill", "principle", "playbook", "agent", "automation"]),
-  slug: z.string(),
-  sourcePath: z.string(),
-  githubUrl: z.string().url(),
-  rawMarkdown: z.string(),
-  bodyMarkdown: z.string(),
-  headings: z.array(z.object({ level: z.number().int(), text: z.string() })),
-  steps: z.array(z.string()).optional(),
-  subfiles: z.object({
-    total: z.number().int().nonnegative(),
-    preview: z.array(z.string()),
-    groups: z.array(z.object({ name: z.string(), count: z.number().int() })),
-  }),
-});
-export type EntryDetail = z.infer<typeof EntryDetailSchema>;
+export function isSortOrder(value: unknown): value is SortOrder {
+  return isOneOf(SORT_ORDERS, value);
+}
 
 export interface PromptVariable {
   readonly key: string;
@@ -315,6 +172,131 @@ export interface EnrichedAutomation extends RawAutomation {
   readonly curated: CuratedAutomationOverlay;
 }
 
+type CatalogProjection<
+  Entry extends { readonly curated: object },
+  Field extends Exclude<keyof Entry, "curated">,
+  CuratedField extends keyof Entry["curated"],
+> = Pick<Entry, Field> & { readonly curated: Pick<Entry["curated"], CuratedField> };
+
+interface PrincipleRefs {
+  readonly refs: Pick<RawSkill["refs"], "principles">;
+}
+
+export type PromptVariableDefault = Pick<PromptVariable, "key" | "defaultValue">;
+
+export type PromptSampleDefaults = Pick<PromptSample, "template"> & {
+  readonly variables: readonly PromptVariableDefault[];
+};
+
+export type FilterableSkill = CatalogProjection<
+  EnrichedSkill,
+  | "slug"
+  | "slashCommand"
+  | "claudeCommand"
+  | "description"
+  | "useWhenEn"
+  | "lineCount"
+  | "referencedBy",
+  | "category"
+  | "featuredRank"
+  | "autoRoutedByPotetoMode"
+  | "multiModel"
+  | "titleZh"
+  | "taglineZh"
+  | "taglineEn"
+  | "whenToUseZh"
+  | "tags"
+>;
+
+export type RoutableSkill = CatalogProjection<
+  EnrichedSkill,
+  "slug" | "useWhenEn",
+  "titleZh" | "taglineZh" | "whenToUseZh" | "tags"
+> &
+  PrincipleRefs;
+
+export type RoutablePlaybook = CatalogProjection<
+  EnrichedPlaybook,
+  "slug" | "label" | "summaryEn",
+  "titleZh" | "summaryZh" | "triggerKeywords"
+> &
+  PrincipleRefs;
+
+export type RoutablePrinciple = Pick<EnrichedPrinciple, "slug">;
+
+export type SkillCardSummary = FilterableSkill &
+  Pick<EnrichedSkill, "name" | "estTokens" | "sourcePath"> & {
+    readonly curated: {
+      readonly samples: readonly [PromptSampleDefaults];
+      readonly sampleCount: number;
+    };
+  };
+
+export type SkillSizeSummary = CatalogProjection<
+  EnrichedSkill,
+  "slug" | "name" | "charCount" | "estTokens" | "disableModelInvocation" | "sourcePath",
+  "titleZh"
+>;
+
+export type SkillStackSummary = CatalogProjection<
+  EnrichedSkill,
+  "slug" | "name" | "slashCommand" | "claudeCommand" | "sourcePath" | "charCount" | "estTokens",
+  "titleZh" | "taglineZh" | "taglineEn"
+>;
+
+export type SkillRouteSummary = RoutableSkill &
+  CatalogProjection<EnrichedSkill, "name" | "slashCommand" | "claudeCommand", "taglineEn">;
+
+export type PlaybookCardSummary = CatalogProjection<
+  EnrichedPlaybook,
+  "slug" | "title" | "label" | "summaryEn" | "stepCount" | "lineCount" | "sourcePath",
+  "category" | "titleZh" | "summaryZh" | "triggerKeywords" | "usedInThisBuild"
+> & {
+  readonly refs: Pick<EnrichedPlaybook["refs"], "skills">;
+  readonly curated: { readonly sample: PromptSampleDefaults };
+};
+
+export type PlaybookStackSummary = CatalogProjection<
+  EnrichedPlaybook,
+  "slug" | "title" | "summaryEn" | "sourcePath" | "charCount" | "estTokens",
+  "titleZh" | "summaryZh"
+>;
+
+export type PlaybookRouteSummary = RoutablePlaybook &
+  Pick<EnrichedPlaybook, "title" | "stepCount" | "lineCount">;
+
+export type PrincipleCardSummary = CatalogProjection<
+  EnrichedPrinciple,
+  | "slug"
+  | "shortName"
+  | "title"
+  | "group"
+  | "ruleEn"
+  | "lineCount"
+  | "referencedBy"
+  | "sourcePath"
+  | "githubUrl",
+  | "titleZh"
+  | "ruleZh"
+  | "insteadOfZh"
+  | "insteadOfEn"
+  | "doThisZh"
+  | "doThisEn"
+  | "promptTemplate"
+  | "usedInThisBuild"
+  | "buildEvidenceZh"
+  | "buildEvidenceEn"
+>;
+
+export type PrincipleRouteSummary = CatalogProjection<
+  EnrichedPrinciple,
+  "slug" | "shortName" | "title" | "ruleEn",
+  "titleZh" | "ruleZh"
+>;
+
+export type PrincipleStackSummary = PrincipleRouteSummary &
+  Pick<EnrichedPrinciple, "sourcePath" | "charCount" | "estTokens">;
+
 export const SKILL_CATEGORIES: readonly {
   readonly id: SkillCategory;
   readonly labelZh: string;
@@ -336,7 +318,7 @@ export const SKILL_CATEGORIES: readonly {
     labelZh: "需求釐清與提詞",
     labelEn: "Framing & prompts",
     eyebrowEn: "PROMPT CLARITY",
-    descZh: "動手寫扣前先把問題定義對。加深 prompt、借用專家術語、請 Agent 先覆述目標。",
+    descZh: "動手寫程式碼前先把問題定義對。加深 prompt、借用專家術語、請 Agent 先覆述目標。",
     descEn: "Sharpen the problem before writing code. Deepen prompts, find expert vocabulary, verify intent.",
   },
   {
@@ -435,7 +417,7 @@ export const GA_MEASUREMENT_ID = "G-735HX2WYWK";
 export function interpolatePrompt(
   template: string,
   values: Readonly<Record<string, string>>,
-  variables: readonly PromptVariable[],
+  variables: readonly PromptVariableDefault[],
 ): string {
   const defaults = new Map(variables.map((v) => [v.key, v.defaultValue]));
   return template.replace(/\{\{([a-zA-Z0-9_]+)\}\}/g, (_match, key: string) => {
@@ -586,8 +568,8 @@ export function formatStackExport(input: {
   ].join("\n");
 }
 
-export function filterAndSortSkills(
-  skills: readonly EnrichedSkill[],
+export function filterAndSortSkills<Skill extends FilterableSkill>(
+  skills: readonly Skill[],
   options: {
     readonly query: string;
     readonly categories: ReadonlySet<SkillCategory>;
@@ -596,7 +578,7 @@ export function filterAndSortSkills(
     readonly onlyFeatured: boolean;
     readonly sort: SortOrder;
   },
-): EnrichedSkill[] {
+): Skill[] {
   const q = options.query.trim().toLowerCase();
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
 
@@ -677,20 +659,28 @@ export function filterAndSortSkills(
   return sorted;
 }
 
-export interface RouterRecommendation {
-  readonly playbooks: readonly { readonly item: EnrichedPlaybook; readonly score: number }[];
-  readonly skills: readonly { readonly item: EnrichedSkill; readonly score: number }[];
-  readonly principles: readonly EnrichedPrinciple[];
+export interface RouterRecommendation<
+  Skill extends RoutableSkill,
+  Playbook extends RoutablePlaybook,
+  Principle extends RoutablePrinciple,
+> {
+  readonly playbooks: readonly { readonly item: Playbook; readonly score: number }[];
+  readonly skills: readonly { readonly item: Skill; readonly score: number }[];
+  readonly principles: readonly Principle[];
   readonly suggestedCommandSlug: string;
   readonly suggestedPromptBody: string;
 }
 
-export function routeScenario(input: {
+export function routeScenario<
+  Skill extends RoutableSkill,
+  Playbook extends RoutablePlaybook,
+  Principle extends RoutablePrinciple,
+>(input: {
   readonly query: string;
-  readonly skills: readonly EnrichedSkill[];
-  readonly playbooks: readonly EnrichedPlaybook[];
-  readonly principles: readonly EnrichedPrinciple[];
-}): RouterRecommendation {
+  readonly skills: readonly Skill[];
+  readonly playbooks: readonly Playbook[];
+  readonly principles: readonly Principle[];
+}): RouterRecommendation<Skill, Playbook, Principle> {
   const raw = input.query.trim().slice(0, 500);
   const normalized = raw.toLowerCase();
   const STOP_WORDS = new Set([

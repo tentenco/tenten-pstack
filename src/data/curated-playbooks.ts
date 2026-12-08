@@ -323,7 +323,7 @@ export const CURATED_PLAYBOOKS: Readonly<Record<string, CuratedPlaybookOverlay>>
   feature: {
     category: "build",
     titleZh: "新功能開發",
-    summaryZh: "從具名資料形狀出發實作新增或變更行為：先追蹤子系統、用 architect 定型別邊界、寫下四項吞吐檢核點，再分派實作、審查與驗證。",
+    summaryZh: "新增或變更行為時，先定義資料結構與型別再實作：追蹤相關子系統、用 architect 定好型別邊界、寫下 Throughput Checkpoint 的四項分工檢查，再分派實作、審查與驗證。",
     triggerKeywords: [
       "新功能",
       "開發",
@@ -371,7 +371,7 @@ export const CURATED_PLAYBOOKS: Readonly<Record<string, CuratedPlaybookOverlay>>
           placeholderEn: "e.g. vitest, next build, and live browser QA",
         },
       ],
-      expectedOutputZh: "明確的領域資料形狀、四項吞吐檢核 todo、分階段通過驗證的程式碼改動，以及真實執行證據。",
+      expectedOutputZh: "明確的領域資料結構與型別、Throughput Checkpoint 的四項分工檢查 todo、分階段通過驗證的程式碼改動，以及真實執行證據。",
       expectedOutputEn: "Settled domain types, throughput checkpoint items, verified code units, and actual command/UI verification output.",
     },
   },
@@ -1040,7 +1040,7 @@ export const CURATED_PLAYBOOKS: Readonly<Record<string, CuratedPlaybookOverlay>>
   },
   eval: {
     category: "meta",
-    titleZh: "盲測評測（Eval）",
+    titleZh: "盲測評測",
     summaryZh: "以嚴格盲測檢驗修改 skill 或 prompt 對 Agent 實際行為的影響；候選端路徑與提示禁止出現 eval、test、judge 等洩題字眼。",
     triggerKeywords: [
       "評測",
@@ -1098,7 +1098,7 @@ export const CURATED_AGENTS: Readonly<Record<string, CuratedAgentOverlay>> = {
     titleZh: "Poteto 委派子代理",
     roleZh: "poteto-mode 專用背景實作與輔助 Subagent",
     roleEn: "Background delegate subagent for poteto-mode runs",
-    summaryZh: "專供 `/poteto-mode` 主對話分派寫扣與輔助任務使用，不負責主持主流程。每次新任務都開全新實例，動工前會完整讀取 `poteto-mode/SKILL.md` 與內嵌原則索引，避免用一般 subagent 導致規範漂移。",
+    summaryZh: "專供 `/poteto-mode` 主對話分派寫程式碼與輔助任務使用，不負責主持主流程。每次新任務都開全新實例，動工前會完整讀取 `poteto-mode/SKILL.md` 與內嵌原則索引，避免用一般 subagent 導致規範漂移。",
     claudeName: "pstack:poteto-agent",
     sample: {
       id: "agent-poteto-agent-1",

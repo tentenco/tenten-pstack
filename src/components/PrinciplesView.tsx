@@ -18,15 +18,15 @@ import { Token } from "@astryxdesign/core/Token";
 import { useAppState } from "@/components/AppProvider";
 import { CopyButton } from "@/components/CopyButton";
 import {
-  type EnrichedPrinciple,
   formatHarnessPrompt,
   PRINCIPLE_GROUPS,
+  type PrincipleCardSummary,
 } from "@/domain/pstack";
 
 export function PrinciplesView({
   principles,
 }: {
-  readonly principles: readonly EnrichedPrinciple[];
+  readonly principles: readonly PrincipleCardSummary[];
 }) {
   const { locale, harness, isSaved, toggleStackItem } = useAppState();
   const [groupTab, setGroupTab] = useState("all");
@@ -69,7 +69,7 @@ export function PrinciplesView({
           </Heading>
           <Text size="base" color="secondary" as="p">
             {locale === "zh"
-              ? "每一條原則都是獨立的短篇 SKILL.md（10–20 行），poteto-mode 規定「引用哪條原則就必須先全文讀完該葉節點」。下方附上反模式對照、實際引用次數，以及可直接貼給 Agent 的提醒 Prompt。"
+              ? "每一條原則都是獨立的短篇 SKILL.md（10–20 行），poteto-mode 規定「引用哪條原則，就必須先把那一份全文讀完」。下方附上反模式對照、實際引用次數，以及可直接貼給 Agent 的提醒 Prompt。"
               : "Twenty-four compact standalone leaf skills. poteto-mode requires reading the leaf SKILL.md in full before citing any principle. Includes anti-pattern comparisons, reference counts, and copyable prompts."}
           </Text>
         </VStack>

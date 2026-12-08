@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>tenten.co/pstack SEO／GEO 稽核與上線報告（2026-12-08）</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #fafaf8; --text: #111111; --muted: #5c5c58;
+    --border: #e2e2dc; --accent: #d6001c; --ok: #1a7f37; --warn: #9a6700;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e10; --surface: #1a1a1e; --text: #f4f4f2; --muted: #a8a8a3;
+      --border: #2e2e33; --accent: #ff4d61; --ok: #56d364; --warn: #e3b341;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 1.9rem; line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.3rem; margin: 56px 0 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.05rem; margin: 28px 0 8px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.4em; }
+  li { margin-bottom: 6px; }
+  a { color: var(--accent); }
+  code { font: 0.88em/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; word-break: break-all; }
+  pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 0 0 14px; }
+  pre code { background: none; border: 0; padding: 0; word-break: normal; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 28px; }
+  .lead { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
+  .lead p:last-child, .lead ul:last-child { margin-bottom: 0; }
+  .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .note { color: var(--muted); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>tenten.co/pstack SEO／GEO 稽核與上線報告</h1>
+  <p class="meta">2026-12-08 · 稽核工具：claude-seo（8 個專家子代理）· 對象：<a href="https://tenten.co/pstack">https://tenten.co/pstack</a>（67 個頁面）</p>
+
+  <div class="lead">
+    <p><strong>現況：</strong>網站已經在 Cloudflare Workers 免費方案上線，稽核找到的問題裡，這個 repo 改得到的都已修正並重新部署。</p>
+    <ul>
+      <li>GA4 用的是官網同一個評估 ID <code>G-735HX2WYWK</code>，已在線上確認有送出 <code>page_view</code>。</li>
+      <li>Google Search Console 與 Bing Webmaster 都已提交 sitemap。另外對 8 個重點頁送出 Google 索引請求、對 Bing 提交全部 67 個網址、對 IndexNow 提交 66 個網址。</li>
+      <li>有 4 件事要在官網專案處理，這個 repo 改不到，列在<a href="#todo">第五節</a>。</li>
+      <li>Core Web Vitals 沒有實測分數：PageSpeed Insights 沒有 API 金鑰時配額是 0。</li>
+    </ul>
+  </div>
+
+  <h2 id="scores">一、稽核分數（修正前）</h2>
+  <p>下面是修正前的分數。修正後沒有重新評分，改善幅度請看第二節的實測數字。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>類別</th><th class="num">分數</th><th>主要扣分原因</th></tr></thead>
+      <tbody>
+        <tr><td>Technical SEO</td><td class="num">79</td><td>官網沒有宣告 sitemap 也沒有連到本站；59 個站內連結指向 404；每頁 HTML 過大</td></tr>
+        <tr><td>Content Quality</td><td class="num">64</td><td>沒有「pstack 是什麼」的定義句；技能頁沒有實測筆記；看不到作者與日期；幾處數字互相矛盾</td></tr>
+        <tr><td>On-Page SEO</td><td class="num">68</td><td>首頁 H1 只有「pstack.」；標題沒有對到「教學、安裝、用法」這類查詢；Playbook 頁標題層級跳號</td></tr>
+        <tr><td>Schema</td><td class="num">86</td><td>作者與發行者只有 <code>@id</code>；日期沒有顯示在頁面上</td></tr>
+        <tr><td>AI Search Readiness（GEO）</td><td class="num">59</td><td>缺定義句與 Claude Code 安裝指令；<code>Content-Signal</code> 與官網矛盾；沒有 IndexNow</td></tr>
+        <tr><td>Agent readiness</td><td class="num">69</td><td>沒有 Markdown 版本；只有 Cursor 寫法的 Prompt 在原始 HTML 裡；頁面太重</td></tr>
+        <tr><td>SXO（搜尋體驗）</td><td class="num">58</td><td>沒有安裝頁、FAQ、比較頁；首屏 4 顆按鈕沒有主次；沒有截圖或影片</td></tr>
+        <tr><td>Performance（CWV）</td><td class="num">未量測</td><td>PageSpeed Insights 回 429，只有位元組層級的實測</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">SEO Health Score 約 71。這個數字只計 Technical、Content、On-Page、Schema、AI Search Readiness 五類（占權重 85%），Performance 與 Images 沒有分數所以沒算進去。Agent readiness 與 SXO 是另外計分的。</p>
+
+  <h2 id="fixed">二、修了什麼</h2>
+
+  <h3>實測數字（線上，修正前後）</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>項目</th><th class="num">修正前</th><th class="num">修正後</th></tr></thead>
+      <tbody>
+        <tr><td>首頁 HTML（未壓縮）</td><td class="num">1,054,185 B</td><td class="num">626,045 B</td></tr>
+        <tr><td>首頁 HTML（Brotli）</td><td class="num">160,188 B</td><td class="num">52,208 B</td></tr>
+        <tr><td>首頁內嵌的 RSC 資料</td><td class="num">420,009 字元</td><td class="num">80,808 字元</td></tr>
+        <tr><td><code>/guide</code> HTML（未壓縮）</td><td class="num">687,531 B</td><td class="num">353,819 B</td></tr>
+        <tr><td><code>/guide</code> HTML（Brotli）</td><td class="num">117,242 B</td><td class="num">29,906 B</td></tr>
+        <tr><td><code>/skills/poteto-mode</code> HTML（未壓縮）</td><td class="num">407,409 B</td><td class="num">259,788 B</td></tr>
+        <tr><td>全站 CSS（未壓縮）</td><td class="num">824,555 B</td><td class="num">512,477 B</td></tr>
+        <tr><td>指向 404 的站內連結</td><td class="num">59</td><td class="num">0</td></tr>
+        <tr><td>各頁的 Markdown 版本</td><td class="num">0</td><td class="num">63</td></tr>
+        <tr><td>Sitemap 網址數</td><td class="num">66</td><td class="num">67</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>內容與頁面</h3>
+  <ul>
+    <li>首頁 H1 改成「pstack 中文指南：Lauren Tan 的 Coding Agent 技能套件」，下面接定義句、「本站是非官方導讀」的說明，以及 Linux 同名指令的澄清。主要按鈕改成「安裝 pstack」。</li>
+    <li>新增 <a href="https://tenten.co/pstack/install">/pstack/install</a>：Cursor、Claude Code、Codex／Antigravity 的安裝指令、指令寫法、模型設定與更新方式，內容對照上游 README。</li>
+    <li><code>/guide</code> 開頭加上「第一次使用 pstack 的 5 個步驟」，內容整理自上游的設定指南。</li>
+    <li>36 個技能頁：H1 與小標都帶指令名稱；開頭是一句定義；所有 Prompt 範例的三種工具寫法都輸出成靜態 HTML；有實測紀錄的技能加上「Tenten 實測筆記」。</li>
+    <li>22 個 Playbook 頁：補上繁體中文的步驟導讀（共 123 步，依上游原文整理），並註明 Agent 實際執行的是英文原文；修正標題層級；每頁有自己的社群預覽圖。</li>
+    <li>首頁與安裝頁加上 6 題常見問題。全站數字統一寫成「60 個 skills（36 個工作流技能與 24 條工程原則）、22 套 Playbooks 和 2 個 subagents」。</li>
+    <li>每個內容頁顯示「整理與審校：Tenten 工程團隊、發布日、更新日、對應的上游版本」。</li>
+    <li>標題與描述依顯示寬度重寫。例：<code>/architect 型別與模組草圖：用法與 Prompt 範例 | pstack · Tenten</code>。</li>
+    <li>用字：移除「寫扣」「並發」「葉節點」等說法；<code>/benchmarks</code> 改名「資源比較」，拿掉沒有來源的比較級句子（例如「留存率遠高於」）；「官方預設組合」改成「Tenten 推薦」。</li>
+    <li>頂部導覽以「安裝」取代「對標」，資源比較頁移到頁尾。</li>
+  </ul>
+
+  <h3>技術與效能</h3>
+  <ul>
+    <li>上游 Markdown 裡的相對連結全部改寫：站內有對應頁面就連站內，沒有就連到 GitHub。</li>
+    <li>傳給前端元件的資料只留各頁用得到的欄位；搜尋索引改成開啟搜尋時才下載；對話框第一次開啟才掛載；zod 移出瀏覽器端的程式。</li>
+    <li>字型改用 variable 版本，次要字型不預先載入；GA 改成頁面閒置後才載入；深色模式在第一次繪製前套用，不再閃一下。</li>
+    <li>首頁 <code>/pstack</code> 補上原本漏掉的安全標頭；全站加 <code>Permissions-Policy</code> 與 <code>Content-Signal: ai-train=no, search=yes, ai-input=yes</code>，和官網一致。</li>
+    <li>404 頁有自己的標題與 <code>noindex</code>；Next.js 的內部資料檔（<code>.txt</code>）與搜尋索引加上 <code>X-Robots-Tag: noindex</code>。</li>
+    <li>Sitemap 加上 <code>lastmod</code>，並納入 <code>/install</code>。</li>
+  </ul>
+
+  <h3>結構化資料與 AI 搜尋</h3>
+  <ul>
+    <li>JSON-LD 的作者與發行者補上名稱、網址與 logo；上游作者加上 <code>sameAs</code>；文章加上 <code>isBasedOn</code> 指向上游原始檔。</li>
+    <li><code>llms.txt</code> 重寫：開頭是定義句與三種工具的安裝指令，連結指向 Markdown 版本，回應標頭宣告 UTF-8。</li>
+    <li>每頁有同網址加 <code>.md</code> 的 Markdown 版本（首頁是 <a href="https://tenten.co/pstack/index.md">/pstack/index.md</a>），用 <code>&lt;link rel="alternate" type="text/markdown"&gt;</code> 宣告。這些檔案設了 <code>noindex</code>，不會和 HTML 頁搶排名。</li>
+    <li>加入 IndexNow：金鑰檔已上線，之後每次部署完執行 <code>pnpm indexnow</code> 即可通知 Bing 等搜尋引擎。</li>
+  </ul>
+
+  <h2 id="submissions">三、提交紀錄</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>平台</th><th>動作</th><th>結果</th></tr></thead>
+      <tbody>
+        <tr><td>Google Search Console</td><td>提交 <code>https://tenten.co/pstack/sitemap.xml</code></td><td><span class="ok">Success</span>，已讀到 66 頁（提交當時的數量，<code>/install</code> 會在下次讀取時加入）</td></tr>
+        <tr><td>Google Search Console</td><td>URL Inspection → Request indexing，共 8 頁</td><td><span class="ok">8 頁都已排入優先爬取佇列</span>：首頁、<code>/install</code>、<code>/guide</code>、<code>/playbooks</code>、<code>/principles</code>、<code>/skills/poteto-mode</code>、<code>/skills/setup-pstack</code>、<code>/skills/architect</code>。其中 <code>/guide</code> 送出前就已被收錄</td></tr>
+        <tr><td>Bing Webmaster</td><td>提交 sitemap</td><td><span class="ok">Success</span></td></tr>
+        <tr><td>Bing Webmaster</td><td>URL Submission，全部 67 個網址</td><td><span class="ok">67 URLs submitted</span></td></tr>
+        <tr><td>IndexNow</td><td><code>pnpm indexnow</code>，66 個網址</td><td><span class="ok">202 Accepted</span>。首頁網址不在金鑰範圍內，已改由上面兩個平台提交</td></tr>
+        <tr><td>tenten-index MCP</td><td><code>submit_url</code></td><td><span class="warn">不適用</span>：它只收已啟用的文章頻道，回覆「URL path is not in an enabled Tenten channel」</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Google 每個資源每天能手動請求索引的次數有限，所以只送重點頁，其餘 59 頁交給 sitemap。</p>
+
+  <h2 id="verify">四、上線驗證</h2>
+  <ul>
+    <li>23 個抽查網址的狀態碼與 <code>Content-Type</code> 都正確；<code>/pstack/</code> 會 307 轉到 <code>/pstack</code>；不存在的路徑回 404。</li>
+    <li>用 <code>Accept: text/markdown</code> 請求 HTML 頁時，Cloudflare 的轉換結果現在帶 <code>ai-train=no</code>，原本的矛盾已消失。</li>
+    <li>官網首頁、<code>robots.txt</code>、<code>llms.txt</code> 都維持 200，沒有受影響。</li>
+    <li><code>pnpm typecheck</code> 通過，<code>pnpm test</code> 36 個測試通過。</li>
+    <li>用 Ego Lite Browser 看過首頁、安裝頁、指南、技能頁與 Playbook 頁的實際畫面。</li>
+  </ul>
+
+  <h2 id="todo">五、需要你處理的事</h2>
+  <p>這幾項要改官網專案或其他系統，影響最大的排前面。</p>
+  <ol>
+    <li><strong>官網 <code>robots.txt</code> 加一行</strong>：<code>Sitemap: https://tenten.co/pstack/sitemap.xml</code>。目前只有手動提交過的搜尋引擎知道這份 sitemap。</li>
+    <li><strong>從官網連到 <code>/pstack</code></strong>：導覽列、頁尾或資源頁放一個連結。現在整個官網沒有任何頁面連過來。Tenten 既有的 pstack 文章也請加上連結，它們已經有排名：
+      <ul>
+        <li><code>skills.tenten.co/docs/skills-atlas-pstack</code></li>
+        <li><code>tenten.co/learning/pstack-skills-field-guide/</code>（英文版在 <code>developer.tenten.co</code>）</li>
+        <li><code>tenten.co/learning/pstack-verification-agent-merge/</code></li>
+        <li><code>tenten.co/learning/lauren-tan-ai-agent-prompt-playbook/</code></li>
+      </ul>
+    </li>
+    <li><strong>官網根目錄的 <code>llms.txt</code> 加一條</strong>，連到 <code>https://tenten.co/pstack/llms.txt</code>。</li>
+    <li><strong>設定 PageSpeed Insights 的 API 金鑰</strong>（環境變數 <code>GOOGLE_API_KEY</code>），才能量 Core Web Vitals。</li>
+  </ol>
+  <p>另外有一個要你決定的選項：把中文字型改成系統字型，每頁可以再少載入約 1.1 到 1.3 MB 的字型切片，代價是各平台的中文字形會不一樣。</p>
+
+  <h2 id="deferred">六、這次沒做的</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>項目</th><th>為什麼先不做</th></tr></thead>
+      <tbody>
+        <tr><td>英文版的獨立網址（<code>/pstack/en/…</code>）</td><td>英文內容現在靠前端切換，搜尋引擎索引不到。要多一倍的頁面與 <code>hreflang</code>，建議等中文版有流量再決定</td></tr>
+        <tr><td>比較頁（pstack 與同類技能包）</td><td>需要逐一查證其他技能包的事實，不適合在這輪趕出來</td></tr>
+        <tr><td>截圖、GIF 或示範影片</td><td>SXO 稽核指出搜尋結果已有中文影片在排名，需要實際錄製</td></tr>
+        <tr><td>具名作者</td><td>目前署名是「Tenten 工程團隊」。要放個人姓名與簡介，需要你指定人選</td></tr>
+        <tr><td>把 <code>/pstack</code> 加進 tenten-index</td><td>要改 tenten-index 自己的頻道設定，不在這個 repo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="appendix">附錄</h2>
+  <h3>之後每次更新內容的流程</h3>
+<pre><code>pnpm verify        # 型別檢查、測試、建置
+pnpm run deploy    # 建置並部署到 Cloudflare
+pnpm indexnow      # 通知 Bing 等搜尋引擎</code></pre>
+
+  <h3>稽核方法與限制</h3>
+  <ul>
+    <li>8 個子代理（technical、content、schema、sitemap、performance、geo、agentic、sxo）只用 curl 讀線上頁面，沒有開瀏覽器。原始結果在 <code>reports/tenten.co-pstack-audit/findings/</code>，不進版控。</li>
+    <li>各類分數是 claude-seo 的評分模型算出來的，不是 Google 的指標。GEO 裡各平台的估分是判斷值。</li>
+    <li>沒有做：Lighthouse 實測、CrUX 現場資料、反向連結分析、Rich Results Test。</li>
+    <li>網站今天才上線，收錄與排名要幾天到幾週才看得出變化。建議一週後回 Search Console 的「網頁」報表看收錄數。</li>
+  </ul>
+</main>
+</body>
+</html>

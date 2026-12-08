@@ -35,22 +35,9 @@ import {
   formatStackExport,
   OFFICIAL_SITE_URL,
 } from "@/domain/pstack";
+import type { SearchIndexItem } from "@/domain/searchIndex";
 import { BASE_PATH } from "@/lib/clipboard";
-
-export interface SearchIndexItem {
-  readonly id: string;
-  readonly kind: "skill" | "principle" | "playbook" | "agent" | "automation";
-  readonly slug: string;
-  readonly stackKey: string;
-  readonly command: string;
-  readonly titleZh: string;
-  readonly titleEn: string;
-  readonly summaryZh: string;
-  readonly summaryEn: string;
-  readonly href: string;
-  readonly sourcePath: string;
-  readonly keywords: string;
-}
+import { useSearchIndex } from "@/lib/useSearchIndex";
 
 const NAV_ITEMS: readonly {
   readonly href: string;
@@ -58,23 +45,34 @@ const NAV_ITEMS: readonly {
   readonly labelEn: string;
 }[] = [
   { href: "/", labelZh: "技能目錄", labelEn: "Skills" },
+  { href: "/install", labelZh: "安裝", labelEn: "Install" },
   { href: "/guide", labelZh: "實戰指南", labelEn: "Guide" },
   { href: "/playbooks", labelZh: "Playbooks", labelEn: "Playbooks" },
   { href: "/principles", labelZh: "24 原則", labelEn: "Principles" },
   { href: "/router", labelZh: "情境路由", labelEn: "Router" },
   { href: "/stack", labelZh: "Stack", labelEn: "Stack" },
   { href: "/experiment", labelZh: "實驗", labelEn: "Experiment" },
-  { href: "/benchmarks", labelZh: "對標", labelEn: "Benchmarks" },
 ];
+
+const FOOTER_NAV_ITEMS = [
+  ...NAV_ITEMS,
+  { href: "/benchmarks", labelZh: "資源比較", labelEn: "Comparison" },
+];
+
+function useHasOpened(isOpen: boolean): boolean {
+  const [hasOpened, setHasOpened] = useState(isOpen);
+  if (isOpen && !hasOpened) {
+    setHasOpened(true);
+  }
+  return hasOpened;
+}
 
 export function SiteChrome({
   children,
-  searchItems,
   version,
   shortCommit,
 }: {
   readonly children: ReactNode;
-  readonly searchItems: readonly SearchIndexItem[];
   readonly version: string;
   readonly shortCommit: string;
 }) {
@@ -99,6 +97,12 @@ export function SiteChrome({
   const [paletteQuery, setPaletteQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const hasOpenedPalette = useHasOpened(isPaletteOpen);
+  const hasOpenedStackDrawer = useHasOpened(isStackDrawerOpen);
+  const hasOpenedMobileMenu = useHasOpened(isMobileMenuOpen);
+  const { items: searchItems, isLoaded: isSearchIndexLoaded } = useSearchIndex(
+    isPaletteOpen || isStackDrawerOpen,
+  );
 
   const normalizedPath = useMemo(() => {
     if (!pathname) {
@@ -193,6 +197,28 @@ export function SiteChrome({
     }
   };
 
+  const paletteEmptyTitle = isSearchIndexLoaded
+    ? locale === "zh"
+      ? "找不到符合項目"
+      : "No matching items"
+    : locale === "zh"
+      ? "載入搜尋索引中…"
+      : "Loading search index…";
+  const paletteEmptyDescription = isSearchIndexLoaded
+    ? locale === "zh"
+      ? "試試改用英文指令名稱，或前往「情境路由」直接描述你遇到的工程問題。"
+      : "Try a shorter keyword or open the Scenario Router to describe your problem."
+    : "";
+
+  const savedCount = isSearchIndexLoaded ? savedEntries.length : savedStack.length;
+  const stackEmptyTitle = isSearchIndexLoaded
+    ? locale === "zh"
+      ? "尚未收藏任何技能"
+      : "Your stack is empty"
+    : locale === "zh"
+      ? "載入收藏中…"
+      : "Loading your stack…";
+
   const colorModeLabel =
     colorMode === "light"
       ? locale === "zh"
@@ -217,6 +243,8 @@ export function SiteChrome({
               <img
                 src={`${BASE_PATH}/brand/tenten-logo.png`}
                 alt="Tenten"
+                width={145}
+                height={22}
                 className="pstack-brand-logo"
               />
             </Link>
@@ -337,6 +365,9 @@ export function SiteChrome({
                 <img
                   src={`${BASE_PATH}/brand/tenten-logo.png`}
                   alt="Tenten"
+                  width={145}
+                  height={22}
+                  loading="lazy"
                   className="pstack-brand-logo"
                 />
                 <Text color="secondary" size="sm">
@@ -345,8 +376,8 @@ export function SiteChrome({
               </HStack>
               <Text size="sm" color="secondary" as="p">
                 {locale === "zh"
-                  ? `以 Lauren Tan (@poteto) 開源的 pstack v${version}（commit ${shortCommit}，MIT 授權）為上游基準，由 Tenten 延伸打造的繁中／英文互動技能工作台，介面採用 Meta Astryx。`
-                  : `Interactive bilingual workbench for pstack v${version} (commit ${shortCommit}, MIT) by Lauren Tan (@poteto). Built by Tenten with Meta Astryx.`}
+                  ? `Tenten 製作的非官方繁體中文導讀，對應 Lauren Tan (@poteto) 開源的 pstack v${version}（commit ${shortCommit}，MIT 授權）。介面採用 Meta Astryx。`
+                  : `An unofficial bilingual guide by Tenten to pstack v${version} (commit ${shortCommit}, MIT) by Lauren Tan (@poteto). Built with Meta Astryx.`}
               </Text>
               <HStack gap={2} align="center">
                 <StatusDot variant="accent" label="Live upstream sync" />
@@ -360,7 +391,7 @@ export function SiteChrome({
               <Text size="2xs" weight="semibold" color="secondary" className="pstack-eyebrow">
                 {locale === "zh" ? "探索 pstack" : "EXPLORE"}
               </Text>
-              {NAV_ITEMS.map((item) => (
+              {FOOTER_NAV_ITEMS.map((item) => (
                 <Link key={item.href} href={item.href} color="primary" size="sm">
                   {locale === "zh" ? item.labelZh : item.labelEn}
                 </Link>
@@ -423,280 +454,282 @@ export function SiteChrome({
         </VStack>
       </Stack>
 
-      <Dialog
-        isOpen={isPaletteOpen}
-        onOpenChange={(open) => {
-          setIsPaletteOpen(open);
-          if (!open) {
-            setPaletteQuery("");
-            setActiveIndex(0);
-          }
-        }}
-        width={680}
-        maxHeight="78dvh"
-        padding={4}
-      >
-        <VStack gap={3}>
-          <DialogHeader
-            title={locale === "zh" ? "快速搜尋 pstack" : "Quick search pstack"}
-            subtitle={
-              locale === "zh"
-                ? "60 個技能、22 套 Playbooks、2 個 Subagents、1 組 Automation"
-                : "60 skills, 22 playbooks, 2 subagents, 1 automation"
+      {hasOpenedPalette ? (
+        <Dialog
+          isOpen={isPaletteOpen}
+          onOpenChange={(open) => {
+            setIsPaletteOpen(open);
+            if (!open) {
+              setPaletteQuery("");
+              setActiveIndex(0);
             }
-            onOpenChange={setIsPaletteOpen}
-          />
-          <Stack
-            onKeyDown={(event) => {
-              if (event.key === "ArrowDown") {
-                event.preventDefault();
-                setActiveIndex((prev) =>
-                  paletteMatches.length === 0 ? 0 : (prev + 1) % paletteMatches.length,
-                );
-              } else if (event.key === "ArrowUp") {
-                event.preventDefault();
-                setActiveIndex((prev) =>
-                  paletteMatches.length === 0
-                    ? 0
-                    : (prev - 1 + paletteMatches.length) % paletteMatches.length,
-                );
-              } else if (event.key === "Enter") {
-                const chosen = paletteMatches[activeIndex];
-                if (chosen) {
-                  event.preventDefault();
-                  handlePaletteSelect(chosen.href);
-                }
-              }
-            }}
-          >
-            <TextInput
-              label={locale === "zh" ? "搜尋指令或關鍵詞" : "Search commands or keywords"}
-              value={paletteQuery}
-              onChange={(val) => {
-                setPaletteQuery(val);
-                setActiveIndex(0);
-              }}
-              placeholder={
+          }}
+          width={680}
+          maxHeight="78dvh"
+          padding={4}
+        >
+          <VStack gap={3}>
+            <DialogHeader
+              title={locale === "zh" ? "快速搜尋 pstack" : "Quick search pstack"}
+              subtitle={
                 locale === "zh"
-                  ? "輸入 bug、review、/interrogate、tdd、效能、註解..."
-                  : "Type bug, review, /interrogate, tdd, perf, comments..."
+                  ? "60 個技能、22 套 Playbooks、2 個 Subagents、1 組 Automation"
+                  : "60 skills, 22 playbooks, 2 subagents, 1 automation"
               }
-              size="md"
-              inputMode="search"
+              onOpenChange={setIsPaletteOpen}
             />
-          </Stack>
-          <Stack isScrollable style={{ maxHeight: 380 }}>
-            {paletteMatches.length === 0 ? (
+            <Stack
+              onKeyDown={(event) => {
+                if (event.key === "ArrowDown") {
+                  event.preventDefault();
+                  setActiveIndex((prev) =>
+                    paletteMatches.length === 0 ? 0 : (prev + 1) % paletteMatches.length,
+                  );
+                } else if (event.key === "ArrowUp") {
+                  event.preventDefault();
+                  setActiveIndex((prev) =>
+                    paletteMatches.length === 0
+                      ? 0
+                      : (prev - 1 + paletteMatches.length) % paletteMatches.length,
+                  );
+                } else if (event.key === "Enter") {
+                  const chosen = paletteMatches[activeIndex];
+                  if (chosen) {
+                    event.preventDefault();
+                    handlePaletteSelect(chosen.href);
+                  }
+                }
+              }}
+            >
+              <TextInput
+                label={locale === "zh" ? "搜尋指令或關鍵詞" : "Search commands or keywords"}
+                value={paletteQuery}
+                onChange={(val) => {
+                  setPaletteQuery(val);
+                  setActiveIndex(0);
+                }}
+                placeholder={
+                  locale === "zh"
+                    ? "輸入 bug、review、/interrogate、tdd、效能、註解..."
+                    : "Type bug, review, /interrogate, tdd, perf, comments..."
+                }
+                size="md"
+                inputMode="search"
+              />
+            </Stack>
+            <Stack isScrollable style={{ maxHeight: 380 }}>
+              {paletteMatches.length === 0 ? (
+                <EmptyState
+                  title={paletteEmptyTitle}
+                  description={paletteEmptyDescription}
+                />
+              ) : (
+                <List hasDividers density="compact">
+                  {paletteMatches.map((item, idx) => (
+                    <ListItem
+                      key={item.id}
+                      itemKey={item.id}
+                      isSelected={idx === activeIndex}
+                      label={
+                        <HStack gap={2} align="center" wrap="wrap">
+                          <Text weight="semibold" size="sm" className="pstack-mono">
+                            {item.command}
+                          </Text>
+                          <Text size="sm" color="primary">
+                            {locale === "zh" ? item.titleZh : item.titleEn}
+                          </Text>
+                        </HStack>
+                      }
+                      description={locale === "zh" ? item.summaryZh : item.summaryEn}
+                      endContent={<Token size="sm" label={kindLabel(item.kind)} />}
+                      onClick={() => handlePaletteSelect(item.href)}
+                    />
+                  ))}
+                </List>
+              )}
+            </Stack>
+            <HStack justify="between" align="center" wrap="wrap" gap={2}>
+              <HStack gap={2} align="center">
+                <Kbd keys="↑↓" />
+                <Text size="2xs" color="secondary">
+                  {locale === "zh" ? "移動" : "Move"}
+                </Text>
+                <Kbd keys="Enter" />
+                <Text size="2xs" color="secondary">
+                  {locale === "zh" ? "開啟" : "Open"}
+                </Text>
+                <Kbd keys="Esc" />
+                <Text size="2xs" color="secondary">
+                  {locale === "zh" ? "關閉" : "Close"}
+                </Text>
+              </HStack>
+              <Button
+                label={locale === "zh" ? "改用情境路由器 →" : "Open scenario router →"}
+                variant="ghost"
+                size="sm"
+                onClick={() => handlePaletteSelect("/router")}
+              />
+            </HStack>
+          </VStack>
+        </Dialog>
+      ) : null}
+
+      {hasOpenedStackDrawer ? (
+        <Drawer
+          isOpen={isStackDrawerOpen}
+          onOpenChange={setIsStackDrawerOpen}
+          label={locale === "zh" ? "我的 pstack 收藏組合" : "My pstack loadout"}
+          width={440}
+          padding={5}
+        >
+          <VStack gap={4}>
+            <DrawerHeader
+              title={locale === "zh" ? "我的 Stack" : "My Stack"}
+              subtitle={
+                locale === "zh"
+                  ? `已收藏 ${savedCount} 項 · 可直接生成免登入分享連結`
+                  : `${savedCount} saved · shareable via URL`
+              }
+              onOpenChange={setIsStackDrawerOpen}
+              hasDivider
+            />
+
+            {savedEntries.length === 0 ? (
               <EmptyState
-                title={locale === "zh" ? "找不到符合項目" : "No matching items"}
+                title={stackEmptyTitle}
                 description={
                   locale === "zh"
-                    ? "試試改用英文指令名稱，或前往「情境路由」直接描述你遇到的工程問題。"
-                    : "Try a shorter keyword or open the Scenario Router to describe your problem."
+                    ? "按任一張技能卡片上的「收藏」按鈕，或到 Stack 頁面載入推薦組合。"
+                    : "Bookmark skills from any card or load a starter preset on the Stack page."
                 }
               />
             ) : (
-              <List hasDividers density="compact">
-                {paletteMatches.map((item, idx) => (
-                  <ListItem
-                    key={item.id}
-                    itemKey={item.id}
-                    isSelected={idx === activeIndex}
-                    label={
-                      <HStack gap={2} align="center" wrap="wrap">
-                        <Text weight="semibold" size="sm" className="pstack-mono">
-                          {item.command}
-                        </Text>
-                        <Text size="sm" color="primary">
-                          {locale === "zh" ? item.titleZh : item.titleEn}
-                        </Text>
-                      </HStack>
-                    }
-                    description={locale === "zh" ? item.summaryZh : item.summaryEn}
-                    endContent={<Token size="sm" label={kindLabel(item.kind)} />}
-                    onClick={() => handlePaletteSelect(item.href)}
+              <>
+                <HStack gap={2} wrap="wrap">
+                  <CopyButton
+                    text={shareStackUrl}
+                    labelZh="複製分享網址"
+                    labelEn="Copy share URL"
+                    variant="primary"
+                    size="sm"
                   />
-                ))}
-              </List>
+                  <CopyButton
+                    text={stackMarkdown}
+                    labelZh="複製 Markdown"
+                    labelEn="Copy Markdown"
+                    variant="secondary"
+                    size="sm"
+                  />
+                  <Button
+                    label={locale === "zh" ? "清空" : "Clear"}
+                    variant="ghost"
+                    size="sm"
+                    icon={<Icon icon={TrashIcon} size="sm" />}
+                    onClick={clearStack}
+                  />
+                </HStack>
+
+                <List hasDividers density="compact">
+                  {savedEntries.map((item) => (
+                    <ListItem
+                      key={item.stackKey}
+                      itemKey={item.stackKey}
+                      label={
+                        <Link
+                          href={item.href}
+                          color="primary"
+                          weight="semibold"
+                          size="sm"
+                          onClick={() => setIsStackDrawerOpen(false)}
+                        >
+                          {item.command} · {locale === "zh" ? item.titleZh : item.titleEn}
+                        </Link>
+                      }
+                      description={locale === "zh" ? item.summaryZh : item.summaryEn}
+                      endContent={
+                        <IconButton
+                          label={locale === "zh" ? `移除 ${item.slug}` : `Remove ${item.slug}`}
+                          icon={<Icon icon={TrashIcon} size="sm" />}
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => toggleStackItem(item.stackKey)}
+                        />
+                      }
+                    />
+                  ))}
+                </List>
+              </>
             )}
-          </Stack>
-          <HStack justify="between" align="center" wrap="wrap" gap={2}>
-            <HStack gap={2} align="center">
-              <Kbd keys="↑↓" />
-              <Text size="2xs" color="secondary">
-                {locale === "zh" ? "移動" : "Move"}
-              </Text>
-              <Kbd keys="Enter" />
-              <Text size="2xs" color="secondary">
-                {locale === "zh" ? "開啟" : "Open"}
-              </Text>
-              <Kbd keys="Esc" />
-              <Text size="2xs" color="secondary">
-                {locale === "zh" ? "關閉" : "Close"}
-              </Text>
-            </HStack>
+
+            <Divider />
             <Button
-              label={locale === "zh" ? "改用情境路由器 →" : "Open scenario router →"}
-              variant="ghost"
+              label={locale === "zh" ? "前往完整 Stack Builder" : "Open full Stack Builder"}
+              variant="secondary"
+              size="md"
+              width="100%"
+              href="/stack"
+              onClick={() => setIsStackDrawerOpen(false)}
+            />
+          </VStack>
+        </Drawer>
+      ) : null}
+
+      {hasOpenedMobileMenu ? (
+        <Drawer
+          isOpen={isMobileMenuOpen}
+          onOpenChange={setIsMobileMenuOpen}
+          label={locale === "zh" ? "行動版導覽" : "Mobile navigation"}
+          side="end"
+          width={300}
+          padding={5}
+        >
+          <VStack gap={4}>
+            <DrawerHeader
+              title="Tenten / pstack"
+              onOpenChange={setIsMobileMenuOpen}
+              hasDivider
+            />
+            <SegmentedControl
+              label={locale === "zh" ? "語言切換" : "Language"}
+              value={locale}
+              onChange={(val) => setLocale(val === "en" ? "en" : "zh")}
               size="sm"
-              onClick={() => handlePaletteSelect("/router")}
+            >
+              <SegmentedControlItem value="zh" label="繁體中文" />
+              <SegmentedControlItem value="en" label="English" />
+            </SegmentedControl>
+            <Button
+              label={colorModeLabel}
+              variant="secondary"
+              size="md"
+              width="100%"
+              icon={<Icon icon={colorModeIcon} size="sm" />}
+              onClick={toggleColorMode}
             />
-          </HStack>
-        </VStack>
-      </Dialog>
-
-      <Drawer
-        isOpen={isStackDrawerOpen}
-        onOpenChange={setIsStackDrawerOpen}
-        label={locale === "zh" ? "我的 pstack 收藏組合" : "My pstack loadout"}
-        width={440}
-        padding={5}
-      >
-        <VStack gap={4}>
-          <DrawerHeader
-            title={locale === "zh" ? "我的 Stack" : "My Stack"}
-            subtitle={
-              locale === "zh"
-                ? `已收藏 ${savedEntries.length} 項 · 可直接生成免登入分享連結`
-                : `${savedEntries.length} saved · shareable via URL`
-            }
-            onOpenChange={setIsStackDrawerOpen}
-            hasDivider
-          />
-
-          {savedEntries.length === 0 ? (
-            <EmptyState
-              title={locale === "zh" ? "尚未收藏任何技能" : "Your stack is empty"}
-              description={
-                locale === "zh"
-                  ? "點擊任一張技能卡片上的「收藏」按鈕，或到 Stack 頁面一鍵載入預設組合。"
-                  : "Bookmark skills from any card or load a starter preset on the Stack page."
-              }
+            <List hasDividers>
+              {NAV_ITEMS.map((item) => (
+                <ListItem
+                  key={item.href}
+                  itemKey={item.href}
+                  isSelected={isNavActive(item.href)}
+                  label={locale === "zh" ? item.labelZh : item.labelEn}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                />
+              ))}
+            </List>
+            <Divider />
+            <Button
+              label="Contact us"
+              variant="primary"
+              size="md"
+              width="100%"
+              href="https://tenten.co/contact"
+              endContent={<Icon icon={ArrowTopRightOnSquareIcon} size="sm" />}
             />
-          ) : (
-            <>
-              <HStack gap={2} wrap="wrap">
-                <CopyButton
-                  text={shareStackUrl}
-                  labelZh="複製分享網址"
-                  labelEn="Copy share URL"
-                  variant="primary"
-                  size="sm"
-                />
-                <CopyButton
-                  text={stackMarkdown}
-                  labelZh="複製 Markdown"
-                  labelEn="Copy Markdown"
-                  variant="secondary"
-                  size="sm"
-                />
-                <Button
-                  label={locale === "zh" ? "清空" : "Clear"}
-                  variant="ghost"
-                  size="sm"
-                  icon={<Icon icon={TrashIcon} size="sm" />}
-                  onClick={clearStack}
-                />
-              </HStack>
-
-              <List hasDividers density="compact">
-                {savedEntries.map((item) => (
-                  <ListItem
-                    key={item.stackKey}
-                    itemKey={item.stackKey}
-                    label={
-                      <Link
-                        href={item.href}
-                        color="primary"
-                        weight="semibold"
-                        size="sm"
-                        onClick={() => setIsStackDrawerOpen(false)}
-                      >
-                        {item.command} · {locale === "zh" ? item.titleZh : item.titleEn}
-                      </Link>
-                    }
-                    description={locale === "zh" ? item.summaryZh : item.summaryEn}
-                    endContent={
-                      <IconButton
-                        label={locale === "zh" ? `移除 ${item.slug}` : `Remove ${item.slug}`}
-                        icon={<Icon icon={TrashIcon} size="sm" />}
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => toggleStackItem(item.stackKey)}
-                      />
-                    }
-                  />
-                ))}
-              </List>
-            </>
-          )}
-
-          <Divider />
-          <Button
-            label={locale === "zh" ? "前往完整 Stack Builder" : "Open full Stack Builder"}
-            variant="secondary"
-            size="md"
-            width="100%"
-            href="/stack"
-            onClick={() => setIsStackDrawerOpen(false)}
-          />
-        </VStack>
-      </Drawer>
-
-      <Drawer
-        isOpen={isMobileMenuOpen}
-        onOpenChange={setIsMobileMenuOpen}
-        label={locale === "zh" ? "行動版導覽" : "Mobile navigation"}
-        side="end"
-        width={300}
-        padding={5}
-      >
-        <VStack gap={4}>
-          <DrawerHeader
-            title="Tenten / pstack"
-            onOpenChange={setIsMobileMenuOpen}
-            hasDivider
-          />
-          <SegmentedControl
-            label={locale === "zh" ? "語言切換" : "Language"}
-            value={locale}
-            onChange={(val) => setLocale(val === "en" ? "en" : "zh")}
-            size="sm"
-          >
-            <SegmentedControlItem value="zh" label="繁體中文" />
-            <SegmentedControlItem value="en" label="English" />
-          </SegmentedControl>
-          <Button
-            label={colorModeLabel}
-            variant="secondary"
-            size="md"
-            width="100%"
-            icon={<Icon icon={colorModeIcon} size="sm" />}
-            onClick={toggleColorMode}
-          />
-          <List hasDividers>
-            {NAV_ITEMS.map((item) => (
-              <ListItem
-                key={item.href}
-                itemKey={item.href}
-                isSelected={isNavActive(item.href)}
-                label={locale === "zh" ? item.labelZh : item.labelEn}
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-              />
-            ))}
-          </List>
-          <Divider />
-          <Button
-            label="Contact us"
-            variant="primary"
-            size="md"
-            width="100%"
-            href="https://tenten.co/contact"
-            endContent={<Icon icon={ArrowTopRightOnSquareIcon} size="sm" />}
-          />
-        </VStack>
-      </Drawer>
+          </VStack>
+        </Drawer>
+      ) : null}
 
       {toastMessage ? (
         <Stack

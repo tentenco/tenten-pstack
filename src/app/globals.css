@@ -302,3 +302,77 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.pstack-plain-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.pstack-plain-table th,
+.pstack-plain-table td {
+  padding: var(--spacing-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.pstack-plain-table thead th {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pstack-plain-table code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pstack-step-list {
+  margin: 0;
+  list-style: decimal;
+  padding-left: var(--spacing-6);
+  display: grid;
+  gap: var(--spacing-3);
+  max-width: 820px;
+}
+
+.pstack-step-list > li::marker {
+  color: var(--color-text-accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pstack-byline time {
+  font-variant-numeric: tabular-nums;
+}
+
+.pstack-heading-command {
+  font-family: var(--font-family-code);
+  font-size: 0.62em;
+  font-weight: 600;
+  color: var(--color-text-accent);
+  margin-inline-end: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pstack-details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4) var(--spacing-5);
+}
+
+.pstack-details > summary {
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.pstack-details > summary:focus-visible {
+  outline: 2px solid var(--color-text-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}

@@ -23,23 +23,23 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { Token } from "@astryxdesign/core/Token";
 import { useAppState } from "@/components/AppProvider";
 import { CopyButton } from "@/components/CopyButton";
-import { STARTER_STACKS } from "@/data/benchmarks-and-experiment";
+import { STARTER_STACKS } from "@/data/starter-stacks";
 import { useQueryParam } from "@/lib/useQueryParam";
 import {
   decodeStackParam,
   encodeStackParam,
-  type EnrichedPlaybook,
-  type EnrichedPrinciple,
-  type EnrichedSkill,
   formatStackExport,
-  HarnessTargetSchema,
+  isHarnessTarget,
   OFFICIAL_SITE_URL,
+  type PlaybookStackSummary,
+  type PrincipleStackSummary,
+  type SkillStackSummary,
 } from "@/domain/pstack";
 
 interface StackBuilderViewProps {
-  readonly skills: readonly EnrichedSkill[];
-  readonly principles: readonly EnrichedPrinciple[];
-  readonly playbooks: readonly EnrichedPlaybook[];
+  readonly skills: readonly SkillStackSummary[];
+  readonly principles: readonly PrincipleStackSummary[];
+  readonly playbooks: readonly PlaybookStackSummary[];
 }
 
 export function StackBuilderView({
@@ -242,9 +242,9 @@ export function StackBuilderView({
         ) : null}
 
         <VStack gap={3}>
-          <Text size="2xs" color="accent" weight="semibold" className="pstack-eyebrow">
-            {locale === "zh" ? "5 組官方場景預設組合" : "5 STARTER PRESETS"}
-          </Text>
+          <Heading level={2}>
+            {locale === "zh" ? "Tenten 推薦的 5 組情境組合" : "5 starter presets picked by Tenten"}
+          </Heading>
           <Stack className="pstack-cards-3">
             {STARTER_STACKS.map((preset) => (
               <VStack key={preset.id} gap={3} padding={4} className="pstack-card-editorial">
@@ -366,9 +366,8 @@ export function StackBuilderView({
                 label={locale === "zh" ? "匯出語法" : "Export syntax"}
                 value={harness}
                 onChange={(val) => {
-                  const parsed = HarnessTargetSchema.safeParse(val);
-                  if (parsed.success) {
-                    setHarness(parsed.data);
+                  if (isHarnessTarget(val)) {
+                    setHarness(val);
                   }
                 }}
                 size="sm"
@@ -383,7 +382,7 @@ export function StackBuilderView({
                   title={locale === "zh" ? "請至少勾選 1 項" : "Select at least 1 item"}
                   description={
                     locale === "zh"
-                      ? "從左側勾選或點擊上方預設組合。"
+                      ? "從左側勾選，或選上方的推薦組合。"
                       : "Pick skills on the left or choose a preset above."
                   }
                 />

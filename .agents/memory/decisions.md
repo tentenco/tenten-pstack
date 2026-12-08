@@ -2,6 +2,20 @@
 
 新的放最上面。作廢的不刪，狀態改成 `已取代` 並註明取代它的決策。
 
+## 2026-12-08 依 SEO／GEO 稽核調整網站定位與結構（Claude Code）
+
+- 狀態：有效。
+- 原因：上線當天用 `claude-seo` 的 8 個專家子代理稽核正式網址。主要問題是首頁沒有定義句、沒有安裝頁、每頁 HTML 過大、Playbook 頁只有英文原文、59 個上游相對連結變成死連結。
+- 做法：
+  - 網站自稱「pstack 中文指南」，並在首頁、頁尾與 `llms.txt` 說明是 Tenten 製作的非官方導讀。原本的「互動技能工作台」不再當標題。
+  - 新增 `/install`，頂部導覽以「安裝」取代「對標」；`/benchmarks` 改名「資源比較」並移到頁尾。
+  - 技能頁與 Playbook 頁的 H1、H2 都帶指令或 Playbook 名稱；所有 Prompt 範例的三種工具寫法都輸出成靜態 HTML（收在 `<details>`）。
+  - 每頁另外產生 Markdown 版本，`llms.txt` 連到 `.md`。`.md` 設 `noindex`，避免和 HTML 頁搶排名。
+  - 效能：zod 移出 client bundle、搜尋索引改成開啟時才抓、對話框第一次開啟才掛載、字型改 variable 且次要字型不 preload、GA 改 `lazyOnload`。
+  - 22 套 Playbook 補上繁中步驟導讀，寫明 Agent 實際執行的是英文原文。
+- 沒做的：英文版獨立網址（`/en`）、與同類技能包的比較頁、改用系統中文字型（可再省每頁約 1 MB 的字型切片）、伺服器端預先渲染 Markdown。原因是工作量較大或需要使用者決定。
+- 影響：首頁 HTML 從 1,054 KB 降到 626 KB（Brotli 160 KB → 52 KB），`/guide` 688 KB → 354 KB。詳見 `reports/pstack-seo-audit.html`。
+
 ## 2026-12-08 改由 Cloudflare Workers 靜態資產代管，不用 Vercel（Claude Code）
 
 - 狀態：有效。取代下方「以 Next.js `basePath` + Meta Astryx 建置」決策中的部署方式（Vercel 加反向代理 Worker）；該決策其餘內容仍有效。

@@ -4,7 +4,53 @@ import { JsonLd } from "@/components/JsonLd";
 import { PlaybookDetailView } from "@/components/PlaybookDetailView";
 import { getCatalog, getPlaybookBySlug } from "@/data/catalog";
 import { loadEntryDetail } from "@/data/details.server";
-import { articleJsonLd, breadcrumbJsonLd, pageMetadata, upstreamSourceJsonLd } from "@/lib/seo";
+import { PLAYBOOK_STEPS_ZH } from "@/data/playbook-steps-zh";
+import type { EnrichedPlaybook } from "@/domain/pstack";
+import {
+  articleJsonLd,
+  bilingualTitle,
+  breadcrumbJsonLd,
+  contentModifiedDate,
+  fittedDescription,
+  fittedTitle,
+  pageMetadata,
+  SITE_LAUNCH_DATE,
+  upstreamSourceJsonLd,
+} from "@/lib/seo";
+
+function playbookName(playbook: EnrichedPlaybook): string {
+  return `${bilingualTitle(playbook.curated.titleZh, playbook.title)}Playbook`.replace(
+    /([^）])Playbook$/,
+    "$1 Playbook",
+  );
+}
+
+function playbookSubject(playbook: EnrichedPlaybook): string {
+  return playbook.stepCount > 0 ? `${playbook.stepCount} 個步驟與 Prompt` : "用法與 Prompt";
+}
+
+function playbookHeadline(playbook: EnrichedPlaybook): string {
+  return `${playbookName(playbook)}：${playbookSubject(playbook)}`;
+}
+
+function playbookTitle(playbook: EnrichedPlaybook): string {
+  return fittedTitle([
+    `${playbookHeadline(playbook)} | pstack · Tenten`,
+    `${playbookHeadline(playbook)} | pstack`,
+    `${playbook.curated.titleZh} Playbook：${playbookSubject(playbook)} | pstack`,
+    `${playbook.curated.titleZh} Playbook | pstack`,
+  ]);
+}
+
+function playbookDescription(playbook: EnrichedPlaybook): string {
+  const stepNote = playbook.stepCount > 0 ? `，共 ${playbook.stepCount} 個步驟` : "";
+  const lead = `pstack /poteto-mode 的「${playbook.curated.titleZh}」Playbook${stepNote}。`;
+  return fittedDescription([
+    `${lead}${playbook.curated.summaryZh}`,
+    `pstack Playbook：${playbook.curated.summaryZh}`,
+    playbook.curated.summaryZh,
+  ]);
+}
 
 export function generateStaticParams(): { slug: string }[] {
   return getCatalog().playbooks.map((pb) => ({ slug: pb.slug }));
@@ -21,9 +67,12 @@ export async function generateMetadata({
     return { title: "Playbook not found" };
   }
   return pageMetadata({
-    title: `Playbook: ${pb.curated.titleZh}（${pb.title}）`,
-    description: `${pb.curated.summaryZh} pstack /poteto-mode 的「${pb.title}」Playbook，共 ${pb.stepCount} 個步驟，附可直接複製的 Prompt 範例。`,
+    title: playbookTitle(pb),
+    isTitleAbsolute: true,
+    description: playbookDescription(pb),
     path: `/playbooks/${pb.slug}`,
+    hasMarkdownTwin: true,
+    imagePath: `/playbooks/${pb.slug}/opengraph-image`,
     socialDescription: pb.curated.summaryZh,
     type: "article",
   });
@@ -55,9 +104,10 @@ export default async function PlaybookDetailPage({
           ]),
           articleJsonLd({
             path,
-            headline: `${playbook.curated.titleZh}（${playbook.title}）Playbook`,
-            description: playbook.curated.summaryZh,
+            headline: playbookHeadline(playbook),
+            description: playbookDescription(playbook),
             meta,
+            imagePath: `${path}/opengraph-image`,
             about: upstreamSourceJsonLd(meta, {
               name: playbook.title,
               description: playbook.summaryEn,
@@ -66,7 +116,14 @@ export default async function PlaybookDetailPage({
           }),
         ]}
       />
-      <PlaybookDetailView playbook={playbook} detail={detail} />
+      <PlaybookDetailView
+        playbook={playbook}
+        detail={detail}
+        stepsZh={PLAYBOOK_STEPS_ZH[playbook.slug] ?? []}
+        meta={meta}
+        publishedDate={SITE_LAUNCH_DATE}
+        modifiedDate={contentModifiedDate(meta)}
+      />
     </>
   );
 }

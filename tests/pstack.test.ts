@@ -1,12 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { parseDecisionsTsv } from "@/data/benchmarks-and-experiment";
-import { getCatalog } from "@/data/catalog";
+import {
+  getCatalog,
+  toPlaybookCardSummary,
+  toPlaybookRouteSummary,
+  toPlaybookStackSummary,
+  toPrincipleCardSummary,
+  toPrincipleRouteSummary,
+  toPrincipleStackSummary,
+  toSkillCardSummary,
+  toSkillRouteSummary,
+  toSkillSizeSummary,
+  toSkillStackSummary,
+} from "@/data/catalog";
 import { loadDecisionLog, loadEntryDetail } from "@/data/details.server";
 import {
   CHEAT_SHEET_ROWS,
   WALKTHROUGH_JOURNEYS,
   WHEN_NOT_TO_USE_POTETO_MODE,
 } from "@/data/guide-content";
+import { ROUTER_PRESETS } from "@/data/starter-stacks";
 import {
   decodeStackParam,
   encodeStackParam,
@@ -14,7 +27,10 @@ import {
   formatHarnessPrompt,
   formatStackExport,
   interpolatePrompt,
+  type PromptSample,
+  type PromptSampleDefaults,
   routeScenario,
+  type SkillCategory,
 } from "@/domain/pstack";
 
 describe("pstack extracted catalog integrity", () => {
@@ -244,5 +260,303 @@ describe("domain pure functions", () => {
     expect(rows.length).toBeGreaterThanOrEqual(4);
     const sample = parseDecisionsTsv("ts\tphase\tdecision\twhy\tevidence\tresult\n2026-12-08T00:00:00Z\tframe\t'-quoted\treason\tfile.ts\tok\n");
     expect(sample[0]?.decision).toBe("-quoted");
+  });
+});
+
+describe("slim client summaries", () => {
+  const catalog = getCatalog();
+
+  function expectOnlyFields(
+    value: object,
+    required: readonly string[],
+    optional: readonly string[] = [],
+  ): void {
+    const present = Object.keys(value);
+    expect(present).toEqual(expect.arrayContaining([...required]));
+    expect([...required, ...optional]).toEqual(expect.arrayContaining(present));
+  }
+
+  function expectDefaultsOnlySample(slim: PromptSampleDefaults, full: PromptSample): void {
+    expectOnlyFields(slim, ["template", "variables"]);
+    for (const variable of slim.variables) {
+      expectOnlyFields(variable, ["key", "defaultValue"]);
+    }
+    expect(interpolatePrompt(slim.template, {}, slim.variables)).toBe(
+      interpolatePrompt(full.template, {}, full.variables),
+    );
+  }
+
+  it("keeps home skill cards to card fields, search fields and one defaults-only sample", () => {
+    for (const skill of catalog.skills) {
+      const card = toSkillCardSummary(skill);
+      expectOnlyFields(card, [
+        "slug",
+        "name",
+        "slashCommand",
+        "claudeCommand",
+        "description",
+        "useWhenEn",
+        "lineCount",
+        "estTokens",
+        "referencedBy",
+        "sourcePath",
+        "curated",
+      ]);
+      expectOnlyFields(
+        card.curated,
+        [
+          "category",
+          "autoRoutedByPotetoMode",
+          "titleZh",
+          "taglineZh",
+          "taglineEn",
+          "whenToUseZh",
+          "tags",
+          "samples",
+          "sampleCount",
+        ],
+        ["featuredRank", "multiModel"],
+      );
+      expect(card.curated.samples).toHaveLength(1);
+      expectDefaultsOnlySample(card.curated.samples[0], skill.curated.samples[0]);
+      expect(card.curated.sampleCount).toBe(skill.curated.samples.length);
+
+      expect({
+        ...skill,
+        curated: {
+          ...skill.curated,
+          samples: card.curated.samples,
+          sampleCount: card.curated.sampleCount,
+        },
+      }).toMatchObject(card);
+    }
+  });
+
+  it("drops samples and detail copy from guide, stack and router skill summaries", () => {
+    for (const skill of catalog.skills) {
+      const size = toSkillSizeSummary(skill);
+      expectOnlyFields(size, [
+        "slug",
+        "name",
+        "charCount",
+        "estTokens",
+        "disableModelInvocation",
+        "sourcePath",
+        "curated",
+      ]);
+      expectOnlyFields(size.curated, ["titleZh"]);
+      expect(skill).toMatchObject(size);
+
+      const stack = toSkillStackSummary(skill);
+      expectOnlyFields(stack, [
+        "slug",
+        "name",
+        "slashCommand",
+        "claudeCommand",
+        "sourcePath",
+        "charCount",
+        "estTokens",
+        "curated",
+      ]);
+      expectOnlyFields(stack.curated, ["titleZh", "taglineZh", "taglineEn"]);
+      expect(skill).toMatchObject(stack);
+
+      const route = toSkillRouteSummary(skill);
+      expectOnlyFields(route, [
+        "slug",
+        "name",
+        "slashCommand",
+        "claudeCommand",
+        "useWhenEn",
+        "refs",
+        "curated",
+      ]);
+      expectOnlyFields(route.refs, ["principles"]);
+      expectOnlyFields(route.curated, [
+        "titleZh",
+        "taglineZh",
+        "taglineEn",
+        "whenToUseZh",
+        "tags",
+      ]);
+      expect(skill).toMatchObject(route);
+    }
+  });
+
+  it("keeps playbook summaries to the fields each list reads", () => {
+    for (const playbook of catalog.playbooks) {
+      const card = toPlaybookCardSummary(playbook);
+      expectOnlyFields(card, [
+        "slug",
+        "title",
+        "label",
+        "summaryEn",
+        "stepCount",
+        "lineCount",
+        "sourcePath",
+        "refs",
+        "curated",
+      ]);
+      expectOnlyFields(card.refs, ["skills"]);
+      expectOnlyFields(
+        card.curated,
+        ["category", "titleZh", "summaryZh", "triggerKeywords", "sample"],
+        ["usedInThisBuild"],
+      );
+      expectDefaultsOnlySample(card.curated.sample, playbook.curated.sample);
+
+      expect({
+        ...playbook,
+        curated: { ...playbook.curated, sample: card.curated.sample },
+      }).toMatchObject(card);
+
+      const stack = toPlaybookStackSummary(playbook);
+      expectOnlyFields(stack, [
+        "slug",
+        "title",
+        "summaryEn",
+        "sourcePath",
+        "charCount",
+        "estTokens",
+        "curated",
+      ]);
+      expectOnlyFields(stack.curated, ["titleZh", "summaryZh"]);
+      expect(playbook).toMatchObject(stack);
+
+      const route = toPlaybookRouteSummary(playbook);
+      expectOnlyFields(route, [
+        "slug",
+        "title",
+        "label",
+        "summaryEn",
+        "stepCount",
+        "lineCount",
+        "refs",
+        "curated",
+      ]);
+      expectOnlyFields(route.refs, ["principles"]);
+      expectOnlyFields(route.curated, ["titleZh", "summaryZh", "triggerKeywords"]);
+      expect(playbook).toMatchObject(route);
+    }
+  });
+
+  it("keeps principle summaries to the fields each list reads", () => {
+    for (const principle of catalog.principles) {
+      const card = toPrincipleCardSummary(principle);
+      expectOnlyFields(card, [
+        "slug",
+        "shortName",
+        "title",
+        "group",
+        "ruleEn",
+        "lineCount",
+        "referencedBy",
+        "sourcePath",
+        "githubUrl",
+        "curated",
+      ]);
+      expectOnlyFields(
+        card.curated,
+        [
+          "titleZh",
+          "ruleZh",
+          "insteadOfZh",
+          "insteadOfEn",
+          "doThisZh",
+          "doThisEn",
+          "promptTemplate",
+        ],
+        ["usedInThisBuild", "buildEvidenceZh", "buildEvidenceEn"],
+      );
+      expect(principle).toMatchObject(card);
+
+      const route = toPrincipleRouteSummary(principle);
+      expectOnlyFields(route, ["slug", "shortName", "title", "ruleEn", "curated"]);
+      expectOnlyFields(route.curated, ["titleZh", "ruleZh"]);
+      expect(principle).toMatchObject(route);
+
+      const stack = toPrincipleStackSummary(principle);
+      expectOnlyFields(stack, [
+        "slug",
+        "shortName",
+        "title",
+        "ruleEn",
+        "sourcePath",
+        "charCount",
+        "estTokens",
+        "curated",
+      ]);
+      expectOnlyFields(stack.curated, ["titleZh", "ruleZh"]);
+      expect(principle).toMatchObject(stack);
+    }
+  });
+
+  it("filters and sorts skill card summaries to the same slugs as full skills", () => {
+    const cards = catalog.skills.map(toSkillCardSummary);
+    const unfiltered = {
+      query: "",
+      categories: new Set<SkillCategory>(),
+      onlyAutoRouted: false,
+      onlyMultiModel: false,
+      onlyFeatured: false,
+    };
+    const filters: readonly Parameters<typeof filterAndSortSkills>[1][] = [
+      { ...unfiltered, query: "review", sort: "featured" },
+      { ...unfiltered, query: "bug", sort: "referenced" },
+      { ...unfiltered, query: "效能", sort: "shortest" },
+      { ...unfiltered, query: "/interrogate", sort: "name" },
+      {
+        ...unfiltered,
+        categories: new Set<SkillCategory>(["build", "review"]),
+        onlyAutoRouted: true,
+        sort: "shortest",
+      },
+      { ...unfiltered, onlyMultiModel: true, sort: "referenced" },
+      { ...unfiltered, onlyFeatured: true, sort: "featured" },
+    ];
+
+    for (const filter of filters) {
+      const fullSlugs = filterAndSortSkills(catalog.skills, filter).map((skill) => skill.slug);
+      const cardSlugs = filterAndSortSkills(cards, filter).map((skill) => skill.slug);
+      expect(fullSlugs.length, `no skills matched ${JSON.stringify(filter)}`).toBeGreaterThan(0);
+      expect(cardSlugs).toEqual(fullSlugs);
+    }
+  });
+
+  it("routes summaries to the same playbooks, skills, principles and prompt as full entries", () => {
+    const summaries = {
+      skills: catalog.skills.map(toSkillRouteSummary),
+      playbooks: catalog.playbooks.map(toPlaybookRouteSummary),
+      principles: catalog.principles.map(toPrincipleRouteSummary),
+    };
+    const fullEntries = {
+      skills: catalog.skills,
+      playbooks: catalog.playbooks,
+      principles: catalog.principles,
+    };
+    const queries = [
+      ...ROUTER_PRESETS.map((preset) => preset.query),
+      "列表靜置時有 bug 會偶發漂移，幫我重現修復",
+    ];
+
+    function outcome(result: ReturnType<typeof routeScenario>) {
+      return {
+        playbooks: result.playbooks.map(({ item, score }) => ({ slug: item.slug, score })),
+        skills: result.skills.map(({ item, score }) => ({ slug: item.slug, score })),
+        principles: result.principles.map((principle) => principle.slug),
+        suggestedCommandSlug: result.suggestedCommandSlug,
+        suggestedPromptBody: result.suggestedPromptBody,
+      };
+    }
+
+    for (const query of queries) {
+      const fromFull = outcome(routeScenario({ query, ...fullEntries }));
+      const fromSummaries = outcome(routeScenario({ query, ...summaries }));
+      expect(
+        fromFull.playbooks.length + fromFull.skills.length,
+        `nothing routed for ${query}`,
+      ).toBeGreaterThan(0);
+      expect(fromSummaries).toEqual(fromFull);
+    }
   });
 });

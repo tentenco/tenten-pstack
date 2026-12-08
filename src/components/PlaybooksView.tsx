@@ -26,14 +26,14 @@ import { CopyButton } from "@/components/CopyButton";
 import {
   type EnrichedAgent,
   type EnrichedAutomation,
-  type EnrichedPlaybook,
   formatHarnessPrompt,
   interpolatePrompt,
   PLAYBOOK_CATEGORIES,
+  type PlaybookCardSummary,
 } from "@/domain/pstack";
 
 interface PlaybooksViewProps {
-  readonly playbooks: readonly EnrichedPlaybook[];
+  readonly playbooks: readonly PlaybookCardSummary[];
   readonly agents: readonly EnrichedAgent[];
   readonly automations: readonly EnrichedAutomation[];
 }
@@ -94,6 +94,11 @@ export function PlaybooksView({ playbooks, agents, automations }: PlaybooksViewP
         </VStack>
 
         <VStack gap={4}>
+          <Heading level={2}>
+            {locale === "zh"
+              ? `依任務類型瀏覽 ${playbooks.length} 套 Playbooks`
+              : `Browse the ${playbooks.length} playbooks by task type`}
+          </Heading>
           <HStack justify="between" align="center" wrap="wrap" gap={3}>
             <TabList value={categoryTab} onChange={setCategoryTab} size="sm">
               <Tab

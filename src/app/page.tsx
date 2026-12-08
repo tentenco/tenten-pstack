@@ -1,11 +1,28 @@
+import type { Metadata } from "next";
 import { CatalogHomeView } from "@/components/CatalogHomeView";
 import { JsonLd } from "@/components/JsonLd";
-import { getCatalog } from "@/data/catalog";
-import { breadcrumbJsonLd, collectionJsonLd, skillListEntry } from "@/lib/seo";
+import { getCatalog, toSkillCardSummary } from "@/data/catalog";
+import {
+  breadcrumbJsonLd,
+  collectionJsonLd,
+  contentModifiedDate,
+  homeDescription,
+  HOME_NAME,
+  HOME_TITLE,
+  pageMetadata,
+  SITE_LAUNCH_DATE,
+  skillListEntry,
+} from "@/lib/seo";
 
-const HOME_NAME = "pstack 互動技能工作台與 Prompt 指南";
-const HOME_DESCRIPTION =
-  "Lauren Tan (@poteto) 開源的 pstack：60 個 Agent skills、22 套 playbooks 與 24 項工程原則的繁中解說、可填空複製的 Prompt 工作台與情境路由器。";
+const HOME_DESCRIPTION = homeDescription(getCatalog().meta);
+
+export const metadata: Metadata = pageMetadata({
+  title: HOME_TITLE,
+  isTitleAbsolute: true,
+  description: HOME_DESCRIPTION,
+  path: "",
+  hasMarkdownTwin: true,
+});
 
 export default function HomePage() {
   const catalog = getCatalog();
@@ -25,11 +42,13 @@ export default function HomePage() {
       />
       <CatalogHomeView
         meta={catalog.meta}
-        skills={catalog.skills}
-        principles={catalog.principles}
-        playbooks={catalog.playbooks}
-        agents={catalog.agents}
-        automations={catalog.automations}
+        skills={catalog.skills.map(toSkillCardSummary)}
+        principleCount={catalog.principles.length}
+        playbookCount={catalog.playbooks.length}
+        agentCount={catalog.agents.length}
+        automationCount={catalog.automations.length}
+        publishedDate={SITE_LAUNCH_DATE}
+        modifiedDate={contentModifiedDate(catalog.meta)}
       />
     </>
   );

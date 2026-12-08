@@ -26,27 +26,58 @@ import { Text } from "@astryxdesign/core/Text";
 import { Token } from "@astryxdesign/core/Token";
 import { useAppState } from "@/components/AppProvider";
 import { CopyButton } from "@/components/CopyButton";
+import { PageByline } from "@/components/PageByline";
 import { PromptWorkbench } from "@/components/PromptWorkbench";
 import { ShareCardBox } from "@/components/ShareCardBox";
 import {
   type EnrichedSkill,
   type EntryDetail,
+  formatHarnessPrompt,
   formatInstallCommand,
+  HARNESS_TARGETS,
+  type HarnessTarget,
+  interpolatePrompt,
+  type RawCatalog,
   SKILL_CATEGORIES,
 } from "@/domain/pstack";
+import { skillDefinition } from "@/lib/siteFacts";
+
+interface LinkedEntry {
+  readonly slug: string;
+  readonly titleZh: string;
+}
+
+export interface SkillFieldNote {
+  readonly whatWeDidZh: string;
+  readonly whatWeDidEn: string;
+  readonly frictionZh: string;
+  readonly frictionEn: string;
+  readonly evidencePath: string;
+}
+
+const HARNESS_LABEL: Readonly<Record<HarnessTarget, string>> = {
+  cursor: "Cursor",
+  "claude-code": "Claude Code",
+  universal: "Codex / Antigravity",
+};
 
 interface SkillDetailViewProps {
   readonly skill: EnrichedSkill;
   readonly detail: EntryDetail;
-  readonly relatedSkills: readonly { readonly slug: string; readonly titleZh: string }[];
+  readonly relatedSkills: readonly LinkedEntry[];
   readonly relatedPrinciples: readonly {
     readonly slug: string;
     readonly shortName: string;
     readonly titleZh: string;
   }[];
-  readonly relatedPlaybooks: readonly { readonly slug: string; readonly titleZh: string }[];
-  readonly prevSkill: { readonly slug: string; readonly titleZh: string } | null;
-  readonly nextSkill: { readonly slug: string; readonly titleZh: string } | null;
+  readonly relatedPlaybooks: readonly LinkedEntry[];
+  readonly referencingPlaybooks: readonly LinkedEntry[];
+  readonly prevSkill: LinkedEntry | null;
+  readonly nextSkill: LinkedEntry | null;
+  readonly fieldNote: SkillFieldNote | null;
+  readonly meta: RawCatalog["meta"];
+  readonly publishedDate: string;
+  readonly modifiedDate: string;
 }
 
 export function SkillDetailView({
@@ -55,8 +86,13 @@ export function SkillDetailView({
   relatedSkills,
   relatedPrinciples,
   relatedPlaybooks,
+  referencingPlaybooks,
   prevSkill,
   nextSkill,
+  fieldNote,
+  meta,
+  publishedDate,
+  modifiedDate,
 }: SkillDetailViewProps) {
   const { locale, harness, isSaved, toggleStackItem } = useAppState();
   const [sourceTab, setSourceTab] = useState("rendered");
@@ -67,6 +103,9 @@ export function SkillDetailView({
   const displayCommand =
     harness === "claude-code" ? skill.claudeCommand : skill.slashCommand;
   const installCmd = formatInstallCommand(harness);
+  const definition = skillDefinition(skill);
+  const playbookLabel = (entry: LinkedEntry) =>
+    locale === "zh" ? `${entry.titleZh} Playbook` : `${entry.slug} playbook`;
 
   return (
     <Stack as="section" paddingBlock={8}>
@@ -107,18 +146,20 @@ export function SkillDetailView({
                 ) : null}
               </HStack>
 
-              <HStack gap={3} align="end" wrap="wrap">
-                <Heading level={1} type="display-2">
-                  {locale === "zh" ? skill.curated.titleZh : skill.name}
-                </Heading>
-                <Text size="xl" color="accent" weight="semibold" className="pstack-mono">
-                  {displayCommand}
-                </Text>
-              </HStack>
+              <Heading level={1} type="display-2">
+                <span className="pstack-heading-command">{displayCommand}</span>{" "}
+                {locale === "zh" ? skill.curated.titleZh : null}
+              </Heading>
 
               <Text size="lg" color="secondary" as="p">
-                {locale === "zh" ? skill.curated.taglineZh : skill.curated.taglineEn}
+                {definition[locale]}
               </Text>
+
+              <PageByline
+                publishedDate={publishedDate}
+                modifiedDate={modifiedDate}
+                meta={meta}
+              />
 
               <HStack gap={2} wrap="wrap" paddingBlockStart={1}>
                 <Button
@@ -159,13 +200,60 @@ export function SkillDetailView({
               commandSlug={skill.slug}
               sourcePath={skill.sourcePath}
               samples={skill.curated.samples}
+              headingZh={`${skill.slashCommand} Prompt 範例`}
+              headingEn={`${skill.slashCommand} prompt examples`}
             />
+
+            <details className="pstack-details">
+              <summary>
+                {locale === "zh"
+                  ? `一次看完 ${skill.curated.samples.length} 個範例的 Cursor、Claude Code、Codex 寫法`
+                  : `All ${skill.curated.samples.length} examples in Cursor, Claude Code and Codex syntax`}
+              </summary>
+              <VStack gap={5} paddingBlockStart={4}>
+                {skill.curated.samples.map((sample) => {
+                  const body = interpolatePrompt(sample.template, {}, sample.variables);
+                  return (
+                    <VStack key={sample.id} gap={2}>
+                      <Heading level={3}>
+                        {locale === "zh" ? sample.titleZh : sample.titleEn}
+                      </Heading>
+                      <Text size="sm" color="secondary" as="p">
+                        {locale === "zh" ? sample.scenarioZh : sample.scenarioEn}
+                      </Text>
+                      {HARNESS_TARGETS.map((target) => (
+                        <VStack key={target} gap={1}>
+                          <Text size="xsm" weight="semibold" color="primary">
+                            {HARNESS_LABEL[target]}
+                          </Text>
+                          <pre className="pstack-prompt-preview">
+                            {formatHarnessPrompt({
+                              commandSlug: skill.slug,
+                              body,
+                              target,
+                              sourcePath: skill.sourcePath,
+                            })}
+                          </pre>
+                        </VStack>
+                      ))}
+                      <Text size="sm" color="secondary" as="p">
+                        {locale === "zh"
+                          ? `預期產出：${sample.expectedOutputZh}`
+                          : `Expected output: ${sample.expectedOutputEn}`}
+                      </Text>
+                    </VStack>
+                  );
+                })}
+              </VStack>
+            </details>
 
             <Stack className="pstack-cards-2">
               <VStack gap={3} padding={5} className="pstack-card-editorial">
-                <Text size="2xs" color="accent" weight="semibold" className="pstack-eyebrow">
-                  {locale === "zh" ? "何時使用" : "WHEN TO USE"}
-                </Text>
+                <Heading level={2}>
+                  {locale === "zh"
+                    ? `何時使用 ${skill.slashCommand}`
+                    : `When to use ${skill.slashCommand}`}
+                </Heading>
                 <Text size="base" color="primary" as="p">
                   {locale === "zh" ? skill.curated.whenToUseZh : skill.useWhenEn}
                 </Text>
@@ -177,9 +265,11 @@ export function SkillDetailView({
               </VStack>
 
               <VStack gap={3} padding={5} className="pstack-card-editorial">
-                <Text size="2xs" color="accent" weight="semibold" className="pstack-eyebrow">
-                  {locale === "zh" ? "執行後會發生什麼" : "WHAT HAPPENS"}
-                </Text>
+                <Heading level={2}>
+                  {locale === "zh"
+                    ? `${skill.slashCommand} 執行後會發生什麼`
+                    : `What ${skill.slashCommand} does`}
+                </Heading>
                 <List density="compact" listStyle="decimal">
                   {(locale === "zh"
                     ? skill.curated.whatHappensZh
@@ -190,6 +280,34 @@ export function SkillDetailView({
                 </List>
               </VStack>
             </Stack>
+
+            {fieldNote ? (
+              <VStack gap={3} padding={5} className="pstack-surface-box">
+                <Heading level={2}>
+                  {locale === "zh"
+                    ? `Tenten 實測筆記：${skill.slashCommand}`
+                    : `Tenten field notes: ${skill.slashCommand}`}
+                </Heading>
+                <Text size="base" color="primary" as="p">
+                  {locale === "zh"
+                    ? `我們用 pstack 建置這個網站時實際跑過 ${skill.slashCommand}。${fieldNote.whatWeDidZh}`
+                    : `We ran ${skill.slashCommand} while building this site with pstack. ${fieldNote.whatWeDidEn}`}
+                </Text>
+                <Text size="base" color="secondary" as="p">
+                  {locale === "zh"
+                    ? `遇到的摩擦：${fieldNote.frictionZh}`
+                    : `Friction: ${fieldNote.frictionEn}`}
+                </Text>
+                <HStack gap={3} align="center" wrap="wrap">
+                  <Text size="xsm" color="secondary" className="pstack-mono">
+                    {fieldNote.evidencePath}
+                  </Text>
+                  <Link href="/experiment" size="sm" color="accent" weight="medium">
+                    {locale === "zh" ? "看完整實驗紀錄 →" : "Read the full experiment log →"}
+                  </Link>
+                </HStack>
+              </VStack>
+            ) : null}
 
             {skill.readmeExample ? (
               <VStack gap={2} padding={4} className="pstack-muted-box">
@@ -251,7 +369,7 @@ export function SkillDetailView({
                             size="sm"
                             color="blue"
                             href={`/playbooks/${p.slug}`}
-                            label={`pb:${p.slug}`}
+                            label={playbookLabel(p)}
                           />
                         ))}
                         {relatedPrinciples.map((p) => (
@@ -272,7 +390,7 @@ export function SkillDetailView({
                       {locale === "zh" ? "被哪些流程引用" : "Referenced by"}
                     </Text>
                     {skill.referencedBy.skills.length === 0 &&
-                    skill.referencedBy.playbooks.length === 0 ? (
+                    referencingPlaybooks.length === 0 ? (
                       <Text size="xsm" color="secondary">
                         {locale === "zh" ? "由使用者直接以 / 指令觸發。" : "Invoked directly by the operator."}
                       </Text>
@@ -286,13 +404,13 @@ export function SkillDetailView({
                             label={`/${slug}`}
                           />
                         ))}
-                        {skill.referencedBy.playbooks.map((slug) => (
+                        {referencingPlaybooks.map((p) => (
                           <Token
-                            key={slug}
+                            key={p.slug}
                             size="sm"
                             color="blue"
-                            href={`/playbooks/${slug}`}
-                            label={`pb:${slug}`}
+                            href={`/playbooks/${p.slug}`}
+                            label={playbookLabel(p)}
                           />
                         ))}
                       </HStack>
@@ -519,6 +637,9 @@ export function SkillDetailView({
                 variant="secondary"
                 size="sm"
               />
+              <Link href="/install" size="xsm" color="accent" weight="medium">
+                {locale === "zh" ? "pstack 完整安裝教學 →" : "Full pstack install guide →"}
+              </Link>
             </VStack>
 
             <ShareCardBox
@@ -538,7 +659,7 @@ export function SkillDetailView({
                   : "Describe your situation in the router to get the right playbook and skill combo."}
               </Text>
               <Link href="/router" size="xsm" color="accent" weight="medium">
-                {locale === "zh" ? "開啟情境路由器 →" : "Open scenario router →"}
+                {locale === "zh" ? "用情境路由器找適合的技能 →" : "Find the right skill in the router →"}
               </Link>
             </VStack>
           </VStack>

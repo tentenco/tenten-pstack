@@ -17,21 +17,21 @@ import { TextArea } from "@astryxdesign/core/TextArea";
 import { Token } from "@astryxdesign/core/Token";
 import { useAppState } from "@/components/AppProvider";
 import { CopyButton } from "@/components/CopyButton";
-import { ROUTER_PRESETS } from "@/data/benchmarks-and-experiment";
+import { ROUTER_PRESETS } from "@/data/starter-stacks";
 import { useQueryParam } from "@/lib/useQueryParam";
 import {
-  type EnrichedPlaybook,
-  type EnrichedPrinciple,
-  type EnrichedSkill,
   formatHarnessPrompt,
-  HarnessTargetSchema,
+  isHarnessTarget,
+  type PlaybookRouteSummary,
+  type PrincipleRouteSummary,
   routeScenario,
+  type SkillRouteSummary,
 } from "@/domain/pstack";
 
 interface RouterViewProps {
-  readonly skills: readonly EnrichedSkill[];
-  readonly playbooks: readonly EnrichedPlaybook[];
-  readonly principles: readonly EnrichedPrinciple[];
+  readonly skills: readonly SkillRouteSummary[];
+  readonly playbooks: readonly PlaybookRouteSummary[];
+  readonly principles: readonly PrincipleRouteSummary[];
 }
 
 export function RouterView({ skills, playbooks, principles }: RouterViewProps) {
@@ -144,9 +144,8 @@ export function RouterView({ skills, playbooks, principles }: RouterViewProps) {
               label={locale === "zh" ? "選擇工具語法" : "Target tool"}
               value={harness}
               onChange={(val) => {
-                const parsed = HarnessTargetSchema.safeParse(val);
-                if (parsed.success) {
-                  setHarness(parsed.data);
+                if (isHarnessTarget(val)) {
+                  setHarness(val);
                 }
               }}
               size="sm"
@@ -155,7 +154,7 @@ export function RouterView({ skills, playbooks, principles }: RouterViewProps) {
               <SegmentedControlItem value="claude-code" label="Claude Code" />
               <SegmentedControlItem
                 value="universal"
-                label={locale === "zh" ? "Codex / AGY" : "Universal"}
+                label={locale === "zh" ? "Codex / Antigravity" : "Universal"}
               />
             </SegmentedControl>
           </HStack>
@@ -180,7 +179,7 @@ export function RouterView({ skills, playbooks, principles }: RouterViewProps) {
 
         {!hasMatches ? (
           <EmptyState
-            title={locale === "zh" ? "尚未匹配到特定關鍵詞" : "No specific match yet"}
+            title={locale === "zh" ? "還沒有對應到特定關鍵詞" : "No specific match yet"}
             description={
               locale === "zh"
                 ? "pstack 的預設做法是直接用 /poteto-mode 開始，或試試點選上方的預設情境，也可加上 bug、review、refactor、perf、pr、tdd 等字眼。"

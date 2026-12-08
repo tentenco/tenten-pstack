@@ -18,16 +18,17 @@ import { Theme } from "@astryxdesign/core/theme";
 import { defaultThemeSlug, themes } from "@/astryx-themes";
 import {
   type HarnessTarget,
-  HarnessTargetSchema,
+  isHarnessTarget,
   type Locale,
-  LocaleSchema,
+  isLocale,
 } from "@/domain/pstack";
+import { COLOR_MODE_ATTRIBUTE, COLOR_MODE_STORAGE_KEY } from "@/lib/colorMode";
 
 type ColorMode = "light" | "dark";
 
 const STORAGE_LOCALE = "tenten_pstack_locale_v1";
 const STORAGE_HARNESS = "tenten_pstack_harness_v1";
-const STORAGE_MODE = "tenten_pstack_mode_v1";
+const STORAGE_MODE = COLOR_MODE_STORAGE_KEY;
 const STORAGE_STACK = "tenten_pstack_stack_v1";
 
 const DEFAULT_STACK = ["poteto-mode", "sharpen", "architect", "interrogate"];
@@ -78,6 +79,7 @@ export function AppProvider({ children }: { readonly children: ReactNode }) {
   const [harness, setHarnessState] = useState<HarnessTarget>("cursor");
   const [colorMode, setColorModeState] = useState<ColorMode>("light");
   const [savedStack, setSavedStack] = useState<string[]>(DEFAULT_STACK);
+  const [hasRestoredPreferences, setHasRestoredPreferences] = useState(false);
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [isStackDrawerOpen, setIsStackDrawerOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -86,15 +88,13 @@ export function AppProvider({ children }: { readonly children: ReactNode }) {
   useEffect(() => {
     try {
       const storedLocale = window.localStorage.getItem(STORAGE_LOCALE);
-      const parsedLocale = LocaleSchema.safeParse(storedLocale);
-      if (parsedLocale.success) {
-        setLocaleState(parsedLocale.data);
+      if (isLocale(storedLocale)) {
+        setLocaleState(storedLocale);
       }
 
       const storedHarness = window.localStorage.getItem(STORAGE_HARNESS);
-      const parsedHarness = HarnessTargetSchema.safeParse(storedHarness);
-      if (parsedHarness.success) {
-        setHarnessState(parsedHarness.data);
+      if (isHarnessTarget(storedHarness)) {
+        setHarnessState(storedHarness);
       }
 
       const storedMode = window.localStorage.getItem(STORAGE_MODE);
@@ -111,13 +111,18 @@ export function AppProvider({ children }: { readonly children: ReactNode }) {
       }
     } catch {
       return;
+    } finally {
+      setHasRestoredPreferences(true);
     }
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-astryx-mode", colorMode);
+    if (!hasRestoredPreferences) {
+      return;
+    }
+    document.documentElement.setAttribute(COLOR_MODE_ATTRIBUTE, colorMode);
     document.documentElement.lang = locale === "zh" ? "zh-Hant" : "en";
-  }, [colorMode, locale]);
+  }, [colorMode, hasRestoredPreferences, locale]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

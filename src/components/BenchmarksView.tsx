@@ -36,25 +36,25 @@ export function BenchmarksView() {
         <Breadcrumbs variant="supporting" label="Breadcrumb">
           <BreadcrumbItem href="https://tenten.co/">Tenten</BreadcrumbItem>
           <BreadcrumbItem href="/">pstack</BreadcrumbItem>
-          <BreadcrumbItem>{locale === "zh" ? "競品對標" : "Benchmarks"}</BreadcrumbItem>
+          <BreadcrumbItem>{locale === "zh" ? "資源比較" : "Benchmarks"}</BreadcrumbItem>
         </Breadcrumbs>
 
         <VStack gap={3} maxWidth={800}>
           <HStack gap={2} align="center">
             <StatusDot variant="error" label="Benchmarks" />
             <Text size="2xs" color="secondary" weight="semibold" className="pstack-eyebrow">
-              PRODUCT BENCHMARKING · RETENTION &amp; VIRALITY
+              RESOURCE COMPARISON · PLATFORMS &amp; FEATURES
             </Text>
           </HStack>
           <Heading level={1} type="display-1">
             {locale === "zh"
-              ? "同類型平台對標與高黏度設計"
-              : "Competitive benchmarks & viral loop design"}
+              ? "pstack 中文資源比較與平台功能對照"
+              : "pstack resource comparison and platform feature matrix"}
           </Heading>
           <Text size="base" color="secondary" as="p">
             {locale === "zh"
-              ? "我們比較了目前開發者最常收藏的六種 AI skill／prompt 平台（含社群專案 OpenFabrica pstack-guide）與原始 GitHub README，拆解為什麼大多數目錄只被讀一次，並把七個真正提升書籤留存與社群擴散的機制直接做進這個網站。"
-              : "We compared six peer AI skill/prompt sites (including OpenFabrica pstack-guide) and raw GitHub READMEs, then built seven concrete retention and sharing loops directly into this site."}
+              ? "我們把本站和 5 個同類平台（OpenFabrica pstack-guide、cursor.directory、skills.sh、prompts.chat、smithery.ai）以及上游 GitHub README 放在一起比較。下表列出各自支援的功能，接著說明本站已上線的 7 項功能與設計理由。"
+              : "We compared this site with 5 similar platforms (OpenFabrica pstack-guide, cursor.directory, skills.sh, prompts.chat, smithery.ai) and the upstream GitHub README. The table below lists the features each one supports, followed by the 7 features shipped on this site and the reasoning behind each."}
           </Text>
         </VStack>
 
@@ -145,12 +145,12 @@ export function BenchmarksView() {
         <VStack gap={4}>
           <VStack gap={1}>
             <Text size="2xs" color="accent" weight="semibold" className="pstack-eyebrow">
-              SHIPPED RETENTION &amp; VIRAL LOOPS
+              SHIPPED FEATURES
             </Text>
             <Heading level={2}>
               {locale === "zh"
-                ? "已落地的 7 項高黏度／擴散機制"
-                : "7 Shipped retention & viral mechanisms"}
+                ? "本站已上線的 7 項功能"
+                : "7 features shipped on this site"}
             </Heading>
           </VStack>
           <Stack className="pstack-cards-3">
@@ -192,10 +192,10 @@ export function BenchmarksView() {
 
         <VStack gap={3} padding={6} className="pstack-muted-box">
           <Text size="2xs" color="secondary" weight="semibold" className="pstack-eyebrow">
-            NEXT PHASE GROWTH IDEAS (REQUIRES BACKEND / ANALYTICS)
+            ROADMAP (REQUIRES BACKEND / ANALYTICS)
           </Text>
           <Heading level={2}>
-            {locale === "zh" ? "上線後可擴充的下一波擴散功能" : "Phase 2 growth levers"}
+            {locale === "zh" ? "後續規劃" : "Roadmap"}
           </Heading>
           <Stack className="pstack-cards-3">
             <VStack gap={1}>

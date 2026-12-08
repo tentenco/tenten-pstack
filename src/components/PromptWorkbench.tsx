@@ -16,7 +16,7 @@ import { useAppState } from "@/components/AppProvider";
 import { CopyButton } from "@/components/CopyButton";
 import {
   formatHarnessPrompt,
-  HarnessTargetSchema,
+  isHarnessTarget,
   interpolatePrompt,
   type PromptSample,
 } from "@/domain/pstack";
@@ -88,9 +88,8 @@ export function PromptWorkbench({
   };
 
   const handleHarnessChange = (next: string) => {
-    const parsed = HarnessTargetSchema.safeParse(next);
-    if (parsed.success) {
-      setHarness(parsed.data);
+    if (isHarnessTarget(next)) {
+      setHarness(next);
     }
   };
 
@@ -115,7 +114,7 @@ export function PromptWorkbench({
           <SegmentedControlItem value="claude-code" label="Claude Code" />
           <SegmentedControlItem
             value="universal"
-            label={locale === "zh" ? "Codex / AGY" : "Universal"}
+            label={locale === "zh" ? "Codex / Antigravity" : "Universal"}
           />
         </SegmentedControl>
       </HStack>

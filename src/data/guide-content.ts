@@ -40,7 +40,7 @@ export const CHEAT_SHEET_ROWS: readonly CheatSheetRow[] = [
     primarySlug: "sharpen",
     impact: "readonly",
     promptBody: "add a remember-me option to the login page",
-    outputZh: "四項專家拆解＋改寫後 prompt（只改寫、不直接寫扣）",
+    outputZh: "四項專家拆解＋改寫後 prompt（只改寫、不直接寫程式碼）",
     outputEn: "4-part expert breakdown and rewritten prompt (does not execute)",
   },
   {
@@ -85,7 +85,7 @@ export const CHEAT_SHEET_ROWS: readonly CheatSheetRow[] = [
   },
   {
     id: "teach-me",
-    intentZh: "不只看摘要，想真正學會一個改動或子系統",
+    intentZh: "光看摘要不夠，想真正學會一個改動或子系統",
     intentEn: "Actually understand a subsystem with step-by-step diagrams",
     primarySlug: "teach",
     impact: "readonly",
@@ -105,7 +105,7 @@ export const CHEAT_SHEET_ROWS: readonly CheatSheetRow[] = [
   },
   {
     id: "architect-shape",
-    intentZh: "跨函式邊界寫扣前，先定好型別與模組形狀",
+    intentZh: "寫跨函式的程式碼前，先定好型別與模組形狀",
     intentEn: "Settle types, signatures, and module boundaries before code",
     primarySlug: "architect",
     impact: "readonly",
@@ -125,7 +125,7 @@ export const CHEAT_SHEET_ROWS: readonly CheatSheetRow[] = [
   },
   {
     id: "swarm-audit",
-    intentZh: "把大量相似檢查分片給多個 Worker 並行跑完",
+    intentZh: "把大量相似檢查分片給多個 Worker 平行跑完",
     intentEn: "Fan out identical checks across slices in parallel",
     primarySlug: "swarm",
     impact: "multi-agent",
@@ -155,7 +155,7 @@ export const CHEAT_SHEET_ROWS: readonly CheatSheetRow[] = [
   },
   {
     id: "formal-verify",
-    intentZh: "並發、重試或狀態機怕單元測試抓不到的 race",
+    intentZh: "並行、重試或狀態機的 race，怕單元測試抓不到",
     intentEn: "Formally prove a race, retry, or state machine invariant",
     primarySlug: "create-formal-verification-skill",
     secondarySlug: "statechart",
@@ -268,11 +268,11 @@ export interface WalkthroughJourney {
 export const WALKTHROUGH_JOURNEYS: readonly WalkthroughJourney[] = [
   {
     id: "duplicate-refund",
-    titleZh: "修復重複退款（Webhook 並發重試）",
+    titleZh: "修復重複退款（Webhook 同時重試）",
     titleEn: "Fix duplicate refunds on webhook retry",
     badgeZh: "高風險除錯 · 6 步",
     badgeEn: "High-risk bug · 6 steps",
-    scenarioZh: "教學情境：金流閘道逾時時會重試退款 Webhook，客服回報少數訂單被退了兩次款。示範如何從歷史考古一路串到 TLA+ 並發鎖死。",
+    scenarioZh: "教學情境：金流閘道逾時時會重試退款 Webhook，客服回報少數訂單被退了兩次款。示範如何從歷史考古一路串到用 TLA+ 驗證並行交錯。",
     scenarioEn: "Teaching scenario: payment gateway retries refund webhooks on timeout, causing occasional double refunds. Shows history lookup through formal concurrency proof.",
     durationNoteZh: "約需 2–3 輪輕量查核＋1 次 /poteto-mode Bug fix＋1 次形式驗證",
     durationNoteEn: "2-3 lightweight read steps + 1 /poteto-mode bug-fix + formal verification",
@@ -337,7 +337,7 @@ export const WALKTHROUGH_JOURNEYS: readonly WalkthroughJourney[] = [
       {
         stepNumber: 5,
         commandSlug: "create-formal-verification-skill",
-        titleZh: "用形式驗證鎖死並發交錯順序",
+        titleZh: "用形式驗證確認並行交錯順序",
         titleEn: "Lock down concurrent interleavings",
         whyNowZh: "一般單元測試很難跑遍所有重試＋逾時＋資料庫 rollback 的排列組合。",
         whyNowEn: "Unit tests rarely cover every retry, timeout, and rollback interleaving.",
@@ -408,7 +408,7 @@ export const WALKTHROUGH_JOURNEYS: readonly WalkthroughJourney[] = [
         commandSlug: "poteto-mode",
         titleZh: "套用 Feature playbook 分步實作與驗證",
         titleEn: "Implement with Feature playbook",
-        whyNowZh: "依四維度 Throughput Checkpoint 拆出獨立可平行工作流，並逐單元驗證。",
+        whyNowZh: "依四個面向的 Throughput Checkpoint 拆出彼此獨立、可平行進行的工作流，並逐單元驗證。",
         whyNowEn: "Splits disjoint workstreams via the throughput checkpoint and verifies each unit.",
         promptBody: "implement the chosen webhook alert architecture with HMAC signing, bounded retries, unit tests, and settings UI",
         youGetZh: "完整實作、型別／測試通過的實跑證據與小步有序的 commit 規劃。",
@@ -421,7 +421,7 @@ export const WALKTHROUGH_JOURNEYS: readonly WalkthroughJourney[] = [
         commandSlug: "interrogate",
         titleZh: "多模型對抗審查，專門打爆漏洞",
         titleEn: "Adversarial multi-model diff review",
-        whyNowZh: "同一個寫扣的模型容易有盲點；讓不同供應商模型在隔離 worktree 實跑攻破。",
+        whyNowZh: "寫程式碼的模型容易看不到自己的盲點；讓不同供應商模型在隔離 worktree 實跑攻破。",
         whyNowEn: "Authors miss their own blind spots; opposing models try to break the branch in isolated worktrees.",
         promptBody: "interrogate the webhook alert branch for SSRF, signature timing leaks, and retry storms",
         youGetZh: "只列出「跑出實證」的真漏洞與被淘汰的假警報計數；只報不改，由你決定修法。",

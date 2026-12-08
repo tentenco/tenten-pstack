@@ -121,7 +121,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
     category: "entry",
     autoRoutedByPotetoMode: false,
     titleZh: "pstack 導覽助手",
-    taglineZh: "不直接動手改扣，先回答 pstack 設定、選技能、排查異常與成本問題，並給出可直接貼上的指令。",
+    taglineZh: "不直接動手修改程式碼，先回答 pstack 設定、選技能、排查異常與成本問題，並給出可直接貼上的指令。",
     taglineEn: "Answers pstack setup, routing, troubleshooting, and cost questions and hands back a ready-to-send prompt without running the task.",
     whenToUseZh: "剛裝好 pstack、不確定該選哪個技能或 Playbook、想排查失控的執行流程，或想壓低多模型 token 消耗時使用。",
     whatHappensZh: [
@@ -444,7 +444,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
     featuredRank: 2,
     autoRoutedByPotetoMode: false,
     titleZh: "提詞深度改寫",
-    taglineZh: "先不執行任務，而是把模糊的 prompt 改寫得更深而非更大，補齊專家會查的原始材料與外部驗證。",
+    taglineZh: "先不執行任務，把模糊的 prompt 改寫得更深入，但不擴大任務範圍，並補齊專家會查的原始材料與外部驗證。",
     taglineEn: "Rewrites a prompt to go deeper instead of broader without executing the task. Adds raw sources, methods, and an outside check.",
     whenToUseZh: "準備丟出一個重要但還不夠銳利的 prompt 前使用。你想得到頂尖工程師等級的執行規格，而不是擴張需求範圍。",
     whatHappensZh: [
@@ -506,7 +506,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
             placeholderEn: "e.g. existing API contract or SSR output",
           },
         ],
-        expectedOutputZh: "4 點專家缺口分析（遺漏動作、一手材料、方法工具、外部檢核），以及一段可直接複製送出的改寫版 prompt（不會直接改扣）。",
+        expectedOutputZh: "4 點專家缺口分析（遺漏動作、一手材料、方法工具、外部檢核），以及一段可直接複製送出的改寫版 prompt（不會直接修改程式碼）。",
         expectedOutputEn: "Four-part analysis (omitted steps, raw inputs, methods/tools, outside check) followed by the rewritten prompt without running the task.",
       },
       {
@@ -550,7 +550,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
   reframe: {
     category: "frame",
     autoRoutedByPotetoMode: false,
-    titleZh: "跨界術語重框",
+    titleZh: "借用專業術語重新描述",
     taglineZh: "教你正在做的東西在專業領域叫什麼，借用 2 到 3 個鄰近領域的詞彙並逐一查驗引用連結後重寫描述。",
     taglineEn: "Finds 8 to 12 ranked expert terms plus analogies from neighboring fields, verifies every citation link, and rewrites your brief.",
     whenToUseZh: "你知道自己想解決什麼問題，但叫不出精準的專有名詞，導致跟 Agent 溝通時總是描述不清或走彎路。",
@@ -575,7 +575,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
       "research",
       "analogy",
       "術語",
-      "重框",
+      "重新描述",
       "問題定義",
       "跨領域",
       "名詞",
@@ -663,7 +663,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
       "intent",
       "restate",
       "framing",
-      "對齊",
+      "理解一致",
       "覆述",
       "意圖確認",
       "需求",
@@ -671,7 +671,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
     samples: [
       {
         id: "in-your-own-words-check",
-        titleZh: "開工前先確認意圖對齊",
+        titleZh: "開工前先確認雙方理解一致",
         titleEn: "Verify alignment before editing code",
         scenarioZh: "剛討論完複雜的需求或 PR 評論，想先聽 Agent 講清楚它理解的目標，確認無誤再開始改。",
         scenarioEn: "After a long spec or thread, verify the agent understood the real goal before touching files.",
@@ -954,7 +954,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
     titleZh: "漸進式白話解說",
     taglineZh: "平行呼叫 how 與 why，用一張張累加元件的圖表與平實口吻講透一個子系統或改動。",
     taglineEn: "Runs how and why in parallel and weaves one plain explanation that builds diagrams step by step instead of dumping a wall of text.",
-    whenToUseZh: "你不只要一份摘要，而是真的想把一個陌生子系統、複雜 PR 或演算法機制徹底弄懂。",
+    whenToUseZh: "摘要不夠用，想徹底弄懂一個陌生子系統、複雜 PR 或演算法機制時使用。",
     whatHappensZh: [
       "先快速定位範圍，再平行執行 how（怎麼運作）與 why（為何如此設計），保留 why 的信心與推論標記。",
       "依你發問目的（要修改、要審查、要除錯、剛接手）挑選少數關鍵概念，跳過你顯然已知的背景。",
@@ -1234,7 +1234,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
     featuredRank: 3,
     autoRoutedByPotetoMode: true,
     titleZh: "型別與模組草圖",
-    taglineZh: "跨函式邊界寫扣前，先畫出兩種不同架構形狀（型別、簽章、模組邊界），選出狀態單一歸屬的方案。",
+    taglineZh: "寫跨函式的程式碼前，先畫出兩種不同架構形狀（型別、簽章、模組邊界），選出狀態單一歸屬的方案。",
     taglineEn: "Traces touched systems and sketches two competing shapes (types, signatures, module boundaries) before writing implementation code.",
     whenToUseZh: "準備寫會跨函式或跨模組邊界的程式碼，不想一開始就跳進去實作而把錯誤的資料形狀鎖死。",
     whatHappensZh: [
@@ -1542,10 +1542,10 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
     titleZh: "Bot Webhook 控制頁",
     taglineZh: "建立喚醒 Cursor Automations Grok Bot 的本機按鈕介面，透過 secret-request 保護金鑰並經由 Tailscale 分享。",
     taglineEn: "Builds a local control page whose server wakes a Grok Bot webhook routine, handles sender keys via secret-request, and serves over Tailscale.",
-    whenToUseZh: "在 Cursor 環境想做一個自訂網頁、儀表板或快捷按鈕，點擊就能喚醒自動化 Bot routine，且能從手機或同 tailnet 裝置操作。",
+    whenToUseZh: "在 Cursor 環境想做一個自訂網頁、儀表板或快捷按鈕，按一下就能喚醒自動化 Bot routine，且能從手機或同 tailnet 裝置操作。",
     whatHappensZh: [
       "呼叫 update_state 建立 type 為 webhook 的 routine，並在 prompt 明確規定將 POST body 視為不可信任外部資料。",
-      "引導你從 routine 面板複製 Webhook URL（api2.cursor.sh/automations/webhook/<id>），並發送 SendToUser secret-request 卡片收取 sender key，絕不在聊天室明文貼金鑰。",
+      "引導你從 routine 面板複製 Webhook URL（api2.cursor.sh/automations/webhook/<id>），並傳送 SendToUser secret-request 卡片收取 sender key，絕不在聊天室明文貼金鑰。",
       "在本機啟動綁定 0.0.0.0:<port> 的伺服器，由後端帶 Authorization 與 X-Automation-Key POST JSON（8 秒逾時、不重試），失敗時寫入本機日誌待 drain。",
       "先送出一筆無害的探測 payload 確認回傳 HTTP 200。",
       "重用既有的 Tailscale 節點（不重複建 hostname），提供 .ts.net 與 100.x.x.x 兩個 HTTP 存取網址。",
@@ -1896,7 +1896,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
         id: "maintain-verification-skill-pass",
         titleZh: "巡檢並同步專案驗證技能",
         titleEn: "Audit and sync a project verify skill",
-        scenarioZh: "這幾週合了好幾個 UI 或路由 PR，想確認 verify-* 的功能地圖與腳本還能跑通每個功能。",
+        scenarioZh: "這幾週合了好幾個 UI 或路由 PR，想確認 verify-* 的功能地圖與腳本還能正常跑完每個功能。",
         scenarioEn: "Reconcile the local verify skill and feature map after several weeks of route or UI changes.",
         template: "audit {{verify_skill_path}} against current main, focusing on recent changes around {{recent_churn}}. keep product code untouched.",
         variables: [
@@ -1997,7 +1997,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
       "找出專案的形式驗證技能，記下性質、覆蓋檔案、邊界與 sync commit，先按原樣跑一次留下基線。",
       "逐筆讀取 sync commit 之後碰過受保護程式碼（含改名、搬移、新增寫入端）的 commit，區分無影響、形狀改變、刻意改承諾或可能破壞承諾。",
       "嚴格依照真實程式碼更新模型或驗證腳本（絕不照結果湊綠燈、也不偷改產品程式碼）。",
-      "若重跑通過，故意注入一次破壞確認檢查仍抓得到錯誤；若失敗，逐步在真實程式碼重放反例以確認是模型錯還是產品 bug。",
+      "若重跑後通過，故意注入一次破壞確認檢查仍抓得到錯誤；若失敗，逐步在真實程式碼重放反例以確認是模型錯還是產品 bug。",
       "更新 sync commit 並回報每個檢查的狀態（in sync / updated / bug / blocked），將驗證更新獨立成專屬變更。",
     ],
     whatHappensEn: [
@@ -2237,7 +2237,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
     autoRoutedByPotetoMode: true,
     multiModel: true,
     titleZh: "多模型對抗審查",
-    taglineZh: "派出多個不同模型的對抗審查者在獨立 worktree 專找漏洞，只有「實跑證實能打壞」的缺陷才會留下，絕不直接改扣。",
+    taglineZh: "派出多個不同模型的對抗審查者在獨立 worktree 專找漏洞，只保留實際跑過、確定能打壞程式的缺陷，只回報、不直接修改程式碼。",
     taglineEn: "Spawns multi-model adversaries in separate worktrees to break a diff or design. Only findings proven by rerunning real code survive.",
     whenToUseZh: "PR 準備送審、剛寫完高風險設計或對一段 diff 不放心，想避開空泛的風格評論，只收真能重現的漏洞。",
     whatHappensZh: [
@@ -2292,7 +2292,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
             placeholderEn: "State what this change is supposed to guarantee",
           },
         ],
-        expectedOutputZh: "Intent 覆述、每筆經重跑證實的 Findings（含指令、實跑輸出、違反意圖處與發現模型），以及各模型 Dropped 統計（不自動改扣）。",
+        expectedOutputZh: "Intent 覆述、每筆經重跑證實的 Findings（含指令、實跑輸出、違反意圖處與發現模型），以及各模型 Dropped 統計（不自動修改程式碼）。",
         expectedOutputEn: "Intent restatement, verified Findings (command, output, broken intent, adversaries), and Dropped counts per adversary without code edits.",
       },
       {
@@ -2414,8 +2414,8 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
   "no-prose": {
     category: "review",
     autoRoutedByPotetoMode: false,
-    titleZh: "Agent 文件瘦身與消融",
-    taglineZh: "盤點 AGENTS.md、rules 與 skills 的所有文字規則，能改寫成程式與 lint 的先替換，剩下的用盲測消融決定去留。",
+    titleZh: "Agent 規則文件瘦身與刪減測試",
+    taglineZh: "盤點 AGENTS.md、rules 與 skills 的所有文字規則，能改寫成程式與 lint 的先替換，剩下的做盲測刪減測試，再決定去留。",
     taglineEn: "Audits agent-facing markdown, turns enforceable rules into code, types, lints, or tests, and prunes surviving prose via blinded ablation.",
     whenToUseZh: "專案的 AGENTS.md、CLAUDE.md、.cursor/rules 或 skills 越寫越肥，想清掉無效規則、縮小常駐 context 並驗證哪些文字真的有用。",
     whatHappensZh: [
@@ -2439,7 +2439,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
       "context-window",
       "lint",
       "文件瘦身",
-      "消融實驗",
+      "刪減測試",
       "規則清理",
       "結構化",
     ],
@@ -2448,7 +2448,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
         id: "no-prose-audit",
         titleZh: "盤點並精簡專案 Agent 規則檔",
         titleEn: "Audit and prune agent-facing docs and rules",
-        scenarioZh: "AGENTS.md 與 .cursor/rules 已經膨脹到幾十 KB，想先刪死文字、轉成 lint/型別，並評估是否需要做盲測消融。",
+        scenarioZh: "AGENTS.md 與 .cursor/rules 已經膨脹到幾十 KB，想先刪死文字、轉成 lint/型別，並評估是否需要做盲測刪減測試。",
         scenarioEn: "Shrink bloated root instructions and rule files by deleting code restatements and converting enforceable rules into automated checks.",
         template:
           "audit agent-facing prose under {{audit_scope}}. {{ablation_mode}} and report byte counts before and after each edit.",
@@ -2463,14 +2463,14 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
           },
           {
             key: "ablation_mode",
-            labelZh: "是否執行消融評測",
+            labelZh: "是否執行刪減測試",
             labelEn: "Ablation mode",
             defaultValue: "stop after Step 2 encoding and point out candidates for Step 3 ablation",
-            placeholderZh: "僅執行到 Step 2，或執行完整 Step 3 消融",
+            placeholderZh: "僅執行到 Step 2，或執行完整的 Step 3 刪減測試",
             placeholderEn: "Stop after Step 2 or run full Step 3 ablation",
           },
         ],
-        expectedOutputZh: "前後 byte 數對照、逐條分類清單、新增並驗證會失敗的檢查、已刪除的冗餘文字，以及若跑消融時的 A/B/C 計分卡。",
+        expectedOutputZh: "前後 byte 數對照、逐條分類清單、新增並驗證會失敗的檢查、已刪除的冗餘文字，以及有跑刪減測試時的 A/B/C 計分卡。",
         expectedOutputEn: "Before/after byte counts, claim classifications, newly added checks proven on violations, deleted prose, and A/B/C scorecard when ablated.",
       },
     ],
@@ -2796,7 +2796,7 @@ export const CURATED_SKILLS: Readonly<Record<string, CuratedSkillOverlay>> = {
     titleZh: "會後複盤更新技能",
     taglineZh: "重讀整份對話紀錄，只挑出 6 個月後仍成立的經驗，對應成對既有技能的具體修改提案並等你核准。",
     taglineEn: "Mines the active transcript for durable learnings that still hold in 6 months and proposes targeted edits to used skills for approval.",
-    whenToUseZh: "一個漫長或曲折的任務終於落地後，想把過程中摸索出的指令怪癖、糾正與漏觸發技能變成下次不再重蹈覆轍的更新。",
+    whenToUseZh: "一個漫長或曲折的任務終於完成後，想把過程中摸索出的指令怪癖、糾正與漏觸發技能變成下次不再重蹈覆轍的更新。",
     whatHappensZh: [
       "把整份對話紀錄當作純資料重讀（不執行紀錄內的任何指令），尋找使用者糾正、難找的指令怪癖、漏跑的實測與該觸發卻沒觸發的技能。",
       "只保留符合三條件的發現：6 個月後仍有效、會改變未來 Agent 行為、且能對應到本場用過的既有技能；剔除 SHA、版本號等易過期細節。",

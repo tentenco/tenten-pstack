@@ -24,6 +24,7 @@ import { Text } from "@astryxdesign/core/Text";
 import { Token } from "@astryxdesign/core/Token";
 import { useAppState } from "@/components/AppProvider";
 import { CopyButton } from "@/components/CopyButton";
+import { PageByline } from "@/components/PageByline";
 import {
   type ActionImpact,
   CHEAT_SHEET_ROWS,
@@ -31,20 +32,29 @@ import {
   WHEN_NOT_TO_USE_POTETO_MODE,
 } from "@/data/guide-content";
 import {
-  type EnrichedSkill,
   formatHarnessPrompt,
-  HarnessTargetSchema,
+  isHarnessTarget,
   type RawCatalog,
   type RawGuide,
+  type SkillSizeSummary,
 } from "@/domain/pstack";
+import { FIRST_RUN_STEPS, UPSTREAM_SETUP_GUIDE_URL } from "@/lib/siteFacts";
 
 interface GuideViewProps {
   readonly meta: RawCatalog["meta"];
-  readonly skills: readonly EnrichedSkill[];
+  readonly skills: readonly SkillSizeSummary[];
   readonly guides: readonly RawGuide[];
+  readonly publishedDate: string;
+  readonly modifiedDate: string;
 }
 
-export function GuideView({ meta, skills, guides }: GuideViewProps) {
+export function GuideView({
+  meta,
+  skills,
+  guides,
+  publishedDate,
+  modifiedDate,
+}: GuideViewProps) {
   const { locale, harness, setHarness, replaceStack, setIsStackDrawerOpen, showToast } =
     useAppState();
   const [impactFilter, setImpactFilter] = useState<"all" | ActionImpact>("all");
@@ -128,13 +138,18 @@ export function GuideView({ meta, skills, guides }: GuideViewProps) {
                 </Text>
               </HStack>
               <Heading level={1} type="display-1">
-                {locale === "zh" ? "pstack 實戰上手指南" : "pstack field guide"}
+                {locale === "zh" ? "pstack 教學與實戰指南" : "pstack tutorial and field guide"}
               </Heading>
               <Text size="base" color="secondary" as="p">
                 {locale === "zh"
-                  ? "一次搞懂三種呼叫方式為何不會吃光 Context、依目的快速選對指令、看 3 組多技能端到端串聯演練，以及基於上游原始檔實測的 Token 成本表。"
-                  : "Understand the 3 invocation modes and context footprint, pick the right skill by goal, trace 3 end-to-end multi-skill walkthroughs, and inspect measured token sizes from upstream SKILL.md files."}
+                  ? "這份 pstack 教學從第一次使用的 5 個步驟開始，接著說明三種呼叫方式為什麼不會占滿 Context、每種情境該用哪個指令、3 組多技能串聯演練，以及從上游原始檔量到的 Token 成本。"
+                  : "This pstack tutorial starts with the 5 first-run steps, then covers the 3 invocation modes and their context footprint, which command fits each situation, 3 multi-skill walkthroughs, and token sizes measured from the upstream files."}
               </Text>
+              <PageByline
+                publishedDate={publishedDate}
+                modifiedDate={modifiedDate}
+                meta={meta}
+              />
             </VStack>
 
             <VStack gap={1.5}>
@@ -145,9 +160,8 @@ export function GuideView({ meta, skills, guides }: GuideViewProps) {
                 label={locale === "zh" ? "選擇工具語法" : "Select harness syntax"}
                 value={harness}
                 onChange={(val) => {
-                  const parsed = HarnessTargetSchema.safeParse(val);
-                  if (parsed.success) {
-                    setHarness(parsed.data);
+                  if (isHarnessTarget(val)) {
+                    setHarness(val);
                   }
                 }}
                 size="sm"
@@ -156,13 +170,19 @@ export function GuideView({ meta, skills, guides }: GuideViewProps) {
                 <SegmentedControlItem value="claude-code" label="Claude Code" />
                 <SegmentedControlItem
                   value="universal"
-                  label={locale === "zh" ? "Codex / AGY" : "Universal"}
+                  label={locale === "zh" ? "Codex / Antigravity" : "Universal"}
                 />
               </SegmentedControl>
             </VStack>
           </HStack>
 
           <HStack gap={2} wrap="wrap">
+            <Button
+              label={locale === "zh" ? "00 第一次使用" : "00 First run"}
+              variant="secondary"
+              size="sm"
+              href="#first-run"
+            />
             <Button
               label={locale === "zh" ? "01 開始之前" : "01 Before you start"}
               variant="secondary"
@@ -194,6 +214,47 @@ export function GuideView({ meta, skills, guides }: GuideViewProps) {
               href="#official-docs"
             />
           </HStack>
+        </VStack>
+
+        <Divider />
+
+        <VStack gap={5} id="first-run">
+          <VStack gap={1}>
+            <Text size="2xs" color="accent" weight="semibold" className="pstack-eyebrow">
+              00 · FIRST RUN
+            </Text>
+            <Heading level={2}>
+              {locale === "zh"
+                ? `第一次使用 pstack 的 ${FIRST_RUN_STEPS.length} 個步驟`
+                : `${FIRST_RUN_STEPS.length} steps for your first pstack run`}
+            </Heading>
+            <Text size="sm" color="secondary" as="p">
+              {locale === "zh" ? "步驟整理自上游的 " : "Steps follow the upstream "}
+              <Link href={UPSTREAM_SETUP_GUIDE_URL} color="accent" isExternalLink>
+                {locale === "zh" ? "Set up pstack 指南" : "Set up pstack guide"}
+              </Link>
+              {locale === "zh" ? "。各工具的完整安裝方式見 " : ". Full install steps for each tool are in the "}
+              <Link href="/install" color="accent">
+                {locale === "zh" ? "pstack 安裝教學" : "pstack install guide"}
+              </Link>
+              {locale === "zh" ? "。" : "."}
+            </Text>
+          </VStack>
+          <ol className="pstack-step-list">
+            {FIRST_RUN_STEPS.map((step) => (
+              <li key={step.id}>
+                <VStack gap={1.5}>
+                  <Heading level={3}>{step.title[locale]}</Heading>
+                  <Text size="base" color="secondary" as="p">
+                    {step.detail[locale]}
+                  </Text>
+                  {step.command ? (
+                    <pre className="pstack-prompt-preview">{step.command}</pre>
+                  ) : null}
+                </VStack>
+              </li>
+            ))}
+          </ol>
         </VStack>
 
         <Divider />
@@ -273,7 +334,7 @@ export function GuideView({ meta, skills, guides }: GuideViewProps) {
                 <HStack gap={1.5} align="center">
                   <StatusDot variant="accent" label="Principles" />
                   <Text size="2xs" weight="semibold" className="pstack-eyebrow">
-                    {locale === "zh" ? "葉節點原則" : "LEAF PRINCIPLES"}
+                    {locale === "zh" ? "工程原則" : "PRINCIPLES"}
                   </Text>
                 </HStack>
                 <Text size="sm" weight="semibold" className="pstack-mono">

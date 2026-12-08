@@ -1,132 +1,3 @@
-export interface StarterStackPreset {
-  readonly id: string;
-  readonly nameZh: string;
-  readonly nameEn: string;
-  readonly audienceZh: string;
-  readonly audienceEn: string;
-  readonly summaryZh: string;
-  readonly summaryEn: string;
-  readonly slugs: readonly string[];
-}
-
-export const STARTER_STACKS: readonly StarterStackPreset[] = [
-  {
-    id: "daily-core",
-    nameZh: "日常開發核心 6 件組",
-    nameEn: "Daily core (6)",
-    audienceZh: "剛裝好 pstack 的所有人",
-    audienceEn: "First-time pstack users",
-    summaryZh: "涵蓋主路由、提詞深化、架構定型、影響範圍、對抗審查與文字去噪。",
-    summaryEn: "Main router, prompt sharpening, interface design, blast radius, adversarial review, and writing cleanup.",
-    slugs: ["poteto-mode", "sharpen", "architect", "blast-radius", "interrogate", "unslop"],
-  },
-  {
-    id: "bug-hunter",
-    nameZh: "除錯與根因獵手",
-    nameEn: "Bug hunter (5)",
-    audienceZh: "修棘手 Bug 與效能退化",
-    audienceEn: "Debugging and regressions",
-    summaryZh: "先讀懂子系統與歷史背景，用紅燈測試鎖住重現步驟，再驗證數字沒有量錯。",
-    summaryEn: "Trace code and commit rationale, lock in a failing test first, and audit benchmark claims.",
-    slugs: ["how", "why", "blast-radius", "tdd", "benchmark-checklist"],
-  },
-  {
-    id: "pr-quality-gate",
-    nameZh: "PR 送審前品質閘門",
-    nameEn: "PR review gate (5)",
-    audienceZh: "不想送出 AI slop 的團隊",
-    audienceEn: "Clean PRs before review",
-    summaryZh: "交由多模型找真 bug、派 Comment Sicko 砍廢話註解、對齊型別與文件標準。",
-    summaryEn: "Multi-model diff review, Comment Sicko comment purge, strict TypeScript, and clean prose.",
-    slugs: ["interrogate", "no-comments", "typescript-best-practices", "unslop", "technical-writing"],
-  },
-  {
-    id: "parallel-scale",
-    nameZh: "多代理平行衝刺組",
-    nameEn: "Parallel scale (5)",
-    audienceZh: "跑長程任務與多分支工作流",
-    audienceEn: "Long-running and multi-agent runs",
-    summaryZh: "同時比較 N 份實作、分片掃描整個 repo，並用 TSV 紀錄每個決策供回顧。",
-    summaryEn: "Compare parallel implementations, fan out across slices, record a TSV audit trail, and catch up fast.",
-    slugs: ["poteto-mode", "arena", "swarm", "show-me-your-work", "ketchup"],
-  },
-  {
-    id: "team-harnesses",
-    nameZh: "團隊知識與規範演化",
-    nameEn: "Team rules & verification (6)",
-    audienceZh: "Tech Lead / 維護共用 Agent Folder",
-    audienceEn: "Tech leads maintaining agent repos",
-    summaryZh: "把重複糾正變成結構檢查、瘦身過長 Markdown 規則，並為專案建立專屬驗證技能。",
-    summaryEn: "Turn repeated mistakes into code/lint checks, trim bloated docs, and build local verify skills.",
-    slugs: [
-      "setup-pstack",
-      "create-verification-skill",
-      "correct",
-      "no-prose",
-      "reflect",
-      "automate-me",
-    ],
-  },
-];
-
-export interface RouterPreset {
-  readonly id: string;
-  readonly labelZh: string;
-  readonly labelEn: string;
-  readonly query: string;
-}
-
-export const ROUTER_PRESETS: readonly RouterPreset[] = [
-  {
-    id: "idle-scroll-bug",
-    labelZh: "列表靜置時偶發漂移 Bug",
-    labelEn: "Subtle idle scroll drift bug",
-    query: "this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro first, then fix and verify.",
-  },
-  {
-    id: "new-feature-shape",
-    labelZh: "開發跨模組新功能先定型別",
-    labelEn: "New feature across module boundaries",
-    query: "build a new export feature across api and ui boundaries, architect types and data shape first",
-  },
-  {
-    id: "overnight-pr",
-    labelZh: "睡前自動把 PR stack 跑到 merge",
-    labelEn: "Overnight autonomous PR stack merge",
-    query: "overnight run: land the pr stack even if ci flakes, verify every head before morning",
-  },
-  {
-    id: "pr-review-break",
-    labelZh: "送審前請多模型幫我找漏洞與清註解",
-    labelEn: "Adversarial PR review & strip comments",
-    query: "interrogate review this pr diff with multiple models, catch real bugs and remove noisy comments",
-  },
-  {
-    id: "sharpen-vague-prompt",
-    labelZh: "需求還很模糊，先幫我把 Prompt 加深",
-    labelEn: "Sharpen a vague prompt before sending",
-    query: "sharpen my rough prompt so it goes deeper before sending it to a coding agent",
-  },
-  {
-    id: "slow-list-perf",
-    labelZh: "大列表效能慢、想查 CPU profile",
-    labelEn: "Slow virtualized list CPU trace",
-    query: "big list takes 2 seconds to load, run cpu profile trace forensics and benchmark speedup",
-  },
-  {
-    id: "blast-radius-refactor",
-    labelZh: "改一個共用的 helper 怕弄壞別處",
-    labelEn: "Check blast radius of small shared edit",
-    query: "check blast radius before changing shared auth helper, what callers could break?",
-  },
-  {
-    id: "tla-state-machine",
-    labelZh: "重試／並發狀態機怕 race condition",
-    labelEn: "Race condition formal verification & diagram",
-    query: "verify retry queue race condition with formal verification tla+ statechart mermaid diagram",
-  },
-];
-
 export interface BenchmarkPlatform {
   readonly id: string;
   readonly name: string;
@@ -317,8 +188,8 @@ export const VIRAL_MECHANISMS: readonly ViralMechanism[] = [
     id: "zero-friction-builder",
     titleZh: "填空即複製的 Prompt 工作台",
     titleEn: "Fill-in-the-blank prompt workbench",
-    whyStickyZh: "使用者收藏的不是介紹文，而是「明天修 bug 時 5 秒內能貼進 IDE 的指令」。",
-    whyStickyEn: "Engineers bookmark tools they can paste into their IDE in five seconds, not articles they read once.",
+    whyStickyZh: "每個範例都能填入自己的專案脈絡，複製後直接貼進 IDE，不必先讀完整篇說明。",
+    whyStickyEn: "Every example takes your own project context and copies straight into the IDE, with no article to read first.",
     shippedHereZh: "每個 skill 與 playbook 內建可編輯變數欄位、Cursor／Claude Code／通用三語法切換與一鍵複製。",
     shippedHereEn: "Editable {{variable}} fields, 3-harness syntax toggle, and one-click copy on every skill and playbook.",
     route: "/skills/poteto-mode",
@@ -327,8 +198,8 @@ export const VIRAL_MECHANISMS: readonly ViralMechanism[] = [
     id: "shareable-stack-url",
     titleZh: "免登入、靠 URL 就能曬的「我的 Stack」",
     titleEn: "Zero-login shareable stack URLs",
-    whyStickyZh: "開發者在 X、Threads 與團隊 Slack 很愛分享「我日常用的 6 個 skill」，把選擇編進網址就能零摩擦擴散。",
-    whyStickyEn: "Developers share personal setups on X, Threads, and team Slack when a link opens the exact selection without sign-up.",
+    whyStickyZh: "把選好的技能組合編進網址，貼到 X、Threads 或團隊 Slack，對方打開就是同一組，不必註冊。",
+    whyStickyEn: "The selected skills are encoded in the URL, so a link pasted into X, Threads or team Slack opens the same set without sign-up.",
     shippedHereZh: "/pstack/stack?stack=slug1,slug2 直接還原收藏組合，並匯出 Markdown 清單與 AGENTS.md 片段。",
     shippedHereEn: "/pstack/stack?stack=... restores any loadout from the URL and exports Markdown or an AGENTS.md snippet.",
     route: "/stack",
@@ -337,8 +208,8 @@ export const VIRAL_MECHANISMS: readonly ViralMechanism[] = [
     id: "scenario-router",
     titleZh: "情境路由器（不用先背 60 個名字）",
     titleEn: "Scenario router (no memorization)",
-    whyStickyZh: "60 個 skill 會造成選擇癱瘓；反過來讓使用者輸入「我現在卡在哪」，立刻回傳 Playbook＋Prompt，留存率遠高於目錄列表。",
-    whyStickyEn: "Sixty skills cause choice fatigue. Letting users type their current situation returns the exact playbook and prompt.",
+    whyStickyZh: "60 個 skill 很難一次記住。情境路由器讓你直接描述卡在哪裡，再回傳對應的 Playbook 與 Prompt。",
+    whyStickyEn: "Sixty skills are hard to keep in your head. The router takes a description of where you are stuck and returns the matching playbook and prompt.",
     shippedHereZh: "/pstack/router 支援中英文描述與 8 個常見工程情境按鈕，即時配對 Playbook、技能、原則與完整指令。",
     shippedHereEn: "/pstack/router supports zh-TW/EN queries and 8 real presets, matching playbooks, skills, principles, and ready prompts.",
     route: "/router",
@@ -347,7 +218,7 @@ export const VIRAL_MECHANISMS: readonly ViralMechanism[] = [
     id: "dynamic-og-cards",
     titleZh: "每個技能獨立 OG 社群預覽圖＋貼文樣板",
     titleEn: "Per-skill dynamic OG images & share text",
-    whyStickyZh: "貼到 X / LinkedIn / Slack 時如果顯示具體 /interrogate 或 /unslop 卡片，點擊率遠勝單一網站縮圖。",
+    whyStickyZh: "貼到 X、LinkedIn 或 Slack 時，預覽卡會顯示該技能的名稱與說明，不會是整站共用的縮圖。",
     whyStickyEn: "Sharing /interrogate or /unslop renders a dedicated high-contrast card instead of a generic homepage thumbnail.",
     shippedHereZh: "Next.js App Router 內建 /opengraph-image 與 /skills/[slug]/opengraph-image，詳情頁附一鍵複製貼文文案。",
     shippedHereEn: "App Router dynamic opengraph-image.tsx for root and every skill, paired with one-click X/LinkedIn copy buttons.",
@@ -357,8 +228,8 @@ export const VIRAL_MECHANISMS: readonly ViralMechanism[] = [
     id: "build-in-public-proof",
     titleZh: "「用 pstack 打造 pstack 網站」公開實驗",
     titleEn: "Public dogfooding experiment & raw TSV",
-    whyStickyZh: "AI 圈對誇大評測已疲乏；直接公開我們真實套用 pstack 的決策 TSV、有效處與踩雷處，最容易引發轉發與討論。",
-    whyStickyEn: "Audiences distrust hype. Publishing the actual TSV decision log, real wins, and real friction earns organic shares.",
+    whyStickyZh: "我們公開實際套用 pstack 的決策紀錄（TSV），包括有幫助的地方與遇到的限制。",
+    whyStickyEn: "We publish the actual TSV decision log from applying pstack, including where it helped and where it got in the way.",
     shippedHereZh: "/pstack/experiment 直接讀取本專案真實提交的 docs/decisions.tsv，誠實列出幫助與限制。",
     shippedHereEn: "/pstack/experiment renders this repo's real docs/decisions.tsv alongside concrete wins and friction.",
     route: "/experiment",
@@ -367,8 +238,8 @@ export const VIRAL_MECHANISMS: readonly ViralMechanism[] = [
     id: "keyboard-first",
     titleZh: "⌘K 鍵盤優先速查與雙語對照",
     titleEn: "Keyboard-first ⌘K palette & bilingual toggle",
-    whyStickyZh: "重度工程師習慣 ⌘K 秒搜；中英一鍵切換同時打中台灣／華語開發者與國際社群。",
-    whyStickyEn: "Power users hit ⌘K instantly; one-click 繁中 / EN switching bridges local teams and global social reach.",
+    whyStickyZh: "按 ⌘K 可以直接搜尋全站技能；介面可在繁體中文與英文之間切換。",
+    whyStickyEn: "⌘K searches every skill on the site, and the interface switches between Traditional Chinese and English.",
     route: "/",
     shippedHereZh: "全站頂部常駐 ⌘K 搜尋視窗（跨 60 skills + 22 playbooks + 2 subagents）與即時 繁中 / EN 切換。",
     shippedHereEn: "Global ⌘K command palette across all skills, playbooks, and subagents, plus instant 繁中 / EN switching.",
@@ -484,7 +355,7 @@ export const EXPERIMENT_SKILL_RESULTS: readonly ExperimentSkillResult[] = [
     kind: "playbook",
     applied: "adapted",
     impact: "high",
-    whatWeDidZh: "依 Feature Playbook 列出四維度 Throughput Checkpoint，把不衝突的兩份策展資料（36 skills vs. 24 principles + 22 playbooks）派給兩位平行 subagent，同時主執行緒建置 Astryx tenten 主題。",
+    whatWeDidZh: "依 Feature Playbook 列出四個面向的 Throughput Checkpoint，把不衝突的兩份策展資料（36 skills vs. 24 principles + 22 playbooks）派給兩位平行 subagent，同時主執行緒建置 Astryx tenten 主題。",
     whatWeDidEn: "Used the 4-item throughput checkpoint to run two parallel subagents on disjoint data files (curated-skills.ts vs. curated-principles.ts + curated-playbooks.ts) while building the Astryx theme in the main thread.",
     frictionZh: "Playbook 假設 Cursor 的 Task 與 claude-opus-5-5-xhigh-fast model slug；在 Antigravity 需轉譯為 invoke_subagent 與既有模型。",
     frictionEn: "Hardcodes Cursor's Task tool and model slugs; required manual adaptation to Antigravity's invoke_subagent.",

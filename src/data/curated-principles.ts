@@ -204,7 +204,7 @@ export const CURATED_PRINCIPLES: Readonly<Record<string, CuratedPrincipleOverlay
   "principle-never-block-on-the-human": {
     titleZh: "不卡在等待人工確認",
     ruleZh: "可逆工作先做完並呈現結果，讓人工事後微調；只把確認留給不可逆操作。",
-    whenToApplyZh: "執行寫扣、編輯筆記、拆任務等可逆操作，卻想停下來問「我可以做 X 嗎」時。",
+    whenToApplyZh: "正在進行寫程式碼、編輯筆記、拆任務等可逆操作，卻想停下來問「我可以做 X 嗎」時。",
     insteadOfZh: "每遇到一個小設計或命名選擇就中斷流程詢問使用者，讓非同步執行停擺。",
     doThisZh: "做出合理選擇直接推進並說明理由與取捨；僅在 force-push、刪除正式資料、對外發訊或正式部署前停下確認。",
     insteadOfEn: "Pause async work to ask 'should I do X?' before making reversible, reviewable code edits.",

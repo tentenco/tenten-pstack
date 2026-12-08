@@ -10,6 +10,7 @@
     "build": "next build && node scripts/assemble-dist.mjs",
     "start": "wrangler dev --port 3215",
     "deploy": "pnpm build && wrangler deploy",
+    "indexnow": "node scripts/indexnow.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "doctor": "pnpm exec astryx doctor --built .next",

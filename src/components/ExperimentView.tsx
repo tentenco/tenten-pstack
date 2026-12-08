@@ -98,8 +98,8 @@ export function ExperimentView({
           </Heading>
           <Text size="base" color="secondary" as="p">
             {locale === "zh"
-              ? "我們不只介紹這套技能，而是直接挑出適合的 pstack skills 與原則，在 Antigravity 裡用來規劃、建置與驗證 tenten.co/pstack。以下全部基於本 repo 實際提交的檔案與 decisions.tsv 紀錄，同時誠實列出跨工具摩擦點。"
-              : "Instead of reviewing pstack in the abstract, we used its own skills and principles inside Antigravity to plan, build, and verify this site. Every claim below links to the real files and committed decisions.tsv trail."}
+              ? "我們挑出適合的 pstack skills 與原則，在 Antigravity 裡用來規劃、建置與驗證 tenten.co/pstack。以下內容都來自本 repo 實際提交的檔案與 decisions.tsv，也列出跨工具時遇到的摩擦。"
+              : "We picked the pstack skills and principles that fit and used them inside Antigravity to plan, build, and verify tenten.co/pstack. Everything below comes from the files committed to this repo and from decisions.tsv, including the friction we hit when moving between tools."}
           </Text>
         </VStack>
 
@@ -263,6 +263,15 @@ export function ExperimentView({
                 density="compact"
                 hasHover
                 columns={[
+                  {
+                    key: "ts",
+                    header: locale === "zh" ? "時間" : "Time",
+                    renderCell: (row) => (
+                      <Text size="2xs" color="secondary" className="pstack-mono">
+                        {row.ts}
+                      </Text>
+                    ),
+                  },
                   {
                     key: "phase",
                     header: locale === "zh" ? "階段" : "Phase",
